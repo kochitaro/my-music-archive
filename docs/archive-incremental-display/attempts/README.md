@@ -1,0 +1,1 @@
+初回runner・旧UI参照・診断時の出力をそのまま保存した。最終結果は親フォルダーのverification.json、個別最終ログ、legacy-comparison.jsonを参照。失敗を成功ログとして書き換えていない。

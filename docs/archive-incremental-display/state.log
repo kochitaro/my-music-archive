@@ -1,0 +1,3 @@
+PASS identity-position-focus-reentry-stale {'appendShiftPx': 0.0, 'languageShiftPx': [5.0, -5.0]}
+PASS data-preservation {'jsonSHA256': '99b1b7faa8104bf28b0a5893df51bb12f50fdfb44614837a9fdc244da225a2cc', 'csvSHA256': '46117ffff3be2a683544820f34e49c689f112690a1a14e9e3ebfd1aeb3f8a60e', 'photos': 360, 'records': 1800, 'fullStoresEqualForDisplayOnly': True, 'settingDataRevisionUnchanged': True}
+COMPLETE 2

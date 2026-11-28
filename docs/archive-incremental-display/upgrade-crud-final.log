@@ -1,0 +1,5 @@
+PASS main-upgrade {'records': 453, 'jsonSHA256': 'd715498b72c1deb89b77bb99596352c6aaa78285081466388984f168f869a6ce', 'csvSHA256': 'cc873cf0cc60714687c9f2da942fab39f0aeb99f97626a43d9baef8f22c57def', 'allIDBStoresExact': True, 'allInsightsExact': True}
+PASS deep-form-edit-delete {'remaining': 250, 'positionTolerancePx': 2}
+PASS filtered-edit-create {'filterPreserved': True}
+PASS anchor-prefix-expansion {'inserted': 3, 'limit': 150, 'anchorIndexBefore': 47, 'anchorIndexAfter': 50}
+COMPLETE 4
