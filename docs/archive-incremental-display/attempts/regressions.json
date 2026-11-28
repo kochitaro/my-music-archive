@@ -1,0 +1,101 @@
+[
+  {
+    "command": [
+      "python",
+      "tests/static_distribution.py"
+    ],
+    "exit": 0,
+    "seconds": 105.9
+  },
+  {
+    "command": [
+      "python",
+      "tests/unified_archive.py"
+    ],
+    "exit": 0,
+    "seconds": 74.3
+  },
+  {
+    "command": [
+      "python",
+      "tests/restore_safety.py"
+    ],
+    "exit": 0,
+    "seconds": 144.1
+  },
+  {
+    "command": [
+      "python",
+      "tests/restore_failure_navigation.py"
+    ],
+    "exit": 0,
+    "seconds": 11.4
+  },
+  {
+    "command": [
+      "python",
+      "tests/browser_smoke.py"
+    ],
+    "exit": 0,
+    "seconds": 86.3
+  },
+  {
+    "command": [
+      "python",
+      "tests/mobile_navigation.py",
+      "--browser",
+      "chromium"
+    ],
+    "exit": 1,
+    "seconds": 1.1
+  },
+  {
+    "command": [
+      "python",
+      "tests/mobile_navigation_cards.py",
+      "chromium"
+    ],
+    "exit": 1,
+    "seconds": 11.0
+  },
+  {
+    "command": [
+      "python",
+      "tests/retractable_toolbar.py"
+    ],
+    "exit": 1,
+    "seconds": 16.4
+  },
+  {
+    "command": [
+      "python",
+      "tests/pull_refresh_stability.py"
+    ],
+    "exit": 1,
+    "seconds": 5.7
+  },
+  {
+    "command": [
+      "python",
+      "tests/pull_distance_top_idle.py"
+    ],
+    "exit": 1,
+    "seconds": 22.0
+  },
+  {
+    "command": [
+      "python",
+      "tests/footer_copy.py"
+    ],
+    "exit": 0,
+    "seconds": 74.8
+  },
+  {
+    "command": [
+      "python",
+      "tests/brand_final.py"
+    ],
+    "exit": 0,
+    "seconds": 108.6
+  }
+]

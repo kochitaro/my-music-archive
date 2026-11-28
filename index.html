@@ -265,6 +265,7 @@ html:lang(ja) #search-panel #search-modes .tab.active{text-underline-offset:5px}
 .art.caa-art,.coverbtn.tile .art.caa-art{object-fit:contain}
 
 .legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;margin-top:16px;font-size:12px;line-height:1.65}.legal-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;text-underline-offset:.2em}.legal-links a:focus-visible{outline:2px solid #9fcfdc;outline-offset:2px}
+.archive-more-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;overflow-anchor:none}.archive-more-actions button{min-height:44px;white-space:normal}#archive-announcement{overflow-anchor:none}
 </style><link rel="stylesheet" href="insights.css?v=20261127-insights-04"><link rel="stylesheet" href="archive-toolbar.css">
 <link rel="stylesheet" href="brand.css?v=20261128-t6-final">
 </head><body><main class="shell"><div class="brand"><h1 id="page-heading" tabindex="-1">My Listening Archive</h1></div>
@@ -386,8 +387,14 @@ html:lang(ja) #search-panel #search-modes .tab.active{text-underline-offset:5px}
 <div aria-labelledby="delete-prompt" aria-modal="true" class="modal" id="delete-confirm-modal" role="dialog"><div class="dialog" style="max-width:360px"><p id="delete-prompt" style="margin:2px 0 22px"></p><div class="row" style="justify-content:flex-end"><button class="btn alt" id="delete-cancel" type="button"></button><button class="btn" id="delete-accept" type="button"></button></div></div></div><div class="modal" id="display-modal" role="dialog" aria-modal="true" aria-labelledby="display-title"><div class="dialog"><div class="row between"><strong id="display-title"></strong><button class="btn alt" id="display-close" type="button"></button></div><p class="muted small" id="display-fixed"></p><p id="display-count" role="status"></p><ul id="display-choices"></ul><button class="btn ghost" id="display-reset" type="button"></button><p id="display-save-status" role="status"></p></div></div><script src="insights.js?v=20261127-insights-04"></script><script src="search.js"></script><script src="photo-store.js"></script>
 <button class="mobile-nav-button" id="back-to-top" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 14 6-6 6 6M12 8v12"/></svg></button><div id="pull-refresh" hidden aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5M20 7v5"/></svg></div><span id="pull-status" class="sr-only" role="status"></span><script src="archive-toolbar.js"></script><script src="mobile-navigation.js"></script><script src="archive-store.js"></script><script src="recovery-export.js"></script><script src="photo-lifecycle.js"></script><script>
 globalThis.MLAReady=(async()=>{'use strict';
+const archiveReload=performance.getEntriesByType('navigation')[0]?.type==='reload';if(archiveReload&&'scrollRestoration'in history)history.scrollRestoration='manual';
 const startupShell=document.querySelector('.shell');startupShell.inert=true;startupShell.setAttribute('aria-busy','true');
 const OLD='my-music-archive-pilot-v1',LEGACY_KEY='my-music-archive-pilot-v03',KEY='my-music-archive-photos-v1';const $=id=>document.getElementById(id);let db={version:3,listening:[],collection:[],live:[]},section='listening',mode='grid',editing=null,editingSection=null,pendingRecord=null,lastResults=[];
+// Archive presentation only. Never serialized or passed to the storage service.
+const ARCHIVE_INITIAL=50,ARCHIVE_STEP=100;
+const archiveViews=Object.fromEntries(['listening','collection','live'].map(area=>[area,{limit:ARCHIVE_INITIAL,anchor:null,insightsY:0,visited:false}]));
+let archiveDataRevision=0,archiveSnapshot=null,archivePositionEpoch=0;
+function invalidateArchiveData(){archiveDataRevision++;archivePositionEpoch++;archiveSnapshot=null;const more=document.getElementById('archive-more');if(more)more.disabled=true}
 const text=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=String(t);return e};function safe(v){return typeof v==='string'?v:''}function newId(){for(let n=0;n<100;n++){const id=globalThis.crypto?.randomUUID?.()||'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);if(!['listening','collection','live'].some(k=>db[k].some(r=>r.entryId===id)))return id}throw new ArchiveValidationError('entryId: could not generate unique ID / 一意なIDを生成できません')}
 function migrate(value){
  const areas=['listening','collection','live'];
@@ -477,7 +484,7 @@ async function commitDB(candidate,operation={}){
   if(operation.record){const found=db[operation.area]?.filter(r=>r.entryId===operation.id);if(found?.length!==1||found[0]!==operation.record)throw stopped('Operation target mismatch / 操作対象が一致しません')}
   try{
    const result=await lifecycle.save(snapshot,baseRaw,{restore:operation.kind==='restore'});
-   db=result.data;baseRaw=result.raw;recoveryAvailable=result.recoveryAvailable;if(operation.kind==='restore')resumedRestore=false;showRestoreRecovery();
+   db=result.data;invalidateArchiveData();baseRaw=result.raw;recoveryAvailable=result.recoveryAvailable;if(operation.kind==='restore')resumedRestore=false;showRestoreRecovery();
   }catch(e){
    if(!lifecycle.isReady()){loadFailed=true;loadReason=e.message;showStorageState()}
    if(e.published){recoveryAvailable=e.recoveryAvailable;showRestoreRecovery();const error=stopped(e.message);error.published=true;throw error}
@@ -602,17 +609,17 @@ function showDraft(){
  const dialog=document.querySelector('#modal.open .dialog,#live-create-modal.open .dialog');
  if(dialog)dialog.append(notice,confirmation);else $('storage-state').before(notice,confirmation);
 }
-function markExternal(){lifecycle.invalidate();externalChanged=true;$('import-json').multiple=true;$('tab-change').hidden=!!draft;$('tab-change').textContent=conflictMessage()}
+function markExternal(){lifecycle.invalidate();externalChanged=true;invalidateArchiveData();$('import-json').multiple=true;$('tab-change').hidden=!!draft;$('tab-change').textContent=conflictMessage()}
 lifecycle.onChange(markExternal);
 for(const event of ['focus','pageshow'])window.addEventListener(event,()=>{if(!saving&&!operationBusy&&!settingsBusy)lifecycle.changed().then(changed=>{if(changed)markExternal()}).catch(e=>{loadFailed=true;loadReason=e.message;showStorageState()})});
-window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&([KEY,LEGACY_KEY,OLD,'mma-ui-language','mma-ui-grid-display-v1'].includes(e.key)||e.key===null)){lifecycle.invalidate();externalChanged=true;$('import-json').multiple=true;$('tab-change').hidden=!!draft;$('tab-change').textContent=conflictMessage()}});
+window.addEventListener('storage',e=>{if(e.storageArea===localStorage&&([KEY,LEGACY_KEY,OLD,'mma-ui-language','mma-ui-grid-display-v1'].includes(e.key)||e.key===null)){lifecycle.invalidate();externalChanged=true;invalidateArchiveData();$('import-json').multiple=true;$('tab-change').hidden=!!draft;$('tab-change').textContent=conflictMessage()}});
 window.addEventListener('beforeunload',e=>{if(discardReload){discardReload=false;return}if(operationBusy||saving||settingsBusy||draft||$('modal').classList.contains('open')||$('live-create-modal').classList.contains('open')){e.preventDefault();e.returnValue=''}});
 function operationRecord(target,id,expected){
  const rows=db[target];const found=Array.isArray(rows)&&typeof id==='string'&&id.length?rows.filter(r=>r.entryId===id):[];
  if(found.length!==1||(expected&&found[0]!==expected)){alert(isJapanese()?'内部記録IDの重複または操作対象の不一致のため停止しました。画面を開き直し、原本を保管して確認してください。':'Operation stopped: duplicate internal ID or target mismatch. Reopen the record; keep and check the original data.');return null}return found[0];
 }
-async function saveRecord(target,record,replacement){if(!operationRecord(target,record.entryId,record))return false;return saveDB({...db,[target]:db[target].map(x=>x===record?replacement:x)},{operationToken:activeOperation,area:target,id:record.entryId,record,kind:"photo-remove",proposed:replacement})}
-function showStorageState(){
+async function saveRecord(target,record,replacement){if(!operationRecord(target,record.entryId,record))return false;const saved=await saveDB({...db,[target]:db[target].map(x=>x===record?replacement:x)},{operationToken:activeOperation,area:target,id:record.entryId,record,kind:"photo-remove",proposed:replacement});if(saved)render();return saved}
+function showStorageState(){if($('archive-more'))updateArchiveMore();
  const panel=$('storage-state');panel.hidden=!loadFailed;$('import-json').multiple=loadFailed||externalChanged;if(!loadFailed)return;
  $('storage-reason').textContent=storageStoppedMessage()+(loadReason?' '+loadReason:'');
  $('recovery-info').textContent=isJapanese()?'保存領域は消去しないでください。JSON書き出しで読める新旧それぞれを退避できます。読めない原本と回収可能な写真は下のボタンで回収してください。回収ファイルは通常のバックアップではありません。正常な写真付きJSONは別の隔離環境でも復元できます。':'Do not clear browser storage. Export JSON can save each readable branch. Use the button below to recover raw sources and available photos; that recovery file is not a normal backup. Valid photo-inclusive JSON can be restored in another isolated browser.';
@@ -729,18 +736,19 @@ function rememberTabFilters(){const f=tabFilters[section];f.sort=$('sort').value
 function restoreTabFilters(){const f=tabFilters[section];$('sort').value=f.sort;$('group').value=f.group;for(const id of archiveFilterIds)restoreArchiveFilter(id+'-filter',f[id])}
 // UI-only state: no persistence or archive rendering on screen changes.
 let screenMode='archive';
-function setScreen(next){
- screenMode=next;
- const insights=screenMode==='insights';
- $('archive-content').hidden=insights;$('archive-content').inert=insights;
- $('insights-content').hidden=!insights;
+function setScreen(next,{sectionChange=false}={}){
+ const previous=screenMode,state=archiveViews[section];
+ if(!sectionChange&&previous!==next){if(previous==='archive')state.anchor=captureArchivePosition();else state.insightsY=scrollY}
+ screenMode=next;archivePositionEpoch++;
+ const insights=next==='insights';$('archive-content').hidden=insights;$('archive-content').inert=insights;$('insights-content').hidden=!insights;
  for(const area of ['listening','collection','live'])$(area+'-insights').hidden=area!==section;
  if(insights)renderInsights();
- for(const value of ['archive','insights']){const button=$(value+'-screen');button.classList.toggle('active',value===next);button.setAttribute('aria-pressed',String(value===next));}
+ for(const value of ['archive','insights']){const button=$(value+'-screen');button.classList.toggle('active',value===next);button.setAttribute('aria-pressed',String(value===next))}
+ if(!sectionChange&&previous!==next){if(!insights)restoreArchivePosition(state.anchor);else{const epoch=archivePositionEpoch;requestAnimationFrame(()=>{if(epoch===archivePositionEpoch&&screenMode==='insights')window.scrollTo({top:state.insightsY,behavior:'instant'})})}}
 }
 $('archive-screen').onclick=()=>setScreen('archive');
 $('insights-screen').onclick=()=>setScreen('insights');
-function setSection(next){if(sectionFiltersReady)rememberTabFilters();section=next;setScreen('archive');document.querySelectorAll('#sections button').forEach(b=>b.classList.toggle('active',b.dataset.section===next));$('search-panel').hidden=next==='live';$('manual-add-trigger').classList.toggle('hidden',next!=='listening'&&next!=='collection');$('add-live-trigger').classList.toggle('hidden',next!=='live');$('library-title').textContent={listening:'Listening',collection:'Collection',live:'Live'}[next];$('sort').querySelector('[value="date-desc"]').textContent=next==='collection'?'Purchased: Newest':next==='live'?'Show Date: Newest':'Listened: Newest';$('sort').querySelector('[value="date-asc"]').textContent=next==='collection'?'Purchased: Oldest':next==='live'?'Show Date: Oldest':'Listened: Oldest';for(const id of archiveFilterIds)$(id+'-filter').value='';filters();restoreTabFilters();sectionFiltersReady=true;$('filters-wrap').classList.add('hidden');$('sort-wrap').classList.add('hidden');$('filters-icon').textContent='＋';$('filters-toggle').setAttribute('aria-expanded','false');$('sort-toggle').setAttribute('aria-expanded','false');clearSearch();render();showStorageState()};document.querySelectorAll('#sections button').forEach(b=>b.onclick=()=>setSection(b.dataset.section));
+function setSection(next){if(sectionFiltersReady){rememberTabFilters();if(screenMode==='archive')archiveViews[section].anchor=captureArchivePosition();else archiveViews[section].insightsY=scrollY}section=next;setScreen('archive',{sectionChange:true});document.querySelectorAll('#sections button').forEach(b=>b.classList.toggle('active',b.dataset.section===next));$('search-panel').hidden=next==='live';$('manual-add-trigger').classList.toggle('hidden',next!=='listening'&&next!=='collection');$('add-live-trigger').classList.toggle('hidden',next!=='live');$('library-title').textContent={listening:'Listening',collection:'Collection',live:'Live'}[next];$('sort').querySelector('[value="date-desc"]').textContent=next==='collection'?'Purchased: Newest':next==='live'?'Show Date: Newest':'Listened: Newest';$('sort').querySelector('[value="date-asc"]').textContent=next==='collection'?'Purchased: Oldest':next==='live'?'Show Date: Oldest':'Listened: Oldest';for(const id of archiveFilterIds)$(id+'-filter').value='';filters();restoreTabFilters();sectionFiltersReady=true;$('filters-wrap').classList.add('hidden');$('sort-wrap').classList.add('hidden');$('filters-icon').textContent='＋';$('filters-toggle').setAttribute('aria-expanded','false');$('sort-toggle').setAttribute('aria-expanded','false');clearSearch();const state=archiveViews[section];render({anchor:state.anchor,initial:!state.visited});state.visited=true;showStorageState()};document.querySelectorAll('#sections button').forEach(b=>b.onclick=()=>setSection(b.dataset.section));
 function rate(r){if(r.rating===''||r.rating===undefined||r.rating===null)return null;const n=Number(r.rating);return Number.isFinite(n)?n:null}
 function fiveScore(raw){return Math.round((Number(raw)/2)*10)/10}
 const STAR_PATH='M12 2.5 14.94 8.47 21.53 9.43 16.77 14.07 17.89 20.63 12 17.53 6.11 20.63 7.23 14.07 2.47 9.43 9.06 8.47Z';
@@ -886,10 +894,128 @@ function placeDisplayButton(root,heading){
  if(heading){heading.classList.add('display-heading');heading.append(displayOptionsButton)}
  else{const row=text('div','display-options-row');row.append(displayOptionsButton);root.append(row)}
 }
-function render(){syncDisplayButton();if(screenMode==='insights')renderInsights();if(loadFailed){showStorageState();return}for(const direction of ['desc','asc'])$('sort').querySelector('[value="rating-'+direction+'"]').textContent=label('rating')+(isJapanese()?'：'+(direction==='desc'?'高い順':'低い順'):': '+(direction==='desc'?'High to Low':'Low to High'));syncGroupOptions();filters();const root=$('library');root.replaceChildren();$('count').textContent='('+db[section].length+')';const rows=items();if(!rows.length){placeDisplayButton(root);root.append(text('div','empty','No records to display.'));return}const groups=new Map();for(const r of rows){const k=groupName(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}const sort=$('sort').value,dateType=sort.startsWith('date-')?'date':sort.startsWith('release-')?'release':null;let firstGroup=true;for(const [key,records] of groups){const heading=key?text('h3','section',key):null;if(heading)root.append(heading);if(firstGroup){placeDisplayButton(root,heading);firstGroup=false}const container=text('div',mode==='grid'?(section==='live'?'covergrid':'covergrid album-grid'):'');for(const r of records){const b=text('button',mode==='grid'?'coverbtn tile':'listrow');if(mode==='grid')b.classList.add(section==='live'?'live-tile':'album-tile');b.type='button';b.onclick=()=>openView(r.entryId);b.append(art(r));const info=text('div',mode==='list'?'grow':'');info.append(text('div','title',r.title||'Untitled'));if(section!=='live'||mode==='list')info.append(text('div','muted small',section==='live'?(r.venue||'Venue not set'):(r.artist||'Unknown Artist')));if(mode==='grid'){if(section==='live'||displayPreferences[section]!==null){appendDisplaySlots(info,r)}else{if(section!=='live'||rate(r)!==null){const stars=text('div','tile-rating');if(rate(r)!==null)stars.append(ratingReadout(rate(r),true));else stars.setAttribute('aria-hidden','true');info.append(stars)}let keyDate=section==='live'?'date':dateType;if(keyDate){const d=text('div','tile-date',label(keyDate)+(isJapanese()?'：':': ')+(r[keyDate]?r[keyDate].replaceAll('-','/'):'—'));info.append(d)}}}else{if(section!=='live')info.append(text('div','details',label('release')+(isJapanese()?'：':': ')+(r.release||'—')));info.append(text('div','details',label('date')+(isJapanese()?'：':': ')+(r.date||'—')));if(rate(r)!==null){const line=text('div','details');line.append(document.createTextNode(label('rating')+(isJapanese()?'：':': ')),ratingReadout(rate(r),true));info.append(line)}if(r.label)info.append(text('div','details',label('label')+(isJapanese()?'：':': ')+parseLabels(r.label).join(', ')));if(section==='collection'&&r.format)info.append(text('div','details',label('format')+(isJapanese()?'：':': ')+r.format));if(parseGenres(r.genre).length)info.append(text('div','details',label('genre')+(isJapanese()?'：':': ')+parseGenres(r.genre).join(', ')));if(parseTags(r.tags).length)info.append(text('div','details',label('tags')+(isJapanese()?'：':': ')+parseTags(r.tags).join(', ')))}b.append(info);container.append(b)}root.append(container)}}
+// The same button and action area survive all archive renders.
+const archiveMore=text('button','btn alt'),archiveMoreActions=text('div','archive-more-actions');
+archiveMore.id='archive-more';archiveMore.type='button';archiveMore.setAttribute('aria-controls','library');
+archiveMoreActions.id='archive-more-actions';archiveMoreActions.append(archiveMore);archiveMoreActions.hidden=true;
+const archiveAnnouncement=text('span','sr-only');archiveAnnouncement.id='archive-announcement';archiveAnnouncement.setAttribute('role','status');archiveAnnouncement.setAttribute('aria-live','polite');archiveAnnouncement.setAttribute('aria-atomic','true');
+$('library').after(archiveMoreActions,archiveAnnouncement);
+function archiveQuerySignature(){return JSON.stringify([section,$('sort').value,archiveFilterIds.map(id=>{const v=archiveFilterValue(id+'-filter');return v===UNSET_FILTER?['unset']:['value',v]})])}
+function archivePresentationSignature(){return JSON.stringify([mode,$('group').value,$('ui-language').value,displayPreferences[section]])}
+// Keys are language-independent. Labels continue to use the existing groupName.
+function archiveGroupKey(r){
+ const sort=$('sort').value,group=$('group').value;
+ if(group==='none'||(!sort.startsWith('date-')&&!sort.startsWith('release-')))return '';
+ const value=safe(sort.startsWith('date-')?r.date:r.release);
+ let key='unknown';
+ if(group==='year')key=value.slice(0,4)||key;
+ else if(group==='month'&&/^\d{4}-\d{2}/.test(value))key=value.slice(0,7);
+ else if(group==='day'&&/^\d{4}-\d{2}-\d{2}$/.test(value))key=value;
+ else if(group==='week'&&/^\d{4}-\d{2}-\d{2}$/.test(value)){const date=new Date(value+'T00:00:00Z');date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7);key=date.toISOString().slice(0,10)}
+ return group+':'+key;
+}
+function archiveCards(){return [...$('library').querySelectorAll('[data-entry-id]')]}
+function captureArchivePosition(){
+ if(screenMode!=='archive'||$('archive-content').hidden)return archiveViews[section].anchor;
+ const cards=archiveCards(),visible=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight},focused=document.activeElement?.closest('[data-entry-id]');
+ const index=focused&&cards.includes(focused)&&visible(focused)?cards.indexOf(focused):cards.findIndex(visible),target=cards[index];
+ return {id:target?.dataset.entryId||null,top:target?.getBoundingClientRect().top||0,y:scrollY,ids:cards.map(el=>el.dataset.entryId),index:Math.max(0,index),focusId:document.activeElement?.closest('[data-entry-id]')?.dataset.entryId||null};
+}
+function archiveAnchorRecord(anchor,rows){
+ if(!anchor?.id)return null;
+ const ids=new Set(rows.map(r=>r.entryId));if(ids.has(anchor.id))return anchor.id;
+ for(let i=anchor.index+1;i<anchor.ids.length;i++)if(ids.has(anchor.ids[i]))return anchor.ids[i];
+ for(let i=Math.min(anchor.index-1,anchor.ids.length-1);i>=0;i--)if(ids.has(anchor.ids[i]))return anchor.ids[i];
+ return null;
+}
+function focusArchiveEntry(id){const card=archiveSnapshot?.cards.get(id);if(card?.isConnected)card.focus({preventScroll:true})}
+function restoreArchivePosition(anchor,{top=false,focus=false}={}){
+ const epoch=++archivePositionEpoch,area=section;
+ if(!anchor?.id&&!top){window.scrollTo({top:anchor?.y||0,behavior:'instant'});archiveViews[area].anchor=anchor;return}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(epoch!==archivePositionEpoch||section!==area||screenMode!=='archive')return;
+  if(top){const y=$('library').getBoundingClientRect().top+scrollY;window.scrollTo({top:Math.max(0,y-16),behavior:'instant'})}
+  else if(anchor){
+   const id=archiveSnapshot?.cards.has(anchor.id)?anchor.id:archiveAnchorRecord(anchor,archiveSnapshot?.rows||[]),card=archiveSnapshot?.cards.get(id);
+   if(card){const delta=card.getBoundingClientRect().top-anchor.top;if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'})}
+   else window.scrollTo({top:anchor.y,behavior:'instant'});
+   if(focus&&!document.querySelector('.modal.open'))focusArchiveEntry(archiveSnapshot?.cards.has(anchor.focusId)?anchor.focusId:id);
+  }
+  archiveViews[area].anchor=captureArchivePosition();
+ }));
+}
+// Cancel delayed correction on an explicit user scroll, not on native scroll anchoring.
+for(const event of ['wheel','touchmove'])window.addEventListener(event,()=>{archivePositionEpoch++},{passive:true});
+window.addEventListener('keydown',event=>{if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(event.key)&&!event.target.closest('input,textarea,select,[contenteditable]'))archivePositionEpoch++});
+function updateArchiveMore(){
+ const snap=archiveSnapshot;archiveMore.textContent=isJapanese()?'さらに表示':'Show more';
+ archiveMoreActions.hidden=!snap||snap.rendered>=snap.rows.length;
+ archiveMore.disabled=!snap||snap.busy||loadFailed||externalChanged;
+}
+function archiveCard(r,dateType){
+const b=text('button',mode==='grid'?'coverbtn tile':'listrow');if(mode==='grid')b.classList.add(section==='live'?'live-tile':'album-tile');b.type='button';b.dataset.entryId=r.entryId;b.onclick=()=>openView(r.entryId);b.append(art(r));const info=text('div',mode==='list'?'grow':'');info.append(text('div','title',r.title||'Untitled'));if(section!=='live'||mode==='list')info.append(text('div','muted small',section==='live'?(r.venue||'Venue not set'):(r.artist||'Unknown Artist')));if(mode==='grid'){if(section==='live'||displayPreferences[section]!==null){appendDisplaySlots(info,r)}else{if(section!=='live'||rate(r)!==null){const stars=text('div','tile-rating');if(rate(r)!==null)stars.append(ratingReadout(rate(r),true));else stars.setAttribute('aria-hidden','true');info.append(stars)}let keyDate=section==='live'?'date':dateType;if(keyDate){const d=text('div','tile-date',label(keyDate)+(isJapanese()?'：':': ')+(r[keyDate]?r[keyDate].replaceAll('-','/'):'—'));info.append(d)}}}else{if(section!=='live')info.append(text('div','details',label('release')+(isJapanese()?'：':': ')+(r.release||'—')));info.append(text('div','details',label('date')+(isJapanese()?'：':': ')+(r.date||'—')));if(rate(r)!==null){const line=text('div','details');line.append(document.createTextNode(label('rating')+(isJapanese()?'：':': ')),ratingReadout(rate(r),true));info.append(line)}if(r.label)info.append(text('div','details',label('label')+(isJapanese()?'：':': ')+parseLabels(r.label).join(', ')));if(section==='collection'&&r.format)info.append(text('div','details',label('format')+(isJapanese()?'：':': ')+r.format));if(parseGenres(r.genre).length)info.append(text('div','details',label('genre')+(isJapanese()?'：':': ')+parseGenres(r.genre).join(', ')));if(parseTags(r.tags).length)info.append(text('div','details',label('tags')+(isJapanese()?'：':': ')+parseTags(r.tags).join(', ')))}b.append(info);return b;
+}
+function appendArchiveRange(snap,limit){
+ const end=Math.min(limit,snap.rows.length),sort=$('sort').value,dateType=sort.startsWith('date-')?'date':sort.startsWith('release-')?'release':null;
+ while(snap.rendered<end){
+  const part=snap.parts[snap.partIndex];
+  if(!part.container){
+   const heading=part.title?text('h3','section',part.title):null;if(heading)$('library').append(heading);
+   if(snap.partIndex===0)placeDisplayButton($('library'),heading);
+   part.container=text('div',mode==='grid'?(section==='live'?'covergrid':'covergrid album-grid'):'');$('library').append(part.container);
+  }
+  const fragment=document.createDocumentFragment(),count=Math.min(end-snap.rendered,part.records.length-snap.partOffset);
+  for(const r of part.records.slice(snap.partOffset,snap.partOffset+count)){const card=archiveCard(r,dateType);snap.cards.set(r.entryId,card);fragment.append(card)}
+  part.container.append(fragment);snap.rendered+=count;snap.partOffset+=count;
+  if(snap.partOffset===part.records.length){snap.partIndex++;snap.partOffset=0}
+ }
+}
+function render(options={}){
+ const state=archiveViews[section],anchor=options.anchor===undefined?captureArchivePosition():options.anchor;
+ const wantsFocus=!!(editing||anchor?.focusId);
+ if(options.reset)state.limit=ARCHIVE_INITIAL;
+ syncDisplayButton();if(screenMode==='insights')renderInsights();
+ if(loadFailed){archiveSnapshot=null;updateArchiveMore();showStorageState();return}
+ for(const direction of ['desc','asc'])$('sort').querySelector('[value="rating-'+direction+'"]').textContent=label('rating')+(isJapanese()?'：'+(direction==='desc'?'高い順':'低い順'):': '+(direction==='desc'?'High to Low':'Low to High'));
+ syncGroupOptions();filters();
+ const groups=new Map();for(const r of items()){const key=archiveGroupKey(r);if(!groups.has(key))groups.set(key,{key,title:groupName(r),records:[],container:null});groups.get(key).records.push(r)}
+ // Flatten the complete Map before taking a prefix: noncontiguous unknown dates
+ // must keep the legacy Map display order, not a new contiguous-segment order.
+ const parts=[...groups.values()],rows=parts.flatMap(part=>part.records);
+ const snap={area:section,revision:archiveDataRevision,query:archiveQuerySignature(),presentation:archivePresentationSignature(),parts,rows,cards:new Map(),rendered:0,partIndex:0,partOffset:0,busy:false};
+ archiveSnapshot=snap;
+ if(!options.reset&&anchor){const id=archiveAnchorRecord(anchor,rows),index=rows.findIndex(r=>r.entryId===id);if(index>=state.limit)state.limit=ARCHIVE_INITIAL+Math.ceil((index+1-ARCHIVE_INITIAL)/ARCHIVE_STEP)*ARCHIVE_STEP}
+ $('library').replaceChildren();$('count').textContent='('+db[section].length+')';
+ if(!rows.length){placeDisplayButton($('library'));$('library').append(text('div','empty','No records to display.'))}
+ else appendArchiveRange(snap,state.limit);
+ updateArchiveMore();
+ if(screenMode==='archive'){
+  if(options.initial){archivePositionEpoch++;window.scrollTo({top:0,behavior:'instant'})}
+  else restoreArchivePosition(anchor,{top:!!options.top,focus:wantsFocus});
+ }
+}
+archiveMore.onclick=event=>{
+ const snap=archiveSnapshot;
+ if(loadFailed||externalChanged||screenMode!=='archive'||snap?.busy)return;
+ if(!snap||snap.area!==section||snap.revision!==archiveDataRevision||snap.query!==archiveQuerySignature()||snap.presentation!==archivePresentationSignature()){
+  const reset=!!snap&&snap.query!==archiveQuerySignature();render({reset,top:reset});return;
+ }
+ if(snap.rendered>=snap.rows.length)return;
+ const anchor=captureArchivePosition(),before=snap.rendered,hadFocus=document.activeElement===archiveMore;
+ snap.busy=true;archiveMore.disabled=true;archiveAnnouncement.textContent='';
+ try{
+  archiveViews[section].limit+=ARCHIVE_STEP;appendArchiveRange(snap,archiveViews[section].limit);updateArchiveMore();
+  if(hadFocus||event.detail===0){const first=snap.rows[before];focusArchiveEntry(first?.entryId)}
+  restoreArchivePosition(anchor);
+  setTimeout(()=>{if(archiveSnapshot===snap&&section===snap.area&&screenMode==='archive')archiveAnnouncement.textContent=isJapanese()?(snap.rendered-before)+'件を追加しました。':'Added '+(snap.rendered-before)+((snap.rendered-before)===1?' record.':' records.')},0);
+ }finally{
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{snap.busy=false;if(archiveSnapshot===snap)updateArchiveMore()}));
+ }
+};
+
 let viewed=null,viewedSection=null;
-function openView(id){const r=operationRecord(section,id);if(!r)return;viewed=id;viewedSection=section;const root=$('view-content');root.replaceChildren();const hero=text('div','detail-hero'),mid=text('div','grow');mid.append(text('div','title',r.title||'Untitled'),text('div','muted',section==='live'?(r.venue||''):r.artist||''));if(section!=='live')hero.append(art(r));hero.append(mid);root.append(hero);const rows=section==='live'?[['date',r.date],['rating',rate(r)!==null?rate(r):''],['tags',parseTags(r.tags).join(', ')],['memo',r.memo]]:[['release',r.release],['date',r.date],['rating',rate(r)!==null?rate(r):''],['label',parseLabels(r.label).join(', ')],['genre',parseGenres(r.genre).join(', ')],['tags',parseTags(r.tags).join(', ')],...(section==='collection'?[['store',r.store],['format',r.format],['price',r.price],['condition',r.condition]]:[]),['memo',r.memo]];const tbl=text('div','detail-table');for(const [k,v] of rows){if(k==='memo')continue;tbl.append(text('div','k',label(k)));if(k==='rating'&&v!=='')tbl.append(ratingReadout(v));else tbl.append(text('div','',v||'—'))}root.append(tbl);if(section==='live'&&liveArtists(r).length){const artists=text('div','detail-notes');artists.append(text('strong','',isJapanese()?'アーティスト':'Artists'));const list=text('ul','live-artist-list');for(const name of liveArtists(r))list.append(text('li','',name));artists.append(list);root.append(artists)}if(r.memo){const notes=text('div','detail-notes');notes.append(text('strong','',label('memo')),text('div','',r.memo));root.append(notes)}if(section==='live'&&r.photo){const photo=text('img','detail-photo');photo.src=r.photo;photo.alt='Live photo';root.append(photo)}$('view-heading').textContent=isJapanese()?'詳細':'Details';$('view-close').textContent=isJapanese()?'閉じる':'Close';$('view-edit').textContent=isJapanese()?'編集':'Edit';$('view-modal').classList.add('open')}
-function closeView(){$('view-modal').classList.remove('open')};$('view-close').onclick=closeView;$('view-modal').onclick=e=>{if(e.target===$('view-modal'))closeView()};$('view-edit').onclick=()=>{const id=viewed;if(viewedSection!==section){operationRecord('',id);return}closeView();openEdit(id)};
+function openView(id){const r=operationRecord(section,id);if(!r)return;viewed=id;viewedSection=section;const root=$('view-content');root.replaceChildren();const hero=text('div','detail-hero'),mid=text('div','grow');mid.append(text('div','title',r.title||'Untitled'),text('div','muted',section==='live'?(r.venue||''):r.artist||''));if(section!=='live')hero.append(art(r));hero.append(mid);root.append(hero);const rows=section==='live'?[['date',r.date],['rating',rate(r)!==null?rate(r):''],['tags',parseTags(r.tags).join(', ')],['memo',r.memo]]:[['release',r.release],['date',r.date],['rating',rate(r)!==null?rate(r):''],['label',parseLabels(r.label).join(', ')],['genre',parseGenres(r.genre).join(', ')],['tags',parseTags(r.tags).join(', ')],...(section==='collection'?[['store',r.store],['format',r.format],['price',r.price],['condition',r.condition]]:[]),['memo',r.memo]];const tbl=text('div','detail-table');for(const [k,v] of rows){if(k==='memo')continue;tbl.append(text('div','k',label(k)));if(k==='rating'&&v!=='')tbl.append(ratingReadout(v));else tbl.append(text('div','',v||'—'))}root.append(tbl);if(section==='live'&&liveArtists(r).length){const artists=text('div','detail-notes');artists.append(text('strong','',isJapanese()?'アーティスト':'Artists'));const list=text('ul','live-artist-list');for(const name of liveArtists(r))list.append(text('li','',name));artists.append(list);root.append(artists)}if(r.memo){const notes=text('div','detail-notes');notes.append(text('strong','',label('memo')),text('div','',r.memo));root.append(notes)}if(section==='live'&&r.photo){const photo=text('img','detail-photo');photo.src=r.photo;photo.alt='Live photo';root.append(photo)}$('view-heading').textContent=isJapanese()?'詳細':'Details';$('view-close').textContent=isJapanese()?'閉じる':'Close';$('view-edit').textContent=isJapanese()?'編集':'Edit';$('view-modal').classList.add('open');$('view-close').focus({preventScroll:true})}
+function closeView(){$('view-modal').classList.remove('open');if(viewedSection===section)focusArchiveEntry(viewed)};$('view-close').onclick=closeView;$('view-modal').onclick=e=>{if(e.target===$('view-modal'))closeView()};$('view-edit').onclick=()=>{const id=viewed;if(viewedSection!==section){operationRecord('',id);return}closeView();openEdit(id)};
 function prepareRating(id,value){
  const control=document.querySelector('.rating-widget[data-target="'+id+'"]');if(!control)return;
  const input=$(id),display=control.querySelector('.rating-value'),slider=control.querySelector('.star-rating');
@@ -1177,11 +1303,11 @@ function preserveUneditedLiveFields(update){
  }
 }
 $('save').onclick=async()=>{if(!canSave())return;const target=section;if(editingSection!==target){operationRecord('',editing);return}const isNew=section!=='live'&&!!pendingRecord;const r=isNew?pendingRecord:operationRecord(section,editing);if(!r)return;try{validateDateSelect(section==='live'?'e-live-date':'date');if(section!=='live')validateDateSelect('release-edit');const update={memo:$('memo').value};if(section==='live'){if(!$('e-live-title').value.trim())throw stopped(isJapanese()?'公演名を入力してください。':'Enter a show name.');if($('e-live-tags').value!==$('e-live-tags').dataset.originalValue)update.tags=parseInput($('e-live-tags').value);const artists=readLiveArtists('e-live-artists');if(artists.length||Object.hasOwn(r,'artists'))update.artists=artists;Object.assign(update,{date:$('e-live-date').value,title:$('e-live-title').value.trim(),venue:$('e-live-venue').value,rating:validateRating($('e-live-rating').value)});if($('e-live-photo').files[0])update.photo=await resizePhoto($('e-live-photo').files[0])}else{update.artist=$('manual-artist').value.trim();update.title=$('manual-title').value.trim();if(!update.title||!update.artist||(isNew&&r.id&&update.artist==='Unknown Artist'))throw stopped(isJapanese()?'アルバム名とアーティスト名を入力してください。':'Enter an album title and artist.');const rel=$('release-edit').value.trim();if(rel&&!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(rel))throw stopped(isJapanese()?'発売日の入力を確認してください。':'Check the release date.');update.release=rel;update.date=$('date').value;update.rating=validateRating($('rating').value);for(const field of ['genre','tags','label'])if($(field).value!==$(field).dataset.originalValue){const values=parseInput($(field).value);update[field]=field==='tags'?values:values.join(', ');}if($('album-photo').files[0])update.photo=await resizePhoto($('album-photo').files[0]);if(section==='collection')for(const k of ['store','format','price','condition'])update[k]=$(k).value;if(update.format==='Digital')update.condition='';}if(section!==target||(!isNew&&!operationRecord(target,r.entryId,r)))return;if(section==='live')preserveUneditedLiveFields(update);const replacement={...r,...update};const candidate={...db,[target]:isNew?[replacement,...db[target]]:db[target].map(x=>x===r?replacement:x)};if(!await saveDB(candidate,{operationToken:activeOperation,area:target,id:r.entryId,record:isNew?null:r,kind:isNew?"create":"edit",proposed:replacement}))return;if(isNew)clearSearch();render();close()}catch(e){captureFormFailure(e)}};
-function close(){if(pendingDraft()){preserveDraft();return}$('modal').classList.remove('open');editing=null;pendingRecord=null}$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};$('remove-photo').onclick=async()=>{if(!canSave())return;if(editingSection!==section){operationRecord('',editing);return}const r=section==='live'?operationRecord('live',editing):null;if(!r)return;if(r.photo&&!await saveRecord(section,r,{...r,photo:''}))return;clearLivePhoto('e-live-photo');refreshLivePhoto('e-live-photo','');$('change-live-photo').focus()};$('remove-album-photo').onclick=async()=>{if(!canSave())return;if(editingSection!==section){operationRecord('',editing);return}const r=operationRecord(section,editing);if(!r)return;if(!await saveRecord(section,r,{...r,photo:''}))return;$('existing-album-photo').classList.add('hidden');$('remove-album-photo').classList.add('hidden')};function askDelete(){return new Promise(resolve=>{const dialog=$('delete-confirm-modal'),finish=choice=>{dialog.classList.remove('open');$('delete-accept').onclick=null;$('delete-cancel').onclick=null;resolve(choice)};$('delete-prompt').textContent=isJapanese()?'この記録を削除しますか？':'Delete this record?';$('delete-cancel').textContent=isJapanese()?'キャンセル':'Cancel';$('delete-accept').textContent=isJapanese()?'削除':'Delete';dialog.classList.add('open');$('delete-accept').onclick=()=>finish(true);$('delete-cancel').onclick=()=>finish(false)})}
+function close(){if(pendingDraft()){preserveDraft();return}const id=editing;$('modal').classList.remove('open');editing=null;pendingRecord=null;focusArchiveEntry(id)}$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};$('remove-photo').onclick=async()=>{if(!canSave())return;if(editingSection!==section){operationRecord('',editing);return}const r=section==='live'?operationRecord('live',editing):null;if(!r)return;if(r.photo&&!await saveRecord(section,r,{...r,photo:''}))return;clearLivePhoto('e-live-photo');refreshLivePhoto('e-live-photo','');$('change-live-photo').focus()};$('remove-album-photo').onclick=async()=>{if(!canSave())return;if(editingSection!==section){operationRecord('',editing);return}const r=operationRecord(section,editing);if(!r)return;if(!await saveRecord(section,r,{...r,photo:''}))return;$('existing-album-photo').classList.add('hidden');$('remove-album-photo').classList.add('hidden')};function askDelete(){return new Promise(resolve=>{const dialog=$('delete-confirm-modal'),finish=choice=>{dialog.classList.remove('open');$('delete-accept').onclick=null;$('delete-cancel').onclick=null;resolve(choice)};$('delete-prompt').textContent=isJapanese()?'この記録を削除しますか？':'Delete this record?';$('delete-cancel').textContent=isJapanese()?'キャンセル':'Cancel';$('delete-accept').textContent=isJapanese()?'削除':'Delete';dialog.classList.add('open');$('delete-accept').onclick=()=>finish(true);$('delete-cancel').onclick=()=>finish(false)})}
 $('delete').onclick=async()=>{if(!canSave())return;const target=section,id=editing;if(editingSection!==target){operationRecord('',id);return}const r=operationRecord(target,id);if(!r)return;if(!await askDelete())return;if(!operationRecord(target,id,r))return;if(!await saveDB({...db,[target]:db[target].filter(x=>x!==r)},{operationToken:activeOperation,area:target,id,record:r,kind:"delete"}))return;render();close()};
 $('live-form').onsubmit=async e=>{e.preventDefault();if(!canSave())return;try{validateDateSelect('live-date');const title=$('live-title').value.trim();if(!title)return;const photo=await resizePhoto($('live-photo').files[0]);const r={entryId:newId(),title,tags:parseInput($('live-tags').value),artists:readLiveArtists('live-artists'),date:$('live-date').value,venue:$('live-venue').value,rating:validateRating($('live-rating').value),memo:$('live-notes').value,photo,added:new Date().toISOString()};if(!await saveDB({...db,live:[r,...db.live]},{operationToken:activeOperation,area:"live",id:r.entryId,kind:"create-live",proposed:r}))return;$('live-form').reset();clearLivePhoto('live-photo');artistEditor('live-artists');refreshDateSelect('live-date');prepareRating('live-rating','');$('live-create-modal').classList.remove('open');render()}catch(err){captureFormFailure(err)}};
 const actions=text('div','filter-actions');const oldButton=$('filters-toggle');oldButton.parentElement.insertBefore(actions,oldButton);actions.append(oldButton);const sortButton=text('button','btn ghost',isJapanese()?'↕\n並べ替え':'↕\nSort');sortButton.id='sort-toggle';sortButton.type='button';sortButton.setAttribute('aria-expanded','false');sortButton.setAttribute('aria-controls','sort-wrap');actions.insertBefore(sortButton,oldButton);const sortWrap=text('div','hidden');sortWrap.id='sort-wrap';$('filters-wrap').before(sortWrap);sortWrap.append($('sort'),$('group'));oldButton.setAttribute('aria-controls','filters-wrap');oldButton.innerHTML='☷ <span id="filter-label">Filter</span> <span id="filters-icon">＋</span>';function closeSort(){sortWrap.classList.add('hidden');sortButton.setAttribute('aria-expanded','false')}function closeFilter(){$('filters-wrap').classList.add('hidden');oldButton.setAttribute('aria-expanded','false');$('filters-icon').textContent='＋'}sortButton.onclick=()=>{const open=sortWrap.classList.contains('hidden');closeFilter();sortWrap.classList.toggle('hidden',!open);sortButton.setAttribute('aria-expanded',String(open))};oldButton.onclick=()=>{const open=$('filters-wrap').classList.contains('hidden');closeSort();$('filters-wrap').classList.toggle('hidden',!open);oldButton.setAttribute('aria-expanded',String(open));$('filters-icon').textContent=open?'−':'＋'};function refreshFilterButtons(){sortButton.textContent=isJapanese()?'↕\n並べ替え':'↕\nSort';$('filter-label').textContent=isJapanese()?'絞り込み':'Filter'}document.getElementById('ui-language').addEventListener('change',refreshFilterButtons);refreshFilterButtons();
-for(const k of ['sort','group',...archiveFilterIds.map(id=>id+'-filter')])$(k).onchange=render;function view(v){mode=v;for(const value of ['grid','list'])$(value+'-tab').setAttribute('aria-pressed',String(value===v));$('grid-tab').classList.toggle('active',v==='grid');$('list-tab').classList.toggle('active',v==='list');render()}$('grid-tab').onclick=()=>view('grid');$('list-tab').onclick=()=>view('list');
+for(const k of ['sort',...archiveFilterIds.map(id=>id+'-filter')])$(k).onchange=event=>{const language=event.detail?.archiveLanguage;render({reset:!language,top:!language})};$('group').onchange=()=>render();function view(v){mode=v;for(const value of ['grid','list'])$(value+'-tab').setAttribute('aria-pressed',String(value===v));$('grid-tab').classList.toggle('active',v==='grid');$('list-tab').classList.toggle('active',v==='list');render()}$('grid-tab').onclick=()=>view('grid');$('list-tab').onclick=()=>view('list');
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=text('a');a.href=url;a.download=name;a.dataset.mlaDownload='true';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000)}$('export-json').onclick=async()=>{try{
  let portable;
  if(loadFailed||externalChanged){
@@ -1262,14 +1388,14 @@ async function importStopped(files){
  const selected=candidates[Number(answer)-1];
  if(!confirm((isJapanese()?'回収用の退避は、現在の検証済み記録に更新されます。JSONを先に保管してください。\n':'The recovery copy will be updated to the current verified records. Keep your JSON files first.\n')+selected.name+'\n'+['listening','collection','live'].map(a=>a+': '+selected.data[a].length+' / photos: '+selected.data[a].filter(r=>r.photo).length).join('\n')+'\n'+(isJapanese()?'このJSONを採用しますか？新旧の退避ファイルは保管してください。':'Adopt this JSON? Keep every branch backup.')))return;
  const result=await lifecycle.recover(selected.data);
- db=result.data;baseRaw=result.raw;recoveryAvailable=result.recoveryAvailable;resumedRestore=false;showRestoreRecovery();externalChanged=false;loadFailed=false;loadReason='';draft=null;draftContext=null;showDraft();enableAfterRecovery();render();showStorageState();
+ db=result.data;invalidateArchiveData();baseRaw=result.raw;recoveryAvailable=result.recoveryAvailable;resumedRestore=false;showRestoreRecovery();externalChanged=false;loadFailed=false;loadReason='';draft=null;draftContext=null;showDraft();enableAfterRecovery();render();showStorageState();
  alert(isJapanese()?'復旧しました。記録と写真を確認してください。':'Recovered. Check records and photos.');
 }
 MLAArchiveToolbar({japanese:isJapanese,getMode:()=>mode,view,closeSort,closeFilter,filterIds:archiveFilterIds});
 MLAMobileNavigation({busy:()=>operationBusy||saving||settingsBusy||startupShell.inert,
  unsaved:()=>!!pendingDraft()||!!document.querySelector('#modal.open,#live-create-modal.open'),
  getSection:()=>section,setSection:next=>setSection(next),archiveVisible:()=>screenMode==='archive',japanese:isJapanese});
-setSection('listening');showStorageState();showRestoreRecovery();startupShell.inert=false;startupShell.removeAttribute('aria-busy');
+setSection('listening');showStorageState();showRestoreRecovery();startupShell.inert=false;startupShell.removeAttribute('aria-busy');if(archiveReload)requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo({top:0,behavior:'instant'});history.scrollRestoration='auto'}));
 if(externalChanged){$('tab-change').hidden=false;$('tab-change').textContent=conflictMessage()}
 
 
@@ -1332,7 +1458,7 @@ function refreshCustomControls(){
   });
  }
 }
-select.addEventListener('change',()=>{lang=select.value;update();refreshCustomControls();const activeSort=document.getElementById('sort');if(activeSort){activeSort.dispatchEvent(new Event('change'));}});update();refreshCustomControls();
+select.addEventListener('change',()=>{lang=select.value;update();refreshCustomControls();const activeSort=document.getElementById('sort');if(activeSort){activeSort.dispatchEvent(new CustomEvent('change',{detail:{archiveLanguage:true}}));}});update();refreshCustomControls();
 })();
 </script>
 </body></html>

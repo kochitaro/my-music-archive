@@ -1,0 +1,22 @@
+[
+  {
+    "test": "mobile_navigation",
+    "engine": "chromium",
+    "exit": 0
+  },
+  {
+    "test": "pull_refresh_stability",
+    "engine": "chromium",
+    "exit": 0
+  },
+  {
+    "test": "pull_distance_top_idle",
+    "engine": "chromium",
+    "exit": 0
+  },
+  {
+    "test": "retractable_toolbar",
+    "engine": "chromium",
+    "exit": 1
+  }
+]

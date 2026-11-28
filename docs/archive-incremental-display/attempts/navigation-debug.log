@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/mla-implementation/tests/archive_incremental_navigation.py", line 50, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/mla-implementation/tests/archive_incremental_navigation.py", line 29, in main
+    p.locator('#archive-view-toggle').click();frames(p);assert len(ids(p))==150 and p.locator('#library .listrow').count()==150,(width,lang,len(ids(p)),p.locator('#library .listrow').count(),p.locator('#archive-view-toggle').text_content(),p.evaluate('incrementalProbe.state()'))
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (393, 'ja', 150, 0, '▦\nグリッド', {'limit': 150, 'rendered': 150, 'revision': 1, 'snapshotRevision': 1})

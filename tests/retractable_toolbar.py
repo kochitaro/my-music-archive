@@ -61,7 +61,7 @@ with sync_playwright() as pw:
      p.locator('#sort-toggle').focus();p.keyboard.press('Enter');expect(p.locator('.toolbar-panel-close')).to_be_focused();p.keyboard.press('Tab');expect(p.locator('#sort')).to_be_focused();p.keyboard.press('Escape');expect(panels).to_be_hidden()
      p.locator('#insights-screen').click();expect(bar).to_be_hidden();assert padding()==0;p.locator('#archive-screen').click()
      p.locator('#add-live-trigger' if area=='live' else '#manual-add-trigger').click();expect(bar).to_be_hidden();assert padding()==0;p.locator('#close-live-create' if area=='live' else '#close').click();expect(bar).to_be_visible()
-    p.locator('[data-section=listening]').click();p.evaluate('scrollTo(0,600)');settle()
+    p.locator('[data-section=listening]').click();settle();p.evaluate('scrollTo(0,600)');settle()
     for collapse in [False,True]:
      if collapse:handle.click();settle()
      p.evaluate('scrollBy(0,3)');settle();top=p.locator('#back-to-top');expect(top).to_be_visible()
