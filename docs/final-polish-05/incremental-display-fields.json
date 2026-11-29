@@ -1,0 +1,268 @@
+[
+  {
+    "area": "listening",
+    "lang": "ja",
+    "field": "rating",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "ja",
+    "field": "date",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "ja",
+    "field": "release",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "ja",
+    "field": "label",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "ja",
+    "field": "genre",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "ja",
+    "field": "tags",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "en",
+    "field": "tags",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "en",
+    "field": "rating",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "en",
+    "field": "date",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "en",
+    "field": "release",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "en",
+    "field": "label",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "listening",
+    "lang": "en",
+    "field": "genre",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "rating",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "date",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "release",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "label",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "genre",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "tags",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "format",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "ja",
+    "field": "store",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "store",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "rating",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "date",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "release",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "label",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "genre",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "tags",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "collection",
+    "lang": "en",
+    "field": "format",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "ja",
+    "field": "date",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "ja",
+    "field": "venue",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "ja",
+    "field": "artists",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "ja",
+    "field": "rating",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "ja",
+    "field": "memo",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "en",
+    "field": "memo",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "en",
+    "field": "date",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "en",
+    "field": "venue",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "en",
+    "field": "artists",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  },
+  {
+    "area": "live",
+    "lang": "en",
+    "field": "rating",
+    "capacity": 150,
+    "dataRevisionUnchanged": true
+  }
+]

@@ -41,6 +41,23 @@ globalThis.MLAArchiveToolbar = function ({japanese,getMode,view,closeSort,closeF
  document.querySelector('.filter-control').remove();
  toggle.onclick=()=>{view(getMode()==='grid'?'list':'grid');sync()};
  const close=document.createElement('button');close.type='button';close.className='toolbar-panel-close';panels.prepend(close);
+ // Keep the native select as the full-row interaction surface. The mirrored text
+ // is presentation only; counted options and existing change handlers stay intact.
+ const rows=[];
+ for(const id of ['sort','group',...filterIds.map(id=>id+'-filter')]){
+  const select=$(id),row=document.createElement('div');row.className='toolbar-setting';
+  const name=document.createElement('span'),value=document.createElement('span');
+  name.className='toolbar-setting-name';value.className='toolbar-setting-value';
+  name.setAttribute('aria-hidden','true');value.setAttribute('aria-hidden','true');
+  select.before(row);row.append(name,value,select);rows.push({select,row,name,value});
+ }
+ const reset=document.createElement('button');reset.type='button';reset.className='toolbar-filter-reset';
+ $('filters-wrap').append(reset);
+ reset.onclick=()=>{
+  for(const id of filterIds)$(id+'-filter').value='';
+  // One existing change handler performs the normal reset/render for the whole query.
+  $(filterIds[0]+'-filter').dispatchEvent(new Event('change',{bubbles:true}));
+ };
  function closePanels(){closeSort();closeFilter();syncPanels()}
  close.onclick=()=>{const target=$('sort-toggle').getAttribute('aria-expanded')==='true'?$('sort-toggle'):$('filters-toggle');closePanels();target.focus()};
  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panels.hidden){e.preventDefault();close.click()}});
@@ -54,12 +71,21 @@ globalThis.MLAArchiveToolbar = function ({japanese,getMode,view,closeSort,closeF
   const archive=!$('archive-content').hidden,modal=!!document.querySelector('.modal.open,[role="alertdialog"]:not([hidden])');
   if(bar.hidden!==(!archive||modal))bar.hidden=!archive||modal;
   document.body.classList.toggle('has-archive-toolbar',archive&&!modal);
-  if(!archive||modal)closePanels();
+  if((!archive||modal)&&[$('sort-wrap'),$('filters-wrap')].some(el=>!el.classList.contains('hidden')))closePanels();
   const ja=japanese(),grid=getMode()==='grid';
   attr(bar,'aria-label',ja?'アーカイブ操作':'Archive actions');
   content(toggle,(grid?'▦':'☰')+'\n'+(ja?(grid?'グリッド':'リスト'):(grid?'Grid':'List')));
   attr(toggle,'aria-label',(ja?'表示切替：':'Switch view: ')+(ja?(grid?'グリッド表示中':'リスト表示中'):(grid?'Grid selected':'List selected')));
-  content(close,ja?'閉じる':'Close');
+  content(close,'×');attr(close,'aria-label',ja?'閉じる':'Close');
+  content(reset,ja?'絞り込みを解除':'Clear filters');
+  for(const {select,row,name,value} of rows){
+   const hidden=select.hidden||select.classList.contains('hidden');if(row.hidden!==hidden)row.hidden=hidden;
+   const title=select.id==='sort'?(ja?'並べ替え':'Sort by'):select.id==='group'?(ja?'グループ化':'Grouping'):select.getAttribute('aria-label');
+   content(name,title);if(select.id==='sort'||select.id==='group')attr(select,'aria-label',title);
+   const option=select.selectedOptions[0];
+   content(value,select.id.endsWith('-filter')?(select.value===''?(ja?'すべて':'All'):option?.textContent.replace(/ \(\d+\)$/,'')||''):option?.textContent||'');
+   row.classList.toggle('is-disabled',select.disabled);
+  }
   attr(handle,'aria-label',collapsed?(ja?'操作バーを展開':'Expand action bar'):(ja?'操作バーを収納':'Collapse action bar'));
   attr(handle,'aria-expanded',String(!collapsed));
   content($('sort-toggle'),'↕\n'+(ja?'並べ替え':'Sort'));
@@ -76,5 +102,6 @@ globalThis.MLAArchiveToolbar = function ({japanese,getMode,view,closeSort,closeF
  for(const modal of document.querySelectorAll('.modal'))new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['class']});
  new ResizeObserver(()=>{if(!bar.hidden)document.body.style.setProperty('--archive-toolbar-occupied',bar.getBoundingClientRect().height+'px')}).observe(bar);
  for(const id of ['sort-wrap','filters-wrap'])new MutationObserver(syncPanels).observe($(id),{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(panels,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','disabled','class','aria-label']});
  document.addEventListener('change',sync);sync();
 };

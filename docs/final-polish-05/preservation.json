@@ -1,0 +1,19 @@
+{
+  "allStoresAndLocalStorageEqual": true,
+  "exports": {
+    "json": {
+      "bytes": 6514860,
+      "sha256": "0b017eba88c0c0eca2921c993e2b8bd60932e4faf8119cc4d489bb775dcf4a1f"
+    },
+    "csv": {
+      "bytes": 315373,
+      "sha256": "6861ee67f109facf7feb66fa72cb66a92b02921e16ccd5a2ff248c7dff14823c"
+    }
+  },
+  "counts": {
+    "listening": 251,
+    "collection": 251,
+    "live": 251
+  },
+  "pageErrors": []
+}

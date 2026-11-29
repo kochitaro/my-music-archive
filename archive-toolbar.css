@@ -12,10 +12,18 @@ body.archive-toolbar-collapsed{--archive-bar-height:calc(29px + env(safe-area-in
 #archive-toolbar #filter-label{font-size:12px}
 #archive-toolbar #filters-icon{display:none}
 #archive-toolbar .has-filter::after{content:'';position:absolute;top:7px;left:calc(50% + 12px);width:7px;height:7px;background:#c6e7ef;border-radius:50%}
-#archive-toolbar-panels{max-width:998px;margin:auto;padding:10px 14px;background:#202834;border:1px solid #536171;border-radius:14px 14px 0 0;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain}
-#archive-toolbar-panels .field{width:100%;font-size:16px;min-height:44px}
-#archive-toolbar-panels #sort-wrap,#archive-toolbar-panels #filters-wrap{margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.toolbar-panel-close{display:block;margin-left:auto;min-height:44px;padding:8px 15px;border:1px solid #536171;border-radius:8px;background:transparent;color:#c6e7ef}
+#archive-toolbar-panels{max-width:998px;margin:auto;padding:0 16px 8px;background:transparent;border:0;border-radius:0;max-height:55dvh;overflow-y:auto;overscroll-behavior:contain}
+#archive-toolbar-panels #sort-wrap,#archive-toolbar-panels #filters-wrap{margin:0;display:block}
+#archive-toolbar-panels .hidden,#archive-toolbar-panels [hidden]{display:none!important}
+.toolbar-panel-close{display:block;margin:0 -8px 0 auto;width:44px;min-height:44px;padding:0;border:0;background:transparent;color:#c6e7ef;font-size:22px;font-weight:400;line-height:44px}
+.toolbar-setting{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 20px 10px 0;border-bottom:1px solid #344354;font-size:16px;line-height:1.5}
+.toolbar-setting-name{flex:0 1 42%;min-width:0;overflow-wrap:anywhere;color:#e2eaf0}
+.toolbar-setting-value{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c6e7ef}
+.toolbar-setting::after{content:'';position:absolute;right:2px;top:calc(50% - 4px);width:6px;height:6px;border-right:1px solid #8dabb8;border-bottom:1px solid #8dabb8;transform:rotate(45deg);pointer-events:none}
+#archive-toolbar-panels .toolbar-setting select.field{position:absolute;inset:0;width:100%;height:100%;min-height:44px;margin:0;opacity:0;cursor:pointer;font-size:16px}
+.toolbar-setting:focus-within{outline:2px solid #c6e7ef;outline-offset:-2px}
+.toolbar-setting.is-disabled{opacity:.5}
+.toolbar-filter-reset{display:block;min-height:44px;margin:8px auto 0;padding:8px 12px;border:0;background:transparent;color:#adbac7;font-size:14px;line-height:1.5}
 body.has-archive-toolbar #back-to-top{bottom:calc(var(--archive-toolbar-occupied,var(--archive-bar-height)) + 16px)}
 @media(max-width:540px){#archive-toolbar-panels #sort-wrap,#archive-toolbar-panels #filters-wrap{grid-template-columns:1fr}}
 
