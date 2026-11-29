@@ -1,0 +1,38 @@
+[
+  {
+    "test": "indexeddb_photos",
+    "before": "AssertionError",
+    "after": "AssertionError",
+    "same": true
+  },
+  {
+    "test": "save_failure_safety",
+    "before": "playwright._impl._errors.Error: Page.evaluate: ReferenceError: safety is not defined",
+    "after": "playwright._impl._errors.Error: Page.evaluate: ReferenceError: safety is not defined",
+    "same": true
+  },
+  {
+    "test": "remove_photo_maintenance",
+    "before": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.",
+    "after": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.",
+    "same": true
+  },
+  {
+    "test": "archive_insights",
+    "before": "playwright._impl._errors.TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.",
+    "after": "playwright._impl._errors.TimeoutError: Locator.inner_text: Timeout 30000ms exceeded.",
+    "same": true
+  },
+  {
+    "test": "insights_browser",
+    "before": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.",
+    "after": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.",
+    "same": true
+  },
+  {
+    "test": "mobile_navigation_cards",
+    "before": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 8000ms exceeded.",
+    "after": "playwright._impl._errors.TimeoutError: Locator.click: Timeout 8000ms exceeded.",
+    "same": true
+  }
+]
