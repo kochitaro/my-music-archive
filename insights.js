@@ -139,7 +139,7 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
    part.forEach((r,i)=>{const x=left+slot*(i+.5),h=r.count/top*height,w=Math.min(24,slot*.65);
     const mark=svgNode('rect',{x:x-w/2,y:base-h,width:w,height:h,rx:Math.min(2,w/4),class:'insight-column',fill:columnColor(r.name,kind),'data-period':r.name});svg.append(mark);marks.push(mark);
     if(kind==='decade'){
-     svg.append(svgNode('text',{x,y:base-h-7,'text-anchor':dense?'start':'middle',class:'insight-column-count',...(dense?{transform:`rotate(-90 ${x} ${base-h-7})`}:{})},r.count));
+     svg.append(svgNode('text',{x,y:base-h-7,'text-anchor':'middle',class:'insight-column-count',...(String(r.count).length*7>slot-4?{textLength:Math.max(1,slot-4),lengthAdjust:'spacingAndGlyphs'}:{})},r.count));
      svg.append(svgNode('text',{x,y:base+21,'text-anchor':'middle',class:'insight-axis'},r.name));
     }else if(Number(r.name)%labelStep===0||rows.length===1)svg.append(svgNode('text',{x,y:base+21,'text-anchor':'middle',class:'insight-axis'},r.name));
    });

@@ -1,0 +1,1 @@
+PASS same-origin baseline upgrade: every IDB store/localStorage unchanged; JSON/CSV byte-identical including synthetic photos; 753 records
