@@ -1,0 +1,17 @@
+[
+  {
+    "case": "sort-group-filter",
+    "area": "listening",
+    "cases": 50
+  },
+  {
+    "case": "sort-group-filter",
+    "area": "collection",
+    "cases": 50
+  },
+  {
+    "case": "sort-group-filter",
+    "area": "live",
+    "cases": 50
+  }
+]

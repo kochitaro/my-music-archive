@@ -1,0 +1,11 @@
+{
+  "refs": {
+    "origin/main": "c2e5ce1dac274b43548aefb35ff317e39007f4b9",
+    "origin/main^{tree}": "701bee5eeb87b52f0f933ae8c32136edc3d19ac1",
+    "origin/deploy/preview": "0b61c278f054ed18e255b33067f7eab3e75bf5c8",
+    "origin/deploy/preview^{tree}": "701bee5eeb87b52f0f933ae8c32136edc3d19ac1",
+    "origin/deploy/holding-page": "3cfb40b0a4a52f652b0873b326fcc7cde88d8222"
+  },
+  "author": "Codex <343321005+kochitaro@users.noreply.github.com> 1795906755 +0000",
+  "committer": "Codex <343321005+kochitaro@users.noreply.github.com> 1795906755 +0000"
+}
