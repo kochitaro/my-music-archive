@@ -1,0 +1,17 @@
+PASS before listening ja artist 3
+PASS before listening ja title 2
+PASS before listening en artist 3
+PASS before listening en title 2
+PASS before collection ja artist 3
+PASS before collection ja title 2
+PASS before collection en artist 3
+PASS before collection en title 2
+PASS after listening ja artist 3
+PASS after listening ja title 2
+PASS after listening en artist 3
+PASS after listening en title 2
+PASS after collection ja artist 3
+PASS after collection ja title 2
+PASS after collection en artist 3
+PASS after collection en title 2
+PASS all 8 before/after request sequences and result sets identical; UI notices, languages, errors, cancellation verified
