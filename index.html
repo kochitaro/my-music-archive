@@ -644,10 +644,11 @@ const searchNotices={
  waiting:['Search waited for 30 seconds. Please try again later.','検索の待機が30秒に達しました。時間をおいて再検索してください。'],
  background:['Search was interrupted in the background. Please search again.','バックグラウンド移行により検索を中止しました。再検索してください。'],
  cancelled:['Search was cancelled. Please search again.','検索を中止しました。再検索してください。'],
- wait:['Waiting for MusicBrainz search access…','MusicBrainz検索の通信開始を待っています…']
+ wait:['Searching…','検索中…'],
+ checking:['Checking artist metadata…','アーティスト情報を確認中…']
 };
 function searchNotice(code){const pair=searchNotices[code];return pair?pair[isJapanese()?1:0]:(isJapanese()?'検索できませんでした。時間をおいて再度お試しください。':'Search failed. Please try again later.')}
-function searchContext(seq){return {isCurrent:()=>seq===searchRequest,onWait:()=>{if(seq===searchRequest)status(searchNotice('wait'))}}}
+function searchContext(seq,notice='wait'){return {isCurrent:()=>seq===searchRequest,onWait:()=>{if(seq===searchRequest)status(searchNotice(notice))}}}
 $('ui-language').addEventListener('change',()=>{for(const pair of Object.values(searchNotices))if(pair.includes($('status').textContent)){status(pair[isJapanese()?1:0]);break}});
 function resetSearchView(){lastResults=[];$('results').replaceChildren();$('result-count').textContent='';$('more-results').classList.add('hidden');$('artist-candidates').replaceChildren();$('artist-candidates').classList.add('hidden')}
 function clearSearch(keepInput=false){++searchRequest;++addRequest;searchQuery='';searchState=null;searchVisible=0;searchLoading=false;resetSearchView();if(!keepInput)$('query').value='';$('clear-search').classList.add('hidden');$('search-btn').disabled=false;$('more-results').disabled=false;status('')}
@@ -670,9 +671,9 @@ async function addAlbum(release){
  if(!canSave())return;
  const target=section,seq=++addRequest,request=searchRequest;
  if(!['listening','collection'].includes(target))return;
- const ctx={...searchContext(request),isCurrent:()=>seq===addRequest&&request===searchRequest&&target===section&&!operationBusy};
+ const ctx={...searchContext(request,'checking'),isCurrent:()=>seq===addRequest&&request===searchRequest&&target===section&&!operationBusy};
  let r=release;
- status(isJapanese()?'アーティスト情報を確認中…':'Checking artist metadata…');
+ status(searchNotice('checking'));
  try{r=await MMASearch.ensureCredit(r,ctx)}catch(e){if(!ctx.isCurrent())return}
  if(!ctx.isCurrent())return;
  const name=MMASearch.credit(r),missing=!name||name==='Unknown Artist';
@@ -700,7 +701,7 @@ async function fetchSearch(more=false,chosenArtist=null){
  const seq=more?searchRequest:++searchRequest,ctx=searchContext(seq),q=searchQuery;
  if(!more){++addRequest;searchState=null;searchVisible=0;resetSearchView()}
  searchLoading=true;$('more-results').disabled=true;$('clear-search').classList.remove('hidden');
- status(isJapanese()?'検索中…':'Searching…');
+ status(searchNotice('wait'));
  try{
   // Commit state only after a whole operation succeeds; a failed next page can be retried at the same offset.
   let next=more?{...searchState,items:[...searchState.items]}:(chosenArtist?{mode:'artist',artist:chosenArtist,items:await MMASearch.browseArtist(chosenArtist.id,ctx),offset:0,exhausted:true}:await MMASearch.start(q,ctx,searchMode));
