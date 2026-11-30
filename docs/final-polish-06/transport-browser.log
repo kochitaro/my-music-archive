@@ -1,0 +1,18 @@
+PASS five simultaneous tabs, retry, real spacing {"minFetchMs":1252.300048828125,"minReceiveMs":1250.956298828125}
+PASS two simultaneous tabs {"minFetchMs":1254.60009765625}
+PASS HTTP-date not shortened {"minFetchMs":3334}
+PASS CORS-hidden Retry-After uses backoff {"minFetchMs":2039.39990234375}
+PASS four attempts; final cooldown survives another URL/tab/reload {"cooldownUntil":1796002186403,"lastStart":1796002186406.8}
+PASS long suppresses other tab and reload without shortening {}
+PASS overflow suppresses other tab and reload without shortening {}
+PASS cancel waiting search, keep valid deduplicated listener {}
+PASS tab closure during fetch releases lock {}
+PASS real 30-second lock wait stops without unprotected fetch {}
+PASS real 20-second abort then backoff/retry {"minFetchMs":22006.699951171875}
+PASS synthetic hidden/restore discards old task and permits explicit re-search {}
+PASS fail closed: corrupt {}
+PASS fail closed: write {}
+PASS fail closed: locks {}
+PASS archive CRUD/photos/Insights/JSON and JA/EN while search corrupt {}
+PASS archive CRUD/photos/Insights/JSON and JA/EN while search busy {}
+PASS complete {"browser":"chromium","version":"156.0.8078.79"}
