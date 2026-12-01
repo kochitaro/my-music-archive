@@ -24,14 +24,16 @@ function harness(options = {}) {
     Object.defineProperty(ctx, key, { get() { forbiddenReads.push(key); throw Error('Forbidden storage/performance API'); } });
   }
   const context = vm.createContext(ctx);
-  const code = options.disabled ? source : source.replace('const ENABLED = false;', 'const ENABLED = true;');
+  const code = options.asIs ? source : options.disabled ? source.replace('const ENABLED = true;', 'const ENABLED = false;') : source.replace('const ENABLED = false;', 'const ENABLED = true;');
   function run() { vm.runInContext(code, context); }
   run();return { calls, forbiddenReads, run };
 }
 function payload(h) { assert.equal(h.calls.length, 1); return h.calls[0].body.payload; }
 
-test('release gate is off and makes no request, including on canonical origin', () => {
-  assert.equal((source.match(/const ENABLED = false;/g) || []).length, 1);
+test('saved gate matches selected ON/OFF candidate, with an explicit OFF control', () => {
+  const expected = process.env.MLA_EXPECTED_GATE || 'on';assert(['on','off'].includes(expected));
+  assert.equal((source.match(new RegExp('const ENABLED = ' + (expected === 'on' ? 'true' : 'false') + ';', 'g')) || []).length, 1);
+  const actual = harness({ asIs: true });assert.equal(actual.calls.length, expected === 'on' ? 1 : 0);assert.deepEqual(actual.forbiddenReads, []);
   const h = harness({ disabled: true });assert.equal(h.calls.length, 0);assert.deepEqual(h.forbiddenReads, []);
 });
 test('only canonical HTTPS origin and app root can send', () => {

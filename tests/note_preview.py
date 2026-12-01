@@ -3,9 +3,9 @@ from pathlib import Path
 import argparse,base64,json,mimetypes,urllib.parse
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);args=parser.parse_args();OUT=args.output;OUT.mkdir(parents=True,exist_ok=False)
+parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);parser.add_argument('--off-adapter',required=True,type=Path);args=parser.parse_args();OUT=args.output;OUT.mkdir(parents=True,exist_ok=False)
 BASE='https://mylisteningarchive.com';GATEWAY='https://gateway.umami.is/api/send';MARKER='MLA07_NOTE_PRIVATE_CANARY'
-production=(ROOT/'analytics.js').read_text();active=production.replace('const ENABLED = false;','const ENABLED = true;')
+production=(ROOT/'analytics.js').read_text();assert production.count('const ENABLED = true;')==1;active=production;off_adapter=args.off_adapter.read_text();assert off_adapter.count('const ENABLED = false;')==1
 monitor=(ROOT.parent/'verification/idb-monitor.js').read_text();photo=(ROOT.parent/'verification/short-valid.txt').read_text()
 note='?utm_source=note&utm_medium=social&utm_campaign=launch';canonical='/'+note
 private='&q='+MARKER+'&photo='+urllib.parse.quote(photo,safe='')+'&blob=blob:'+MARKER+'&utm_term='+MARKER+'#'+MARKER
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     calls.append({'url':r.request.url,'method':r.request.method,'headers':r.request.all_headers(),'body':r.request.post_data});r.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*'},body='{}')
    elif r.request.url.startswith(origin+'/'):
     path=urllib.parse.urlsplit(r.request.url).path
-    if path=='/analytics.js':r.fulfill(body=active if enabled else production,content_type='application/javascript')
+    if path=='/analytics.js':r.fulfill(body=active if enabled else off_adapter,content_type='application/javascript')
     else:r.fulfill(body=html,content_type='text/html')
    else:unexpected.append(r.request.url);r.abort()
   ctx.route('**/*',route);p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:all_requests.append({'url':r.url,'method':r.method,'headers':r.all_headers(),'body':r.post_data}))
@@ -55,9 +55,9 @@ with sync_playwright() as pw:
    assert set(payload)=={'website','hostname','url','title','referrer','language','screen'}
    assert payload['referrer']==expected_referrer and payload['url']==expected_url,(name,payload,observed)
   assert not idb and not unexpected and not errors,(name,idb,unexpected,errors)
-  result={'case':name,'status':'pass','enabledInMemoryOnly':enabled,'testOrigin':origin,'navigationReferrer':referrer,'observedDocumentReferrer':observed,'mockRequests':len(calls),'idbCalls':len(idb),'analyticsRequests':calls,'allRequests':all_requests}
+  result={'case':name,'status':'pass','adapterSelected':'on-candidate' if enabled else 'off-recovery','testOrigin':origin,'navigationReferrer':referrer,'observedDocumentReferrer':observed,'mockRequests':len(calls),'idbCalls':len(idb),'analyticsRequests':calls,'allRequests':all_requests}
   (OUT/(name+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2));results.append(result);ctx.close();print('PASS',name,flush=True)
- # Privacy markup is byte-identical to the approved base; inspect contacts without modifying it.
+ # Inspect the updated policy and unchanged contacts, with all HTTP fulfilled locally.
  for width in [320,390,1280]:
   ctx=browser.new_context(viewport={'width':width,'height':900});outside=[]
   def legal_route(r):
@@ -68,7 +68,7 @@ with sync_playwright() as pw:
   ctx.route('**/*',legal_route);p=ctx.new_page()
   for lang in ['ja','en']:
    p.goto(BASE+'/privacy.html?lang='+lang+'#'+lang)
-   contact=p.locator('section[aria-labelledby='+lang+'-14]');contact.scroll_into_view_if_needed()
+   p.screenshot(path=str(OUT/f'policy-top-{width}-{lang}.png'));contact=p.locator('section[aria-labelledby='+lang+'-14]');contact.scroll_into_view_if_needed()
    email=contact.locator('a[href^="mailto:"]');x=contact.locator('a[href="https://x.com/MLArchive_"]')
    a=email.bounding_box();b=x.bounding_box();gap=b['y']-a['y']-a['height']
    assert gap>=4 and b['y']>a['y'] and p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width,a,b)
@@ -77,4 +77,4 @@ with sync_playwright() as pw:
    layout.append({'lang':lang,'width':width,'emailBox':a,'xBox':b,'verticalGapPx':gap,'horizontalOverflow':False,'status':'pass'})
   assert not outside;ctx.close()
  browser.close()
-(OUT/'summary.json').write_text(json.dumps({'cases':len(results),'passed':len(results),'mockRequests':sum(r['mockRequests'] for r in results),'realRequests':0,'idbCalls':0,'contactLayouts':layout,'gateOffInSource': 'const ENABLED = false;' in production},ensure_ascii=False,indent=2))
+(OUT/'summary.json').write_text(json.dumps({'cases':len(results),'passed':len(results),'mockRequests':sum(r['mockRequests'] for r in results),'realRequests':0,'idbCalls':0,'contactLayouts':layout,'savedCandidateGateOn': 'const ENABLED = true;' in production,'recoveryGateOff': 'const ENABLED = false;' in off_adapter},ensure_ascii=False,indent=2))

@@ -3,9 +3,9 @@ from pathlib import Path
 import argparse,json,mimetypes,urllib.parse
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);args=parser.parse_args();OUT=args.output;OUT.mkdir(parents=True,exist_ok=False)
+parser=argparse.ArgumentParser();parser.add_argument('--output',required=True,type=Path);parser.add_argument('--off-adapter',type=Path,required=True);args=parser.parse_args();OUT=args.output;OUT.mkdir(parents=True,exist_ok=False)
 BASE='https://mylisteningarchive.com';GATEWAY='https://gateway.umami.is/api/send';MARKER='MLA07_PRIVATE_CANARY'
-production=(ROOT/'analytics.js').read_text();active=production.replace('const ENABLED = false;','const ENABLED = true;')
+production=(ROOT/'analytics.js').read_text();assert production.count('const ENABLED = true;')==1;active=production;off_adapter=args.off_adapter.read_text();assert off_adapter.count('const ENABLED = false;')==1
 seam="setSection('listening');showStorageState();";html=(ROOT/'index.html').read_text().replace(seam,"window.probe={db:()=>db,save:saveDB,busy:()=>operationBusy||saving};"+seam)
 fixtures=ROOT.parent/'verification/fixtures';results=[]
 def ready(p):p.evaluate('()=>MLAReady');p.wait_for_function('window.probe&&!probe.busy()')
@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     r.abort() if mode=='abort' else r.fulfill(status=503 if mode=='503' else 200,headers={'Access-Control-Allow-Origin':'*'},body='{}')
    elif u.startswith(BASE+'/'):
     if path=='/':r.fulfill(body=text,content_type='text/html')
-    elif path=='/analytics.js':r.fulfill(body=production if mode=='release-with-legacy' else active,content_type='application/javascript')
+    elif path=='/analytics.js':r.fulfill(body=off_adapter if mode=='release-with-legacy' else active,content_type='application/javascript')
     elif path=='/cdn-cgi/rum':legacy.append({'url':u,'body':r.request.post_data});r.fulfill(status=204)
     else:
      file=(ROOT/path.lstrip('/')).resolve()

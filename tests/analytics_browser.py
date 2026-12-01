@@ -4,7 +4,7 @@ import argparse,base64,datetime,functools,hashlib,json,re,threading,traceback,ur
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--fixtures',type=Path,default=ROOT.parent/'verification/fixtures');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);parser.add_argument('--off-adapter',type=Path,required=True);parser.add_argument('--fixtures',type=Path,default=ROOT.parent/'verification/fixtures');args=parser.parse_args()
 OUT=args.output.resolve();OUT.mkdir(parents=True,exist_ok=False);FIXTURES=args.fixtures.resolve();MARKER='MLA07_PRIVATE_CANARY'
 BASE_ID='854f0900-2a66-42b4-bd2e-6aa663b014f6';ENDPOINT='https://gateway.umami.is/api/send'
 def write(name,data):
@@ -12,7 +12,7 @@ def write(name,data):
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
 base='https://mylisteningarchive.com'
-production=(ROOT/'analytics.js').read_text();adapter=production.replace('const ENABLED = false;', 'const ENABLED = true;');html=(ROOT/'index.html').read_text()
+production=(ROOT/'analytics.js').read_text();assert production.count('const ENABLED = true;')==1;adapter=production;off_adapter=args.off_adapter.read_text();assert off_adapter.count('const ENABLED = false;')==1;html=(ROOT/'index.html').read_text()
 seam="setSection('listening');showStorageState();";assert html.count(seam)==1
 html=html.replace(seam,"window.probe={db:()=>db,save:saveDB,busy:()=>operationBusy,section:setSection};"+seam)
 monitor=(FIXTURES.parent/'idb-monitor.js').read_text()
@@ -69,7 +69,7 @@ try:
      elif req.url.startswith(base):
       path=urllib.parse.urlsplit(req.url).path
       if path=='/':r.fulfill(body='<html><body>Analytics only<script src="/analytics.js"></script></body></html>' if only_analytics else html,content_type='text/html')
-      elif path=='/analytics.js':r.fulfill(body=adapter if mode!='disabled' else production,content_type='application/javascript')
+      elif path=='/analytics.js':r.fulfill(body=adapter if mode!='disabled' else off_adapter,content_type='application/javascript')
       elif path=='/analytics-only.html':r.fulfill(body='<html><body>Analytics only<script src="/analytics.js"></script></body></html>',content_type='text/html')
       elif path=='/instrumentation-positive-control.js':r.fulfill(body=positive,content_type='application/javascript')
       else:
@@ -127,4 +127,4 @@ try:
    engine_results[-1]['status']='tested';write('engines.json',engine_results);browser.close()
 finally:
  pass # all HTTP is intercepted; no server or external connection exists
- write('summary.json',{'classification':'NEW MOCK RECHECK; separate from original mla07 evidence','commit':'06a468dfecbfa280192bd920d6f3476694e5cd40','passed':sum(r['status']=='pass' for r in results),'failed':sum(r['status']=='fail' for r in results),'mockRequests':sum(r.get('mockRequests',0) for r in results),'analyticsAttributedIdbCalls':sum(r.get('analyticsAttributedIdbCalls',0) for r in results),'gatewayRequests':0,'engines':engine_results,'WA03':'FAIL remains; formal implementation tested with mocks only, no new Cloud or iPhone validation'})
+ write('summary.json',{'classification':'ON candidate mock acceptance plus actual OFF recovery control; separate from prior real Cloud evidence','commit':__import__('subprocess').check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip() if (ROOT/'.git').is_dir() else None,'adapterSHA256':hashlib.sha256(production.encode()).hexdigest(),'offAdapterSHA256':hashlib.sha256(off_adapter.encode()).hexdigest(),'passed':sum(r['status']=='pass' for r in results),'failed':sum(r['status']=='fail' for r in results),'mockRequests':sum(r.get('mockRequests',0) for r in results),'analyticsAttributedIdbCalls':sum(r.get('analyticsAttributedIdbCalls',0) for r in results),'gatewayRequests':0,'engines':engine_results,'WA03':'FAIL remains; formal implementation tested with mocks only, no new Cloud or iPhone validation'})

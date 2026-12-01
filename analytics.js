@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // Release gate: change only after operator-approved Cloudflare RUM removal/cutover.
-  const ENABLED = false;
+  const ENABLED = true;
   const ORIGIN = 'https://mylisteningarchive.com';
   const ENDPOINT = 'https://gateway.umami.is/api/send';
   const WEBSITE = '854f0900-2a66-42b4-bd2e-6aa663b014f6';
