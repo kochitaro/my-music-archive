@@ -7,11 +7,11 @@
   const ENDPOINT = 'https://gateway.umami.is/api/send';
   const WEBSITE = '854f0900-2a66-42b4-bd2e-6aa663b014f6';
   const UTM = {
-    utm_source: ['newsletter', 'x'],
+    utm_source: ['newsletter', 'x', 'note'],
     utm_medium: ['email', 'social'],
     utm_campaign: ['launch'],
   };
-  const REFERRERS = ['https://www.google.com', 'https://www.bing.com', 'https://t.co'];
+  const REFERRERS = ['https://www.google.com', 'https://www.bing.com', 'https://t.co', 'https://note.com'];
 
   try {
     if (!ENABLED || location.origin !== ORIGIN || location.pathname !== '/') return;
