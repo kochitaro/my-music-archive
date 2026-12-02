@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Listening Archive | プライバシーポリシー / Privacy Policy</title><link rel="stylesheet" href="legal.css"><script src="legal.js" defer></script></head>
 <body><main class="legal-shell"><nav class="legal-language" aria-label="Language / 言語"><a href="#ja" lang="ja" data-language="ja">日本語</a><a href="#en" lang="en" data-language="en">English</a></nav>
 <article id="ja" lang="ja" aria-labelledby="title-ja">
-<header><a href="./">← MLAに戻る</a><h1 id="title-ja">My Listening Archive プライバシーポリシー</h1><p>施行日：2026年12月1日</p>
+<header><a href="./">← MLAに戻る</a><h1 id="title-ja">My Listening Archive プライバシーポリシー</h1><p>改定日：2026年12月2日・施行日：2026年12月2日・解析開始日：2026年12月2日</p>
 </header>
 <p>My Listening Archive（以下「本サービス」）は、音楽の鑑賞、作品の購入、ライブへの参加など、利用者自身の音楽体験を記録・整理するためのWebアプリケーションです。</p>
 <p>本サービスの運営者（以下「運営者」）は、利用者のプライバシーを尊重し、本サービスにおける情報の取り扱いについて、以下のとおり定めます。</p>
@@ -39,13 +39,21 @@
 <p>また、記録データ等に外部の画像URLが含まれる場合、その画像を表示するために該当する外部サービスへの通信が発生することがあります。</p>
 </section>
 <section aria-labelledby="ja-4"><h2 id="ja-4">第4条（サイト配信およびアクセス解析）</h2>
-<h3>1. サイト配信</h3><p>本サービスでは、Webページの配信および安全性の確保のため、Cloudflare, Inc.のサービスを利用しています。</p>
-<p>本サービスへのアクセスに伴い、IPアドレス、アクセス日時、リクエスト先、ブラウザ情報その他の通信に関する情報がCloudflareによって処理される場合があります。</p>
-<p>利用目的は、Webページの配信、通信の安定化、障害対応、不正アクセス対策およびサービスの安全性の確保です。</p><h3>2. アクセス解析</h3><p>本サービスでは、利用状況の把握およびサービスの改善を目的として、Cloudflare Web Analyticsを利用します。</p>
-<p>解析の対象となる情報には、以下のものが含まれます。</p><ul><li>訪問回数およびページ閲覧回数</li><li>閲覧されたページに関する情報</li><li>アクセス元の国または地域</li><li>参照元に関する情報</li><li>利用端末、OS、ブラウザ等の情報</li><li>ページの読み込み時間および動作性能に関する情報</li><li>その他、アクセス解析および性能計測に必要な技術的情報</li></ul><p>これらの情報はCloudflareに送信され、運営者は集計された解析情報をサービスの運営および改善に利用します。</p>
-<p>Cloudflare Web Analyticsは、同社の公表する仕様上、Cookieやブラウザ内の保存データを読み取って利用者を追跡する仕組みを使用していません。</p>
-<p>本サービスでは、利用者が登録した音楽作品、スコア、メモ、写真等の記録内容をアクセス解析の対象として送信する仕組みを設けていません。</p>
-<p>Cloudflareによる情報の取り扱いについては、以下をご確認ください。</p><ul><li>プライバシーポリシー：<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li><li>Web Analytics：<a href="https://developers.cloudflare.com/web-analytics/">https://developers.cloudflare.com/web-analytics/</a></li><li>計測データの詳細：<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">https://developers.cloudflare.com/speed/observatory/rum-beacon/</a></li></ul>
+<h3>1. サイト配信とエッジ側の通信処理</h3>
+<p>本サービスでは、Webページの配信および安全性の確保のため、Cloudflare, Inc.のサービスを利用しています。アクセスに伴い、IPアドレス、アクセス日時、リクエスト先、ブラウザ情報その他の通信情報がCloudflareによって処理される場合があります。</p>
+<p>利用目的は、Webページの配信、通信の安定化、障害対応、不正アクセス対策、安全性の確保およびエッジ側の集計です。これらは、以下のUmami Cloudによるアクセス解析とは別の処理です。本サービスから新たに配信するページでは、Cloudflare Web Analytics（ブラウザ側RUM）の計測コードを使用しません。</p>
+<p>Cloudflareの情報の取り扱い：<a href="https://www.cloudflare.com/privacypolicy/">プライバシーポリシー</a></p>
+<h3>2. Umami Cloudによるアクセス解析</h3>
+<p>本サービスは、利用状況の把握および改善のため、Umami Software, Inc.のUmami Cloudを使用します。本サービスと一緒に配信する小さな計測プログラムから、同社の収集先（gateway.umami.is）へ、許可した項目のみを送信する設計です。外部配信の計測スクリプトは読み込みません。</p>
+<p>解析対象は、サイト識別子と固定したページ名・ページ識別情報、ページ閲覧回数、取得できる場合の許可済み参照元、許可済みUTM情報、言語区分および画面寸法です。通常の通信に伴うIPアドレスやUser-Agent等もUmami側で処理され、訪問回数、利用者数の推計、ブラウザ・OS・端末の分類、国・地域の推計等に使用されます。これらは推計であり、実人数・端末の種類・所在地を保証するものではありません。</p>
+<p>初回のページ表示と再読み込みをページ閲覧として計測し、Listening・Collection・Liveの切り替え、アプリ内画面の切り替え、記録操作、写真表示、バックグラウンドからの復帰では追加計測しません。参照元は許可したHTTPSの配信元だけに限定し、パス・任意のクエリ・フラグメント・認証情報は送りません。参照元が取得できない場合や許可対象外の場合は空欄とし、対象UTMはutm_source・utm_medium・utm_campaignで、項目名と値の両方を許可集合に限定します。</p>
+<p>音楽記録、アーティスト名・作品名、メモ・タグ・スコア、検索入力、記録ID、写真やその断片・Data URL・Blob URL、ジャケット画像URLや識別子、JSONバックアップ、IndexedDB内の保存情報を解析のために取得・送信しない設計です。ページ内の要素を使う性能計測、エラー自動収集、操作リプレイ、クリック等の自動イベント収集は行いません。端末内の記録から表示するInsightsは、このアクセス解析とは別の機能です。</p>
+<p>本サービスの計測プログラムは、解析目的でCookieやブラウザ保存領域を読み書きせず、個人を識別する独自IDやDistinct IDを送信しません。Umamiはサイト識別情報、IPアドレス、User-Agent、更新されるsalt等から匿名のセッション識別子を計算します。Cookieを使用しないことや匿名識別子の利用は、完全な匿名性や個人情報の処理がないことを意味しません。</p>
+<p>Umamiの公表資料によると、IPアドレスは標準の解析レコードの項目としては保存されませんが、通信の提供、識別子の計算、所在地の推計のために処理され、Umamiやその委託先の運用・セキュリティログに記録される場合があります。本サービスはGPS等による位置情報の取得を求めません。</p>
+<p>Umami Cloud上の解析データは、適用されるプランおよび同社の条件に従って保持されます。無料Hobbyプランの一般仕様では、解析データの保持期間は6か月です。運用・セキュリティログやバックアップの保持は、解析レコードの保持とは別に同社の条件に従います。長期推移の把握のため、運営者が月別等の集計情報を取り出して保管する場合があります。</p>
+<p>保存地域にはEU（Frankfurt）を選択しています。ただし、通信経路、配信、セキュリティ、サポートおよび運用ログ等を含むすべての処理がEU内に限定されることを意味しません。適用される情報の取り扱いは同社の資料をご確認ください。</p>
+<p>運営者は集計された情報を運営・改善に使用します。ブラウザ等で解析先への通信を制限した場合も、解析の通信失敗が本サービスの記録保存や写真表示等を妨げない設計です。</p>
+<ul><li><a href="https://umami.is/privacy">Umami プライバシーポリシー</a></li><li><a href="https://umami.is/dpa">データ処理契約（DPA）</a></li><li><a href="https://umami.is/subprocessors">再委託先一覧</a></li><li><a href="https://docs.umami.is/docs/metric-definitions">計測指標と識別方法</a></li><li><a href="https://docs.umami.is/docs/cloud/faq">Cloudの保存地域・保持期間等</a></li></ul>
 </section>
 <section aria-labelledby="ja-5"><h2 id="ja-5">第5条（Cookieおよびブラウザ内保存技術）</h2>
 <p>本サービスでは、記録データやアプリケーション設定の保存にIndexedDB等のブラウザ内保存技術を使用しています。</p>
@@ -62,7 +70,7 @@
 <li>アプリケーション設定の維持</li>
 <li>利用者自身によるバックアップと復元</li>
 <li>本サービスの正常な提供および安全性の確保</li>
-<li>利用状況の把握、動作性能の分析およびサービスの改善</li>
+<li>利用状況の把握およびサービスの改善</li>
 <li>不具合の調査およびお問い合わせへの対応</li>
 <li>法令への対応その他適正なサービス運営に必要な対応</li>
 </ol>
@@ -118,7 +126,7 @@
 </section>
 <footer><a href="./">MLAに戻る</a> · <a href="terms.html?lang=ja#ja">利用規約</a></footer></article>
 <article id="en" lang="en" aria-labelledby="title-en">
-<header><a href="./">← Back to MLA</a><h1 id="title-en">My Listening Archive Privacy Policy</h1><p>Effective date: December 1, 2026</p>
+<header><a href="./">← Back to MLA</a><h1 id="title-en">My Listening Archive Privacy Policy</h1><p>Revised: December 2, 2026 · Effective: December 2, 2026 · Analytics start date: December 2, 2026</p>
 </header>
 <p>My Listening Archive (the “Service”) is a web application for recording and organizing users’ own musical experiences, including listening to music, purchasing works, and attending live performances.</p>
 <p>The operator of the Service (the “operator”) respects users’ privacy and sets out below how information is handled in the Service.</p>
@@ -155,13 +163,21 @@
 <p>If records or other data contain external image URLs, displaying those images may also involve communication with the relevant external services.</p>
 </section>
 <section aria-labelledby="en-4"><h2 id="en-4">Article 4. Site Delivery and Analytics</h2>
-<h3>1. Site delivery</h3><p>The Service uses services provided by Cloudflare, Inc. to deliver web pages and ensure security.</p>
-<p>When users access the Service, Cloudflare may process IP addresses, access dates and times, requested resources, browser information, and other information about communications.</p>
-<p>The purposes of use are web page delivery, stable communication, incident response, prevention of unauthorized access, and ensuring the security of the Service.</p><h3>2. Analytics</h3><p>The Service uses Cloudflare Web Analytics to understand usage and improve the Service.</p>
-<p>Information subject to analytics includes the following:</p><ul><li>Visits and page views</li><li>Information about pages viewed</li><li>Country or region of access</li><li>Referrer information</li><li>Device, operating system, browser, and related information</li><li>Page loading times and performance information</li><li>Other technical information necessary for access analytics and performance measurement</li></ul><p>This information is sent to Cloudflare, and the operator uses aggregated analytics information to operate and improve the Service.</p>
-<p>According to its published specifications, Cloudflare Web Analytics does not use mechanisms that track users by reading cookies or data stored in the browser.</p>
-<p>The Service has no mechanism for sending the contents of users’ records, such as musical works, scores, notes, or photos, for analytics.</p>
-<p>Please refer to the following for information on Cloudflare’s handling of information:</p><ul><li>Privacy policy：<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li><li>Web Analytics：<a href="https://developers.cloudflare.com/web-analytics/">https://developers.cloudflare.com/web-analytics/</a></li><li>Details of measured data：<a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">https://developers.cloudflare.com/speed/observatory/rum-beacon/</a></li></ul>
+<h3>1. Site delivery and edge processing</h3>
+<p>The Service uses Cloudflare, Inc. for web page delivery and security. Access may involve Cloudflare processing IP addresses, access dates and times, requested resources, browser information, and other communication information.</p>
+<p>The purposes are delivery, stable communication, incident response, prevention of unauthorized access, security, and edge statistics. These are separate from the Umami Cloud analytics described below. Pages newly served by the Service do not use the Cloudflare Web Analytics (browser-side RUM) measurement code.</p>
+<p>Cloudflare's handling of information: <a href="https://www.cloudflare.com/privacypolicy/">Privacy policy</a></p>
+<h3>2. Analytics using Umami Cloud</h3>
+<p>The Service uses Umami Cloud, provided by Umami Software, Inc., to understand usage and improve the Service. A small measurement program delivered with the Service is designed to send only approved fields to Umami's collection endpoint (gateway.umami.is). No externally hosted tracking script is loaded.</p>
+<p>The analytics fields are a website identifier and a fixed page name and identifier, page views, an approved referrer when available, approved UTM information, a language category, and screen dimensions. Umami also processes IP addresses, User-Agent information, and other information involved in ordinary communication to estimate visits and visitors, classify browsers, operating systems and devices, and estimate countries and regions. These estimates do not guarantee the actual number of people, device type, or location.</p>
+<p>The initial page display and reloads are counted as page views. Switching Listening, Collection and Live, changing screens within the app, working with records, viewing photos, and returning from the background do not generate additional measurements. Referrers are restricted to approved HTTPS origins; paths, arbitrary query strings, fragments, and credentials are not sent. Unavailable or unapproved referrers are left empty. The UTM fields are utm_source, utm_medium, and utm_campaign; both their names and values must belong to approved sets.</p>
+<p>The program is designed not to read or send musical records, artist or work names, notes, tags, scores, search input, record IDs, photos or their fragments, Data URLs, Blob URLs, cover artwork URLs or identifiers, JSON backups, or IndexedDB contents for analytics. It does not perform element-based performance measurement, automatic error collection, session replay, or automatic collection of clicks and other events. Insights calculated from records on the device is a separate feature.</p>
+<p>The Service's measurement program does not read or write cookies or browser storage for analytics and does not send a custom personal identifier or Distinct ID. Umami calculates an anonymous session identifier from information such as the website identifier, IP address, User-Agent, and a rotating salt. The absence of cookies and the use of anonymous identifiers do not mean absolute anonymity or that no personal information is processed.</p>
+<p>According to Umami's published information, IP addresses are not stored as fields in standard analytics records, but are processed to deliver requests, calculate identifiers, and estimate location, and may be recorded in operational or security logs by Umami or its providers. The Service does not request GPS or similar location access.</p>
+<p>Analytics data in Umami Cloud is retained according to the applicable plan and Umami’s terms. The published general specification for the free Hobby plan is six months of analytics retention. Retention of operational and security logs and backups is separate and follows Umami's terms. The operator may export and keep monthly or similar aggregate statistics to review longer-term trends.</p>
+<p>The EU (Frankfurt) has been selected as the storage region. This does not mean that all processing, including routing, delivery, security, support, and operational logging, is limited to the EU. Please refer to Umami's documentation for the applicable handling of information.</p>
+<p>The operator uses aggregate information to operate and improve the Service. If a browser or similar tool restricts communication with the analytics endpoint, analytics failures are designed not to interfere with record storage, photo display, and other Service features.</p>
+<ul><li><a href="https://umami.is/privacy">Umami Privacy Policy</a></li><li><a href="https://umami.is/dpa">Data Processing Agreement (DPA)</a></li><li><a href="https://umami.is/subprocessors">Subprocessors</a></li><li><a href="https://docs.umami.is/docs/metric-definitions">Metrics and visitor identification</a></li><li><a href="https://docs.umami.is/docs/cloud/faq">Cloud regions, retention, and other information</a></li></ul>
 </section>
 <section aria-labelledby="en-5"><h2 id="en-5">Article 5. Cookies and Browser Storage Technologies</h2>
 <p>The Service uses browser storage technologies such as IndexedDB to store records and application settings.</p>
@@ -178,7 +194,7 @@
 <li>Maintaining application settings</li>
 <li>Enabling users to back up and restore their own records</li>
 <li>Ensuring proper and safe provision of the Service</li>
-<li>Understanding usage, analyzing performance, and improving the Service</li>
+<li>Understanding usage and improving the Service</li>
 <li>Investigating issues and responding to inquiries</li>
 <li>Complying with laws and taking other actions necessary for proper operation of the Service</li>
 </ol>

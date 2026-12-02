@@ -1462,4 +1462,5 @@ function refreshCustomControls(){
 select.addEventListener('change',()=>{lang=select.value;update();refreshCustomControls();const activeSort=document.getElementById('sort');if(activeSort){activeSort.dispatchEvent(new CustomEvent('change',{detail:{archiveLanguage:true}}));}});update();refreshCustomControls();
 })();
 </script>
+<script defer src="analytics.js"></script>
 </body></html>

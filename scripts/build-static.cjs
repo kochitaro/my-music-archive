@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
 const core = [
-  'index.html', 'insights.css', 'archive-toolbar.css',
+  'index.html', 'analytics.js', 'insights.css', 'archive-toolbar.css',
   'brand.css', 'B-4.svg', 'josefin-sans.woff2', 'JosefinSans-OFL.txt',
   'insights.js', 'search.js', 'photo-store.js', 'archive-toolbar.js',
   'mobile-navigation.js', 'archive-store.js', 'recovery-export.js',
