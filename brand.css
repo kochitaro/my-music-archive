@@ -6,5 +6,7 @@
  font-weight:100 700;
  font-display:swap;
 }
-.brand{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;gap:0;margin:5px 0 16px;max-width:100%;min-width:0;color:#f0f1f3}
+.brand{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;gap:10px;margin:5px 0 16px;max-width:100%;min-width:0;color:#f0f1f3}
 .brand h1{font-family:"Josefin Sans","Avenir Next","Helvetica Neue",Arial,sans-serif;font-size:1.466666667rem;font-weight:400;letter-spacing:.02em;line-height:1.25;margin:0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+/* Preserve the B-4 viewBox ratio; optical correction applies only to the symbol. */
+.brand-symbol{display:block;height:21.66px;width:auto;flex:0 0 auto;transform:translateY(-1.5px)}
