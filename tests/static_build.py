@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CORE = ['index.html', 'analytics.js', 'insights.css', 'archive-toolbar.css', 'insights.js',
         'search.js', 'photo-store.js', 'archive-toolbar.js', 'mobile-navigation.js',
         'archive-store.js', 'recovery-export.js', 'photo-lifecycle.js', '404.html',
-        'brand.css', 'B-4.svg', 'josefin-sans.woff2', 'JosefinSans-OFL.txt', 'og-image.png']
+        'brand.css', 'B-4.svg', 'josefin-sans.woff2', 'JosefinSans-OFL.txt', 'og-image.png',
+        'apple-touch-icon.png', 'icon-192.png']
 LEGAL = ['terms.html', 'privacy.html', 'legal.css', 'legal.js']
 
 

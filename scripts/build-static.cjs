@@ -8,6 +8,7 @@ const out = path.join(root, 'dist');
 const core = [
   'index.html', 'analytics.js', 'insights.css', 'archive-toolbar.css',
   'brand.css', 'B-4.svg', 'josefin-sans.woff2', 'JosefinSans-OFL.txt', 'og-image.png',
+  'apple-touch-icon.png', 'icon-192.png',
   'insights.js', 'search.js', 'photo-store.js', 'archive-toolbar.js',
   'mobile-navigation.js', 'archive-store.js', 'recovery-export.js',
   'photo-lifecycle.js', '404.html',
