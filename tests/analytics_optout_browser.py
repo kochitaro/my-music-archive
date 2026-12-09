@@ -124,7 +124,9 @@ def main():
         navigate(p, '/privacy')
         for lang in ['ja', 'en']:
             assert p.locator('#' + lang + ' > section').count() == 14
-            assert p.locator('section[aria-labelledby="' + lang + '-4"] code').inner_text() == KEY
+            setting_text = p.locator('section[aria-labelledby="' + lang + '-5"]').inner_text()
+            assert ('計測除外設定' if lang == 'ja' else 'measurement exclusion setting') in setting_text
+            assert KEY not in p.locator('#' + lang).inner_text()
         assert 'Analytics start date: December 2, 2026' in p.locator('#en header').inner_text()
         assert '解析開始日：2026年12月2日' in p.locator('#ja header').inner_text()
         p.evaluate('key => localStorage.setItem(key, 1)', KEY)
