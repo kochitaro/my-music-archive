@@ -1,0 +1,16 @@
+{
+  "status": "unverified",
+  "launchAttempted": true,
+  "launchExitCode": 1,
+  "binary": "/home/agent/.cache/ms-playwright/webkit-2336/pw_run.sh",
+  "binaryPresent": false,
+  "downloadHosts": [
+    "cdn.playwright.dev",
+    "playwright.download.prss.microsoft.com"
+  ],
+  "downloadHostsInCurrentAllowlist": false,
+  "downloadAttempted": false,
+  "permissionOrNetworkPolicyExpanded": false,
+  "collectorRequests": 0,
+  "reason": "Required executable absent; standard download hosts outside existing allowlist. No installation or alternative download route used."
+}

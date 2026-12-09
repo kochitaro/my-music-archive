@@ -1,0 +1,43 @@
+{
+  "reviewDate": "2026-12-09",
+  "githubBranches": [
+    {
+      "name": "deploy/holding-page",
+      "sha": "3cfb40b0a4a52f652b0873b326fcc7cde88d8222"
+    },
+    {
+      "name": "deploy/preview",
+      "sha": "5c34feea649c93f98dba50052badd4268d663adc"
+    }
+  ],
+  "cloudflareCheck": [
+    {
+      "name": "Cloudflare Pages",
+      "conclusion": "success",
+      "completed_at": "2026-12-01T10:46:04Z",
+      "details_url": "https://dash.cloudflare.com/?to=/16ba4e58a4433adc3262244672568e6f/pages/view/my-listening-archive/c7716665-acf1-49d7-9172-3b4287685419",
+      "app": "cloudflare-workers-and-pages"
+    }
+  ],
+  "cloudflareConfigSource": "operations fixed record 2026-12-03T23:43:51.005889+00:00",
+  "recordedConfig": {
+    "project": "my-listening-archive",
+    "productionBranch": "deploy/holding-page",
+    "productionDeploymentsEnabled": false,
+    "previewDeploymentSetting": "custom",
+    "previewBranchIncludes": [
+      "deploy/preview"
+    ],
+    "previewBranchExcludes": []
+  },
+  "buildSettingsSource": "repository docs/static-hosting.md and docs/caa-artwork-report.md; not a fresh Cloudflare API read",
+  "documentedBuild": {
+    "framework": "None",
+    "command": "node scripts/build-static.cjs",
+    "output": "dist",
+    "root": "repository root"
+  },
+  "liveCloudflareConfigReconfirmed": false,
+  "cloudflareTokenIssued": false,
+  "previewDeployed": false
+}

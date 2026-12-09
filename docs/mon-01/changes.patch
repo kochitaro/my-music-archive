@@ -1,0 +1,386 @@
+diff --git a/analytics.js b/analytics.js
+index 0d52daa..6a4752b 100644
+--- a/analytics.js
++++ b/analytics.js
+@@ -1,4 +1,4 @@
+-// MLA's local collection adapter. No external tracker code or application-data access.
++// MLA's local collection adapter. No external tracker code or archive-data access.
+ (() => {
+   'use strict';
+   // Release gate: change only after operator-approved Cloudflare RUM removal/cutover.
+@@ -17,6 +17,8 @@
+     if (!ENABLED || location.origin !== ORIGIN || location.pathname !== '/') return;
+     const once = Symbol.for('mla.analytics.pageview.sent');
+     if (globalThis[once]) return;
++    // Read only the opt-out flag; storage errors skip this pageview via the outer catch.
++    if (localStorage.getItem('umami.disabled')) return;
+ 
+     const safeQuery = new URLSearchParams();
+     // Excessive/unknown input never becomes analytics data; the fixed pageview remains.
+diff --git a/privacy.html b/privacy.html
+index f6576e7..78b856b 100644
+--- a/privacy.html
++++ b/privacy.html
+@@ -2,7 +2,7 @@
+ <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Listening Archive | プライバシーポリシー / Privacy Policy</title><link rel="stylesheet" href="legal.css"><script src="legal.js" defer></script></head>
+ <body><main class="legal-shell"><nav class="legal-language" aria-label="Language / 言語"><a href="#ja" lang="ja" data-language="ja">日本語</a><a href="#en" lang="en" data-language="en">English</a></nav>
+ <article id="ja" lang="ja" aria-labelledby="title-ja">
+-<header><a href="./">← MLAに戻る</a><h1 id="title-ja">My Listening Archive プライバシーポリシー</h1><p>改定日：2026年12月2日・施行日：2026年12月2日・解析開始日：2026年12月2日</p>
++<header><a href="./">← MLAに戻る</a><h1 id="title-ja">My Listening Archive プライバシーポリシー</h1><p>改定日：未確定・施行日：未確定（本改定は未施行）・解析開始日：2026年12月2日</p>
+ </header>
+ <p>My Listening Archive（以下「本サービス」）は、音楽の鑑賞、作品の購入、ライブへの参加など、利用者自身の音楽体験を記録・整理するためのWebアプリケーションです。</p>
+ <p>本サービスの運営者（以下「運営者」）は、利用者のプライバシーを尊重し、本サービスにおける情報の取り扱いについて、以下のとおり定めます。</p>
+@@ -48,7 +48,7 @@
+ <p>解析対象は、サイト識別子と固定したページ名・ページ識別情報、ページ閲覧回数、取得できる場合の許可済み参照元、許可済みUTM情報、言語区分および画面寸法です。通常の通信に伴うIPアドレスやUser-Agent等もUmami側で処理され、訪問回数、利用者数の推計、ブラウザ・OS・端末の分類、国・地域の推計等に使用されます。これらは推計であり、実人数・端末の種類・所在地を保証するものではありません。</p>
+ <p>初回のページ表示と再読み込みをページ閲覧として計測し、Listening・Collection・Liveの切り替え、アプリ内画面の切り替え、記録操作、写真表示、バックグラウンドからの復帰では追加計測しません。参照元は許可したHTTPSの配信元だけに限定し、パス・任意のクエリ・フラグメント・認証情報は送りません。参照元が取得できない場合や許可対象外の場合は空欄とし、対象UTMはutm_source・utm_medium・utm_campaignで、項目名と値の両方を許可集合に限定します。</p>
+ <p>音楽記録、アーティスト名・作品名、メモ・タグ・スコア、検索入力、記録ID、写真やその断片・Data URL・Blob URL、ジャケット画像URLや識別子、JSONバックアップ、IndexedDB内の保存情報を解析のために取得・送信しない設計です。ページ内の要素を使う性能計測、エラー自動収集、操作リプレイ、クリック等の自動イベント収集は行いません。端末内の記録から表示するInsightsは、このアクセス解析とは別の機能です。</p>
+-<p>本サービスの計測プログラムは、解析目的でCookieやブラウザ保存領域を読み書きせず、個人を識別する独自IDやDistinct IDを送信しません。Umamiはサイト識別情報、IPアドレス、User-Agent、更新されるsalt等から匿名のセッション識別子を計算します。Cookieを使用しないことや匿名識別子の利用は、完全な匿名性や個人情報の処理がないことを意味しません。</p>
++<p>本サービスの計測プログラムは、Cookieを使用せず、ブラウザ保存領域については、計測除外設定であるlocalStorageの<code>umami.disabled</code>のみを参照します。この設定は、運営者が自身の端末で設定・解除して利用するものであり、計測プログラムは設定値を外部へ送信せず、保存領域への書込みも行いません。計測除外の判定のために、その他の保存情報、音楽記録、写真、JSONバックアップ、IndexedDB内の情報を参照しません。個人を識別する独自IDやDistinct IDは送信しません。Umamiはサイト識別情報、IPアドレス、User-Agent、更新されるsalt等から匿名のセッション識別子を計算します。Cookieを使用しないことや匿名識別子の利用は、完全な匿名性や個人情報の処理がないことを意味しません。</p>
+ <p>Umamiの公表資料によると、IPアドレスは標準の解析レコードの項目としては保存されませんが、通信の提供、識別子の計算、所在地の推計のために処理され、Umamiやその委託先の運用・セキュリティログに記録される場合があります。本サービスはGPS等による位置情報の取得を求めません。</p>
+ <p>Umami Cloud上の解析データは、適用されるプランおよび同社の条件に従って保持されます。無料Hobbyプランの一般仕様では、解析データの保持期間は6か月です。運用・セキュリティログやバックアップの保持は、解析レコードの保持とは別に同社の条件に従います。長期推移の把握のため、運営者が月別等の集計情報を取り出して保管する場合があります。</p>
+ <p>保存地域にはEU（Frankfurt）を選択しています。ただし、通信経路、配信、セキュリティ、サポートおよび運用ログ等を含むすべての処理がEU内に限定されることを意味しません。適用される情報の取り扱いは同社の資料をご確認ください。</p>
+@@ -60,6 +60,7 @@
+ <p>これらは、利用者自身の記録の保存および本サービスの機能提供を目的とするものであり、広告目的の追跡に使用するものではありません。</p>
+ <p>本サービス自体は、公開時点において、広告目的の追跡Cookieを使用する仕組みを設けていません。</p>
+ <p>ただし、サイト配信事業者や外部サービスが、そのサービスの提供や安全性の確保に必要なCookie等を使用する場合があります。</p>
++<p>また、運営者自身の閲覧をアクセス解析から除外するため、計測プログラムはlocalStorageの計測除外設定のみを参照します。この設定は広告目的の追跡や個人の識別には使用せず、音楽記録や写真とは別に扱います。</p>
+ </section>
+ <section aria-labelledby="ja-6"><h2 id="ja-6">第6条（情報の利用目的）</h2>
+ <p>本サービスで取り扱う情報は、以下の目的で利用されます。</p><ol>
+@@ -126,7 +127,7 @@
+ </section>
+ <footer><a href="./">MLAに戻る</a> · <a href="terms.html?lang=ja#ja">利用規約</a></footer></article>
+ <article id="en" lang="en" aria-labelledby="title-en">
+-<header><a href="./">← Back to MLA</a><h1 id="title-en">My Listening Archive Privacy Policy</h1><p>Revised: December 2, 2026 · Effective: December 2, 2026 · Analytics start date: December 2, 2026</p>
++<header><a href="./">← Back to MLA</a><h1 id="title-en">My Listening Archive Privacy Policy</h1><p>Revised: Pending · Effective: Pending (this revision is not yet in effect) · Analytics start date: December 2, 2026</p>
+ </header>
+ <p>My Listening Archive (the “Service”) is a web application for recording and organizing users’ own musical experiences, including listening to music, purchasing works, and attending live performances.</p>
+ <p>The operator of the Service (the “operator”) respects users’ privacy and sets out below how information is handled in the Service.</p>
+@@ -172,7 +173,7 @@
+ <p>The analytics fields are a website identifier and a fixed page name and identifier, page views, an approved referrer when available, approved UTM information, a language category, and screen dimensions. Umami also processes IP addresses, User-Agent information, and other information involved in ordinary communication to estimate visits and visitors, classify browsers, operating systems and devices, and estimate countries and regions. These estimates do not guarantee the actual number of people, device type, or location.</p>
+ <p>The initial page display and reloads are counted as page views. Switching Listening, Collection and Live, changing screens within the app, working with records, viewing photos, and returning from the background do not generate additional measurements. Referrers are restricted to approved HTTPS origins; paths, arbitrary query strings, fragments, and credentials are not sent. Unavailable or unapproved referrers are left empty. The UTM fields are utm_source, utm_medium, and utm_campaign; both their names and values must belong to approved sets.</p>
+ <p>The program is designed not to read or send musical records, artist or work names, notes, tags, scores, search input, record IDs, photos or their fragments, Data URLs, Blob URLs, cover artwork URLs or identifiers, JSON backups, or IndexedDB contents for analytics. It does not perform element-based performance measurement, automatic error collection, session replay, or automatic collection of clicks and other events. Insights calculated from records on the device is a separate feature.</p>
+-<p>The Service's measurement program does not read or write cookies or browser storage for analytics and does not send a custom personal identifier or Distinct ID. Umami calculates an anonymous session identifier from information such as the website identifier, IP address, User-Agent, and a rotating salt. The absence of cookies and the use of anonymous identifiers do not mean absolute anonymity or that no personal information is processed.</p>
++<p>The Service's measurement program does not use cookies. Its access to browser storage is limited to reading the <code>umami.disabled</code> setting in localStorage to determine whether measurement is disabled. The operator sets or removes this setting on their own device. The measurement program does not transmit the setting's value or write to browser storage. It does not access other stored information, musical records, photos, JSON backups, or IndexedDB contents to determine whether measurement is disabled. It does not send a custom personal identifier or Distinct ID. Umami calculates an anonymous session identifier from information such as the website identifier, IP address, User-Agent, and a rotating salt. The absence of cookies and the use of anonymous identifiers do not mean absolute anonymity or that no personal information is processed.</p>
+ <p>According to Umami's published information, IP addresses are not stored as fields in standard analytics records, but are processed to deliver requests, calculate identifiers, and estimate location, and may be recorded in operational or security logs by Umami or its providers. The Service does not request GPS or similar location access.</p>
+ <p>Analytics data in Umami Cloud is retained according to the applicable plan and Umami’s terms. The published general specification for the free Hobby plan is six months of analytics retention. Retention of operational and security logs and backups is separate and follows Umami's terms. The operator may export and keep monthly or similar aggregate statistics to review longer-term trends.</p>
+ <p>The EU (Frankfurt) has been selected as the storage region. This does not mean that all processing, including routing, delivery, security, support, and operational logging, is limited to the EU. Please refer to Umami's documentation for the applicable handling of information.</p>
+@@ -184,6 +185,7 @@
+ <p>These technologies are used to store users’ own records and provide the Service’s features, and are not used for advertising tracking.</p>
+ <p>At launch, the Service itself has no mechanism for using tracking cookies for advertising purposes.</p>
+ <p>However, site delivery providers and external services may use cookies or similar technologies necessary to provide their services or ensure security.</p>
++<p>To exclude the operator's own visits from analytics, the measurement program also reads only the measurement exclusion setting in localStorage. This setting is not used for advertising tracking or personal identification and is handled separately from musical records and photos.</p>
+ </section>
+ <section aria-labelledby="en-6"><h2 id="en-6">Article 6. Purposes of Use</h2>
+ <p>Information handled by the Service is used for the following purposes:</p><ol>
+diff --git a/tests/analytics.test.cjs b/tests/analytics.test.cjs
+index 4a71f99..58893c1 100644
+--- a/tests/analytics.test.cjs
++++ b/tests/analytics.test.cjs
+@@ -5,7 +5,24 @@ const assert = require('node:assert/strict');
+ const { test } = require('node:test');
+ const source = fs.readFileSync(require('node:path').join(__dirname, '../analytics.js'), 'utf8');
+ function harness(options = {}) {
+-  const calls = [], forbiddenReads = [];
++  const calls = [], forbiddenReads = [], storageReads = [];
++  const storage = options.storage || new Map();
++  if (Object.hasOwn(options, 'flag')) storage.set('umami.disabled', String(options.flag));
++  let storageGets = 0;
++  const denyStorage = key => { forbiddenReads.push('localStorage.' + String(key)); throw Error('Forbidden storage access'); };
++  const flagStorage = new Proxy({}, {
++    get(_, key) {
++      if (key !== 'getItem') return denyStorage(key);
++      return name => {
++        storageReads.push(name);
++        if (name !== 'umami.disabled') return denyStorage(name);
++        if (options.throwGetItem) throw Error('Storage read unavailable');
++        return storage.has(name) ? storage.get(name) : null;
++      };
++    },
++    set(_, key) { return denyStorage(key); },
++    ownKeys() { return denyStorage('enumeration'); },
++  });
+   const ctx = {
+     URL, URLSearchParams, AbortSignal,
+     location: { origin: 'https://mylisteningarchive.com', pathname: '/', search: '', ...options.location },
+@@ -20,13 +37,18 @@ function harness(options = {}) {
+       return options.reject ? Promise.reject(Error('network unavailable')) : Promise.resolve({ status: options.status || 200 });
+     },
+   };
+-  for (const key of ['indexedDB', 'localStorage', 'sessionStorage', 'PerformanceObserver', 'XMLHttpRequest']) {
++  Object.defineProperty(ctx, 'localStorage', { get() {
++    storageGets++;
++    if (options.throwStorage) throw Error('Storage access unavailable');
++    return flagStorage;
++  } });
++  for (const key of ['indexedDB', 'sessionStorage', 'PerformanceObserver', 'XMLHttpRequest']) {
+     Object.defineProperty(ctx, key, { get() { forbiddenReads.push(key); throw Error('Forbidden storage/performance API'); } });
+   }
+   const context = vm.createContext(ctx);
+   const code = options.asIs ? source : options.disabled ? source.replace('const ENABLED = true;', 'const ENABLED = false;') : source.replace('const ENABLED = false;', 'const ENABLED = true;');
+   function run() { vm.runInContext(code, context); }
+-  run();return { calls, forbiddenReads, run };
++  run();return { calls, forbiddenReads, storageReads, storage, run, get storageGets() { return storageGets; } };
+ }
+ function payload(h) { assert.equal(h.calls.length, 1); return h.calls[0].body.payload; }
+ 
+@@ -42,7 +64,7 @@ test('only canonical HTTPS origin and app root can send', () => {
+   }
+   for (const pathname of ['/privacy', '/privacy.html', '/terms', '/404.html', '/index.html', '/record/private']) assert.equal(harness({ location: { pathname } }).calls.length, 0);
+ });
+-test('strict payload and HTTP options; no record, DOM or storage reads', () => {
++test('strict payload and HTTP options; only the opt-out storage key may be read', () => {
+   const h = harness({ location: { search: '?q=PRIVATE_RECORD&recordId=PRIVATE_ID#private' } });
+   const p = payload(h), c = h.calls[0];
+   assert.deepEqual(Object.keys(p).sort(), ['hostname','language','referrer','screen','title','url','website']);
+@@ -51,6 +73,76 @@ test('strict payload and HTTP options; no record, DOM or storage reads', () => {
+   assert.equal(c.credentials, 'omit');assert.equal(c.referrerPolicy, 'no-referrer');assert.equal(c.keepalive, true);
+   assert.deepEqual(Object.keys(c.headers), ['Content-Type']);assert.equal(c.body.type, 'event');
+   assert.deepEqual(h.forbiddenReads, []);assert(!JSON.stringify(c).includes('PRIVATE'));
++  assert.deepEqual(h.storageReads, ['umami.disabled']);
++});
++
++test('unset and empty opt-out values preserve the full existing request', () => {
++  const unset = harness(), empty = harness({ flag: '' });
++  assert.equal(JSON.stringify(empty.calls), JSON.stringify(unset.calls));
++  for (const h of [unset, empty]) {
++    assert.equal(h.calls.length, 1);
++    assert.deepEqual(h.storageReads, ['umami.disabled']);
++    assert.deepEqual(h.forbiddenReads, []);
++  }
++});
++
++test('official numeric 1 and every nonempty stored string suppress all sends', () => {
++  for (const flag of [1, '1', 'true', 'false', '0', 'null', ' ', '\n', '{invalid', 'MON01_SYNTHETIC_FLAG'.repeat(500)]) {
++    const h = harness({ flag });
++    assert.deepEqual(h.calls, []);
++    assert.deepEqual(h.storageReads, ['umami.disabled']);
++    assert.deepEqual(h.forbiddenReads, []);
++  }
++});
++
++test('localStorage getter and getItem exceptions skip analytics without escaping', () => {
++  for (const options of [{ throwStorage: true }, { throwGetItem: true }]) {
++    const h = harness(options);
++    assert.deepEqual(h.calls, []);
++    assert.equal(h.storageGets, 1);
++    assert.deepEqual(h.forbiddenReads, []);
++  }
++});
++
++test('operator removal restores the unchanged request in a fresh document', () => {
++  const storage = new Map([['umami.disabled', '1'], ['synthetic-private-record', 'MON01_PRIVATE_CANARY']]);
++  const excluded = harness({ storage });assert.deepEqual(excluded.calls, []);
++  storage.delete('umami.disabled'); // Operator action, not adapter behavior.
++  const resumed = harness({ storage });
++  assert.equal(JSON.stringify(resumed.calls), JSON.stringify(harness().calls));
++  assert.equal(storage.get('synthetic-private-record'), 'MON01_PRIVATE_CANARY');
++  assert.deepEqual(resumed.storageReads, ['umami.disabled']);
++  assert(!JSON.stringify(resumed.calls).includes('MON01_PRIVATE_CANARY'));
++});
++
++test('reloads remain excluded and flag disappearance resumes normal measurement', () => {
++  const storage = new Map([['umami.disabled', '1']]);
++  for (let reload = 0; reload < 3; reload++) assert.deepEqual(harness({ storage }).calls, []);
++  storage.delete('umami.disabled');
++  for (let reload = 0; reload < 2; reload++) assert.equal(harness({ storage }).calls.length, 1);
++});
++
++test('OFF, noncanonical origins and non-root paths do not access storage', () => {
++  for (const options of [{ disabled: true }, { location: { origin: 'https://www.mylisteningarchive.com' } }, { location: { pathname: '/privacy' } }]) {
++    const h = harness({ ...options, throwStorage: true });
++    assert.deepEqual(h.calls, []);assert.equal(h.storageGets, 0);
++  }
++});
++
++test('sent documents do not reread storage or send again after flag changes', () => {
++  const h = harness();
++  h.storage.set('umami.disabled', '1');h.run();
++  h.storage.delete('umami.disabled');h.run();
++  assert.equal(h.calls.length, 1);assert.equal(h.storageGets, 1);
++});
++
++test('exclusion never writes, enumerates or reads other storage keys', () => {
++  const storage = new Map([['umami.disabled', '1'], ['synthetic-private-record', 'MON01_PRIVATE_CANARY']]);
++  const before = [...storage];
++  const h = harness({ storage });h.run();
++  assert.deepEqual([...storage], before);
++  assert.deepEqual(h.calls, []);assert.deepEqual(h.forbiddenReads, []);
++  assert.deepEqual(h.storageReads, ['umami.disabled', 'umami.disabled']);
+ });
+ test('only allowed UTM key/value pairs are rebuilt; encoded safe values canonicalize', () => {
+   assert.equal(payload(harness({ location: { search: '?utm_source=%78&utm_medium=social&utm_campaign=launch&utm_term=PRIVATE&fbclid=PRIVATE' } })).url, '/?utm_source=x&utm_medium=social&utm_campaign=launch');
+diff --git a/tests/analytics_optout_browser.py b/tests/analytics_optout_browser.py
+new file mode 100644
+--- /dev/null
++++ b/tests/analytics_optout_browser.py
+@@ -0,0 +1,169 @@
++"""MON-01: isolated browser storage, mocked fetch, no live origin/collector access.
++
++All HTTP(S) requests are fulfilled from explicit local files or aborted before
++navigation. The adapter's fetch is replaced by a recording stub. No real records.
++"""
++import argparse
++import json
++import mimetypes
++from pathlib import Path
++from urllib.parse import urlsplit
++
++from playwright.sync_api import sync_playwright
++
++ROOT = Path(__file__).resolve().parents[1]
++ORIGIN = 'https://mylisteningarchive.com'
++ENDPOINT = 'https://gateway.umami.is/api/send'
++KEY = 'umami.disabled'
++FIELDS = {'website', 'hostname', 'url', 'title', 'referrer', 'language', 'screen'}
++MOCK = """(() => {
++  window.fetch = (url, init) => {
++    window.__recordMock({url: String(url), method: init.method,
++      credentials: init.credentials, referrerPolicy: init.referrerPolicy,
++      keepalive: init.keepalive, headers: init.headers, body: JSON.parse(init.body)});
++    return Promise.resolve({ok: true, status: 200, json: async () => ({})});
++  };
++})();"""
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--engine', choices=['chromium', 'webkit'], default='chromium')
++    parser.add_argument('--output', required=True, type=Path)
++    args = parser.parse_args()
++    rows, network_escapes, errors = [], [], []
++    with sync_playwright() as pw:
++        browser = getattr(pw, args.engine).launch(**(
++            {'executable_path': '/usr/bin/chromium', 'args': ['--no-sandbox']}
++            if args.engine == 'chromium' else {}))
++
++        def context(full_app=False, exception=None, width=390):
++            ctx = browser.new_context(service_workers='block', viewport={'width': width, 'height': 844})
++            calls = []
++            ctx.expose_binding('__recordMock', lambda _source, row: calls.append(row))
++            ctx.add_init_script(MOCK)
++            if exception:
++                # No application code is executed on these adapter-only pages.
++                ctx.add_init_script("""(() => {
++                  if (location.pathname !== '/') return;
++                """ + ("Object.defineProperty(window, 'localStorage', {get() {throw Error('synthetic getter failure');}});"
++                       if exception == 'getter' else
++                       "Storage.prototype.getItem = () => {throw Error('synthetic read failure');};") + '})();')
++
++            def route(r):
++                parsed = urlsplit(r.request.url)
++                if parsed.scheme + '://' + parsed.netloc != ORIGIN:
++                    network_escapes.append(r.request.url)
++                    r.abort()
++                    return
++                path = parsed.path
++                if path == '/' and not full_app:
++                    r.fulfill(content_type='text/html', body='<script defer src="analytics.js"></script>')
++                    return
++                filename = 'index.html' if path == '/' else 'privacy.html' if path == '/privacy' else path.lstrip('/')
++                file = (ROOT / filename).resolve()
++                if file.parent == ROOT and file.is_file():
++                    r.fulfill(body=file.read_bytes(), content_type=mimetypes.guess_type(file.name)[0] or 'application/octet-stream')
++                else:
++                    r.fulfill(status=404, body='not found')
++
++            ctx.route('**/*', route)
++            p = ctx.new_page()
++            p.on('pageerror', lambda error: errors.append(str(error)))
++            return ctx, p, calls
++
++        def navigate(p, path):
++            p.goto(ORIGIN + path, wait_until='load')
++
++        def check_calls(calls, count):
++            assert len(calls) == count, calls
++            for call in calls:
++                assert call['url'] == ENDPOINT
++                assert set(call['body']) == {'type', 'payload'}
++                assert call['body']['type'] == 'event'
++                assert set(call['body']['payload']) == FIELDS
++                assert call['body']['payload']['url'] == '/'
++                assert call['method'] == 'POST' and call['credentials'] == 'omit'
++                assert call['referrerPolicy'] == 'no-referrer' and call['keepalive'] is True
++                assert call['headers'] == {'Content-Type': 'application/json'}
++                assert KEY not in json.dumps(call)
++
++        for flag in [None, '', 1, 'false', '0', ' ', '{invalid']:
++            ctx, p, calls = context()
++            navigate(p, '/privacy')
++            assert not calls
++            if flag is not None:
++                p.evaluate('([key, value]) => localStorage.setItem(key, value)', [KEY, flag])
++            navigate(p, '/')
++            count = 1 if flag is None or flag == '' else 0
++            check_calls(calls, count)
++            p.reload(wait_until='load')
++            check_calls(calls, count * 2)
++            p.add_script_tag(content=(ROOT / 'analytics.js').read_text())
++            check_calls(calls, count * 2)
++            # Remove on the non-measuring page, then measure a fresh document.
++            navigate(p, '/privacy')
++            p.evaluate('key => localStorage.removeItem(key)', KEY)
++            assert p.evaluate('key => localStorage.getItem(key)', KEY) is None
++            check_calls(calls, count * 2)
++            navigate(p, '/')
++            check_calls(calls, count * 2 + 1)
++            rows.append({'case': 'flag-' + repr(flag), 'status': 'pass',
++                         'beforeRemovalMockCalls': count * 2, 'afterRemovalMockCalls': 1})
++            ctx.close()
++
++        for kind in ['getter', 'getItem']:
++            ctx, p, calls = context(exception=kind)
++            navigate(p, '/')
++            p.reload(wait_until='load')
++            check_calls(calls, 0)
++            rows.append({'case': 'exception-' + kind, 'status': 'pass', 'mockCalls': 0})
++            ctx.close()
++
++        ctx, p, calls = context(full_app=True)
++        navigate(p, '/privacy')
++        for lang in ['ja', 'en']:
++            assert p.locator('#' + lang + ' > section').count() == 14
++            assert p.locator('section[aria-labelledby="' + lang + '-4"] code').inner_text() == KEY
++        assert 'Analytics start date: December 2, 2026' in p.locator('#en header').inner_text()
++        assert '解析開始日：2026年12月2日' in p.locator('#ja header').inner_text()
++        p.evaluate('key => localStorage.setItem(key, 1)', KEY)
++        navigate(p, '/')
++        p.evaluate('() => MLAReady')
++        for section in ['listening', 'collection', 'live']:
++            p.locator('[data-section="' + section + '"]').click()
++        for language in ['ja', 'en']:
++            p.locator('#ui-language').select_option(language)
++        p.reload(wait_until='load')
++        p.evaluate('() => MLAReady')
++        check_calls(calls, 0)
++        navigate(p, '/privacy')
++        assert p.evaluate('key => localStorage.getItem(key)', KEY) == '1'
++        p.evaluate('key => localStorage.removeItem(key)', KEY)
++        assert p.evaluate('key => localStorage.getItem(key)', KEY) is None
++        rows.append({'case': 'actual-app-navigation-and-bilingual-policy', 'status': 'pass', 'mockCalls': 0})
++        ctx.close()
++        for width in [390, 1280]:
++            ctx, p, calls = context(width=width)
++            for language in ['ja', 'en']:
++                navigate(p, '/privacy#' + language)
++                assert p.locator('#' + language).is_visible()
++                assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
++                assert p.locator('#' + language + ' > section').count() == 14
++            check_calls(calls, 0)
++            rows.append({'case': 'bilingual-policy-width-' + str(width), 'status': 'pass', 'mockCalls': 0})
++            ctx.close()
++        browser.close()
++
++    assert not network_escapes, network_escapes
++    assert not errors, errors
++    result = {'engine': args.engine, 'passed': len(rows), 'cases': rows,
++              'externalNetworkEscapes': network_escapes, 'pageErrors': errors,
++              'collectorHTTPRequests': 0, 'mode': 'fetch stub plus local fulfill/abort routes'}
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++
++
++if __name__ == '__main__':
++    main()

@@ -1,0 +1,20 @@
+{
+  "dateReported": "2026-12-09",
+  "source": "operator report in this thread",
+  "screenshotConfirmedByOperator": [
+    "SET OK",
+    "EXCLUDED",
+    "UNSET OK",
+    "UNSET"
+  ],
+  "retentionConfirmedByOperator": [
+    "flag after reload",
+    "flag after Safari restart",
+    "unset after reload",
+    "unset after Safari restart"
+  ],
+  "initialState": "unverified due to operation order",
+  "finalState": "UNSET",
+  "screenshotsIndependentlyReviewedByCodex": false,
+  "liveAnalyticsSuppression": "unverified; separate from local mock verification"
+}
