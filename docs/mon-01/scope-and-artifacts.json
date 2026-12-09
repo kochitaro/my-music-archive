@@ -1,0 +1,16 @@
+{
+  "baseCommit": "a24f2c4f8242d604f87f939af323b37d903efc47",
+  "trackedFilesChanged": [
+    "analytics.js",
+    "privacy.html",
+    "tests/analytics.test.cjs"
+  ],
+  "unchangedPolicyClauses": 24,
+  "adapterOnlyApprovedGuardAndComments": true,
+  "legacyOnMatchesBase": true,
+  "legacyOffOnlyGateDiffers": true,
+  "legacyArtifactsModified": false,
+  "newPolicyRevisedEffectiveDates": "pending",
+  "analyticsStartDate": "2026-12-02",
+  "newOffRequired": true
+}

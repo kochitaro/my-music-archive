@@ -1,0 +1,77 @@
+{
+  "engine": "chromium",
+  "passed": 12,
+  "cases": [
+    {
+      "case": "flag-None",
+      "status": "pass",
+      "beforeRemovalMockCalls": 2,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "flag-''",
+      "status": "pass",
+      "beforeRemovalMockCalls": 2,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "flag-1",
+      "status": "pass",
+      "beforeRemovalMockCalls": 0,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "flag-'false'",
+      "status": "pass",
+      "beforeRemovalMockCalls": 0,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "flag-'0'",
+      "status": "pass",
+      "beforeRemovalMockCalls": 0,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "flag-' '",
+      "status": "pass",
+      "beforeRemovalMockCalls": 0,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "flag-'{invalid'",
+      "status": "pass",
+      "beforeRemovalMockCalls": 0,
+      "afterRemovalMockCalls": 1
+    },
+    {
+      "case": "exception-getter",
+      "status": "pass",
+      "mockCalls": 0
+    },
+    {
+      "case": "exception-getItem",
+      "status": "pass",
+      "mockCalls": 0
+    },
+    {
+      "case": "actual-app-navigation-and-bilingual-policy",
+      "status": "pass",
+      "mockCalls": 0
+    },
+    {
+      "case": "bilingual-policy-width-390",
+      "status": "pass",
+      "mockCalls": 0
+    },
+    {
+      "case": "bilingual-policy-width-1280",
+      "status": "pass",
+      "mockCalls": 0
+    }
+  ],
+  "externalNetworkEscapes": [],
+  "pageErrors": [],
+  "collectorHTTPRequests": 0,
+  "mode": "fetch stub plus local fulfill/abort routes"
+}

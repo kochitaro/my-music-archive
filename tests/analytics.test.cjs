@@ -5,7 +5,24 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../analytics.js'), 'utf8');
 function harness(options = {}) {
-  const calls = [], forbiddenReads = [];
+  const calls = [], forbiddenReads = [], storageReads = [];
+  const storage = options.storage || new Map();
+  if (Object.hasOwn(options, 'flag')) storage.set('umami.disabled', String(options.flag));
+  let storageGets = 0;
+  const denyStorage = key => { forbiddenReads.push('localStorage.' + String(key)); throw Error('Forbidden storage access'); };
+  const flagStorage = new Proxy({}, {
+    get(_, key) {
+      if (key !== 'getItem') return denyStorage(key);
+      return name => {
+        storageReads.push(name);
+        if (name !== 'umami.disabled') return denyStorage(name);
+        if (options.throwGetItem) throw Error('Storage read unavailable');
+        return storage.has(name) ? storage.get(name) : null;
+      };
+    },
+    set(_, key) { return denyStorage(key); },
+    ownKeys() { return denyStorage('enumeration'); },
+  });
   const ctx = {
     URL, URLSearchParams, AbortSignal,
     location: { origin: 'https://mylisteningarchive.com', pathname: '/', search: '', ...options.location },
@@ -20,13 +37,18 @@ function harness(options = {}) {
       return options.reject ? Promise.reject(Error('network unavailable')) : Promise.resolve({ status: options.status || 200 });
     },
   };
-  for (const key of ['indexedDB', 'localStorage', 'sessionStorage', 'PerformanceObserver', 'XMLHttpRequest']) {
+  Object.defineProperty(ctx, 'localStorage', { get() {
+    storageGets++;
+    if (options.throwStorage) throw Error('Storage access unavailable');
+    return flagStorage;
+  } });
+  for (const key of ['indexedDB', 'sessionStorage', 'PerformanceObserver', 'XMLHttpRequest']) {
     Object.defineProperty(ctx, key, { get() { forbiddenReads.push(key); throw Error('Forbidden storage/performance API'); } });
   }
   const context = vm.createContext(ctx);
   const code = options.asIs ? source : options.disabled ? source.replace('const ENABLED = true;', 'const ENABLED = false;') : source.replace('const ENABLED = false;', 'const ENABLED = true;');
   function run() { vm.runInContext(code, context); }
-  run();return { calls, forbiddenReads, run };
+  run();return { calls, forbiddenReads, storageReads, storage, run, get storageGets() { return storageGets; } };
 }
 function payload(h) { assert.equal(h.calls.length, 1); return h.calls[0].body.payload; }
 
@@ -42,7 +64,7 @@ test('only canonical HTTPS origin and app root can send', () => {
   }
   for (const pathname of ['/privacy', '/privacy.html', '/terms', '/404.html', '/index.html', '/record/private']) assert.equal(harness({ location: { pathname } }).calls.length, 0);
 });
-test('strict payload and HTTP options; no record, DOM or storage reads', () => {
+test('strict payload and HTTP options; only the opt-out storage key may be read', () => {
   const h = harness({ location: { search: '?q=PRIVATE_RECORD&recordId=PRIVATE_ID#private' } });
   const p = payload(h), c = h.calls[0];
   assert.deepEqual(Object.keys(p).sort(), ['hostname','language','referrer','screen','title','url','website']);
@@ -51,6 +73,76 @@ test('strict payload and HTTP options; no record, DOM or storage reads', () => {
   assert.equal(c.credentials, 'omit');assert.equal(c.referrerPolicy, 'no-referrer');assert.equal(c.keepalive, true);
   assert.deepEqual(Object.keys(c.headers), ['Content-Type']);assert.equal(c.body.type, 'event');
   assert.deepEqual(h.forbiddenReads, []);assert(!JSON.stringify(c).includes('PRIVATE'));
+  assert.deepEqual(h.storageReads, ['umami.disabled']);
+});
+
+test('unset and empty opt-out values preserve the full existing request', () => {
+  const unset = harness(), empty = harness({ flag: '' });
+  assert.equal(JSON.stringify(empty.calls), JSON.stringify(unset.calls));
+  for (const h of [unset, empty]) {
+    assert.equal(h.calls.length, 1);
+    assert.deepEqual(h.storageReads, ['umami.disabled']);
+    assert.deepEqual(h.forbiddenReads, []);
+  }
+});
+
+test('official numeric 1 and every nonempty stored string suppress all sends', () => {
+  for (const flag of [1, '1', 'true', 'false', '0', 'null', ' ', '\n', '{invalid', 'MON01_SYNTHETIC_FLAG'.repeat(500)]) {
+    const h = harness({ flag });
+    assert.deepEqual(h.calls, []);
+    assert.deepEqual(h.storageReads, ['umami.disabled']);
+    assert.deepEqual(h.forbiddenReads, []);
+  }
+});
+
+test('localStorage getter and getItem exceptions skip analytics without escaping', () => {
+  for (const options of [{ throwStorage: true }, { throwGetItem: true }]) {
+    const h = harness(options);
+    assert.deepEqual(h.calls, []);
+    assert.equal(h.storageGets, 1);
+    assert.deepEqual(h.forbiddenReads, []);
+  }
+});
+
+test('operator removal restores the unchanged request in a fresh document', () => {
+  const storage = new Map([['umami.disabled', '1'], ['synthetic-private-record', 'MON01_PRIVATE_CANARY']]);
+  const excluded = harness({ storage });assert.deepEqual(excluded.calls, []);
+  storage.delete('umami.disabled'); // Operator action, not adapter behavior.
+  const resumed = harness({ storage });
+  assert.equal(JSON.stringify(resumed.calls), JSON.stringify(harness().calls));
+  assert.equal(storage.get('synthetic-private-record'), 'MON01_PRIVATE_CANARY');
+  assert.deepEqual(resumed.storageReads, ['umami.disabled']);
+  assert(!JSON.stringify(resumed.calls).includes('MON01_PRIVATE_CANARY'));
+});
+
+test('reloads remain excluded and flag disappearance resumes normal measurement', () => {
+  const storage = new Map([['umami.disabled', '1']]);
+  for (let reload = 0; reload < 3; reload++) assert.deepEqual(harness({ storage }).calls, []);
+  storage.delete('umami.disabled');
+  for (let reload = 0; reload < 2; reload++) assert.equal(harness({ storage }).calls.length, 1);
+});
+
+test('OFF, noncanonical origins and non-root paths do not access storage', () => {
+  for (const options of [{ disabled: true }, { location: { origin: 'https://www.mylisteningarchive.com' } }, { location: { pathname: '/privacy' } }]) {
+    const h = harness({ ...options, throwStorage: true });
+    assert.deepEqual(h.calls, []);assert.equal(h.storageGets, 0);
+  }
+});
+
+test('sent documents do not reread storage or send again after flag changes', () => {
+  const h = harness();
+  h.storage.set('umami.disabled', '1');h.run();
+  h.storage.delete('umami.disabled');h.run();
+  assert.equal(h.calls.length, 1);assert.equal(h.storageGets, 1);
+});
+
+test('exclusion never writes, enumerates or reads other storage keys', () => {
+  const storage = new Map([['umami.disabled', '1'], ['synthetic-private-record', 'MON01_PRIVATE_CANARY']]);
+  const before = [...storage];
+  const h = harness({ storage });h.run();
+  assert.deepEqual([...storage], before);
+  assert.deepEqual(h.calls, []);assert.deepEqual(h.forbiddenReads, []);
+  assert.deepEqual(h.storageReads, ['umami.disabled', 'umami.disabled']);
 });
 test('only allowed UTM key/value pairs are rebuilt; encoded safe values canonicalize', () => {
   assert.equal(payload(harness({ location: { search: '?utm_source=%78&utm_medium=social&utm_campaign=launch&utm_term=PRIVATE&fbclid=PRIVATE' } })).url, '/?utm_source=x&utm_medium=social&utm_campaign=launch');

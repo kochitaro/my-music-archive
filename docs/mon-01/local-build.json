@@ -1,0 +1,36 @@
+{
+  "mode": "local draft only; dates pending; not deployed",
+  "publicFileCount": 25,
+  "changedPublicFiles": [
+    "analytics.js",
+    "privacy.html"
+  ],
+  "unchangedPublicFiles": 23,
+  "files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "404.html": "261c3be479f1dd748d74d4e4db73b741b6700c5a89f8bd4f5e0d4968481712b6",
+    "B-4.svg": "c89671eb21f1956b98860fb0dafa453c0f3b6fcbcaa5ecb93a3ced452f46d7e3",
+    "JosefinSans-OFL.txt": "aee5a4081e8a52f80428b30f178b719d115f18dad3e1fa15a986163e1078a85b",
+    "analytics.js": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351",
+    "apple-touch-icon.png": "a845dfeaa386d2fbc4d50f10e33af661b45dc090d5a932dd0aba55d76abbeea7",
+    "archive-store.js": "45f19eda2e5edd14f00773ccef907fa9ef075f5f828f447f6a351a9eac182a53",
+    "archive-toolbar.css": "915bff3a823dcbdc53ef3e8fcd8715b01984a947ed1ade0c37b8c87a7495a382",
+    "archive-toolbar.js": "7d0fd3b66227d14b4972e0baee71a14f61a4ea42c5b78115e872b4438223f3f5",
+    "brand.css": "86f8e98edc71ede772875c911a73934fe4f8941c6307e0860e42609070647706",
+    "icon-192.png": "e3b48cd309c6b17c4f1d0cfb918e55aa433384ccb37d7156a6ca158afd863479",
+    "index.html": "949ba9ea867323f888e4191718d46b58c49fc69a835c87ff7bbeeaab04515abb",
+    "insights.css": "3171b90993b3cf592236d070cc1a20e0828fb1bf7319e7185ab3e4a9eadb4832",
+    "insights.js": "aa0e5e30f967de2108523979b67ff6dc9a8a3a1930975f4fb35ac19271695c9f",
+    "josefin-sans.woff2": "8dc6f07227fe5b2270410e95571062222a37bb5a732f32568b071cea532550a1",
+    "legal.css": "71334a1fcf0168862f354e0693105b2daf3539c4a7dd38235227212bfc04fffe",
+    "legal.js": "9dc2ca90e7687b2dc6bca97f1334b1b1029e4cda9f9b32a6ebd343f0e6520666",
+    "mobile-navigation.js": "00892a079d0a3fe2a73d432225c7c2462229de5fc326a1fca282e62af97d3aab",
+    "og-image.png": "ca17c03d9e01b389ed9d5f0f847d6dccc93849d3339b2e63ca0bf02a011d2223",
+    "photo-lifecycle.js": "5a9ef407b6eec5e162647a0fe67ffb247de0be927446efb1413c783b68af687b",
+    "photo-store.js": "056540967b08458cf412f17eecfdeaf9311be9830bd3f8505e416d9f8e662e26",
+    "privacy.html": "ea8ce380e63d3477c4212b26c488bd4ed119170c918ccdf21434f75c202c638c",
+    "recovery-export.js": "47f9070d4df0bd635a500242eb740480097f33c534118d00d99967afe742aebd",
+    "search.js": "3fa67349af1cf005e8baec6cd32510d0fab42fb9286615834e020e439ee5bfdc",
+    "terms.html": "5d6088f9e36ebb4173ad2400f1a4c70b5effbb649c7c677b11c17107638d75b5"
+  }
+}

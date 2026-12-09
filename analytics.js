@@ -1,4 +1,4 @@
-// MLA's local collection adapter. No external tracker code or application-data access.
+// MLA's local collection adapter. No external tracker code or archive-data access.
 (() => {
   'use strict';
   // Release gate: change only after operator-approved Cloudflare RUM removal/cutover.
@@ -17,6 +17,8 @@
     if (!ENABLED || location.origin !== ORIGIN || location.pathname !== '/') return;
     const once = Symbol.for('mla.analytics.pageview.sent');
     if (globalThis[once]) return;
+    // Read only the opt-out flag; storage errors skip this pageview via the outer catch.
+    if (localStorage.getItem('umami.disabled')) return;
 
     const safeQuery = new URLSearchParams();
     // Excessive/unknown input never becomes analytics data; the fixed pageview remains.
