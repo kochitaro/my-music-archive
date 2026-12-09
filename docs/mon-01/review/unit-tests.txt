@@ -1,0 +1,30 @@
+✔ saved gate matches selected ON/OFF candidate, with an explicit OFF control (5.976946ms)
+✔ only canonical HTTPS origin and app root can send (13.964303ms)
+✔ strict payload and HTTP options; only the opt-out storage key may be read (1.611338ms)
+✔ unset and empty opt-out values preserve the full existing request (2.504479ms)
+✔ official numeric 1 and every nonempty stored string suppress all sends (9.624726ms)
+✔ localStorage getter and getItem exceptions skip analytics without escaping (2.008061ms)
+✔ operator removal restores the unchanged request in a fresh document (3.153436ms)
+✔ reloads remain excluded and flag disappearance resumes normal measurement (5.196466ms)
+✔ OFF, noncanonical origins and non-root paths do not access storage (3.710739ms)
+✔ sent documents do not reread storage or send again after flag changes (1.817317ms)
+✔ exclusion never writes, enumerates or reads other storage keys (1.501299ms)
+✔ only allowed UTM key/value pairs are rebuilt; encoded safe values canonicalize (22.832282ms)
+✔ duplicates are excluded, including differently encoded duplicate keys (3.461904ms)
+✔ oversize queries are discarded without suppressing the fixed pageview (2.927677ms)
+✔ referrers are fixed approved origins, with no path, query or fragment (4.858618ms)
+✔ unknown, malformed, non-HTTPS, credential-bearing and oversize referrers are empty (11.738252ms)
+✔ language is an approved category and screen is numeric only (9.356374ms)
+✔ duplicate script evaluation cannot double count the same document (1.358278ms)
+✔ network rejection, HTTP errors and synchronous failure never escape or retry (10.305315ms)
+✔ approved note article and UTM become fixed origin and canonical values only (2.570256ms)
+✔ note does not approve subdomains, spoofed origins, credentials, protocols or arbitrary ports (16.489453ms)
+✔ note query edge cases preserve value whitelist and OFF/Preview gates (11.63266ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.041878

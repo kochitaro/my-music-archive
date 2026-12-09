@@ -1,0 +1,16 @@
+{
+  "approvedGuardOnlyPlusComments": true,
+  "normalTransmissionCodeByteIdenticalToBaseline": true,
+  "changedPublicFiles": [
+    "analytics.js",
+    "privacy.html"
+  ],
+  "unchangedPublicFiles": 23,
+  "unchangedPolicyClauses": 24,
+  "analyticsStartDateUnchanged": true,
+  "pendingEffectiveDates": true,
+  "runtimeHashes": {
+    "analytics.js": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351",
+    "privacy.html": "ea8ce380e63d3477c4212b26c488bd4ed119170c918ccdf21434f75c202c638c"
+  }
+}
