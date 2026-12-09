@@ -1,1 +1,0 @@
-PASS 24 width/language/source-dist cases; custom font, fallback, 200%+ text, navigation, no external requests, unchanged archive/photo data (language settings intentionally persist)

@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/my-music-archive/tests/archive_header_audit.py", line 75, in <module>
-    if __name__=='__main__':main()
-                            ^^^^^^
-  File "/workspace/my-music-archive/tests/archive_header_audit.py", line 20, in main
-    assert (ROOT/'index.html').read_text()==old,'This audit expects the app to be unchanged; investigate before adjusting CSS.'
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: This audit expects the app to be unchanged; investigate before adjusting CSS.

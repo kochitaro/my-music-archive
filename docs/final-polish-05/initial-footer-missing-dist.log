@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/my-music-archive/tests/footer_copy.py", line 24, in <module>
-    for f in (ROOT/'dist').iterdir():
-             ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1056, in iterdir
-    for name in os.listdir(self):
-                ^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/workspace/my-music-archive/dist'
