@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "casesPassed": 27,
+  "cases": [
+    {
+      "case": "gate-browser-https://mylisteningarchive.com/privacy#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-https://kochitaro.github.io/my-music-archive/privacy.html#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-http://mylisteningarchive.com/privacy#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-https://www.mylisteningarchive.com/privacy#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-https://mylisteningarchive.com:8443/privacy#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-https://mylisteningarchive.com/terms#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-https://mylisteningarchive.com/wrong#ja",
+      "status": "passed"
+    },
+    {
+      "case": "gate-apple-https://mylisteningarchive.com/privacy/#ja",
+      "status": "passed"
+    },
+    {
+      "case": "five-taps-and-cancel-apple",
+      "status": "passed"
+    },
+    {
+      "case": "five-taps-and-cancel-media",
+      "status": "passed"
+    },
+    {
+      "case": "sequence-reset-other-target-idle-language",
+      "status": "passed"
+    },
+    {
+      "case": "status-and-cancel-None",
+      "status": "passed"
+    },
+    {
+      "case": "status-and-cancel-''",
+      "status": "passed"
+    },
+    {
+      "case": "status-and-cancel-'0'",
+      "status": "passed"
+    },
+    {
+      "case": "dialog-set-reload-unset-adapter-integration",
+      "status": "passed",
+      "beforeSetMockRequests": 1,
+      "excludedReloadMockRequests": 0,
+      "afterRemovalMockRequests": 1,
+      "payloadFieldsUnchanged": 7
+    },
+    {
+      "case": "storage-error-or-mismatch-getter",
+      "status": "passed"
+    },
+    {
+      "case": "storage-error-or-mismatch-read",
+      "status": "passed"
+    },
+    {
+      "case": "storage-error-or-mismatch-write",
+      "status": "passed"
+    },
+    {
+      "case": "storage-error-or-mismatch-readback",
+      "status": "passed"
+    },
+    {
+      "case": "storage-error-or-mismatch-set-noop",
+      "status": "passed"
+    },
+    {
+      "case": "storage-error-or-mismatch-remove",
+      "status": "passed"
+    },
+    {
+      "case": "storage-error-or-mismatch-remove-noop",
+      "status": "passed"
+    },
+    {
+      "case": "action-rechecks-context",
+      "status": "passed"
+    },
+    {
+      "case": "native-escape-cleanup-and-reopen",
+      "status": "passed"
+    },
+    {
+      "case": "english-set-success-and-adapter-exclusion",
+      "status": "passed"
+    },
+    {
+      "case": "unsupported-native-dialog-no-storage-access",
+      "status": "passed"
+    },
+    {
+      "case": "separate-stores-and-process-restart",
+      "status": "passed",
+      "normalSettingDoesNotExcludeApp": true,
+      "afterAppSettingRestartMockRequests": 0,
+      "removalDoesNotChangeNormalStore": true
+    }
+  ],
+  "engine": "Chromium with explicit standalone-property/media stubs and independent synthetic profiles",
+  "actualIPhoneOrSafariStandaloneValidated": false,
+  "collectorHTTPRequests": 0,
+  "externalRequestsEscapedRouting": [],
+  "pageErrors": [],
+  "otherStorageAccesses": 0,
+  "functionalSuitesRerun": false
+}
