@@ -1,40 +1,40 @@
 /* Report modal: one read-only model, separate reading view and prepared PNG. */
 (()=>{'use strict';
 let active=null,sessionPreferences=null;
-const VERSION=5;
+const VERSION=6;
 function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  if(active){active.focus();return}
  const M=globalThis.MLAReportsModel,R=globalThis.MLAReportsRenderer;
  const language=()=>getLanguage()==='ja'?'ja':'en',t=(ja,en)=>language()==='ja'?ja:en;
- if(M?.VERSION!==4||R?.VERSION!==VERSION||!globalThis.MLAInsights?.aggregate){alert(t('レポート機能を読み込めません。ページを再読み込みしてください。','Reports could not be loaded. Please reload the page.'));return}
+ if(M?.VERSION!==5||R?.VERSION!==VERSION||!globalThis.MLAInsights?.aggregate){alert(t('レポート機能を読み込めません。ページを再読み込みしてください。','Reports could not be loaded. Please reload the page.'));return}
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
  const svg=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);return n};
  function icon(path){const n=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'});n.append(svg('path',{d:path}));return n}
  function readPreferences(){if(sessionPreferences)return M.settings(sessionPreferences);try{return M.settings(JSON.parse(localStorage.getItem(M.SETTINGS_KEY)))}catch{return M.settings(null)}}
- let coverCleanup=null;
+ let coverCleanup=null,yearlyVisible=30,readingKey=null;
  let preferences=readPreferences(),anchor=M.today(now()),range=M.period(mode,anchor,anchor),epoch=0,timer=0,abort=null,prepared=null,url=null,sharing=false,closed=false,resources=R.createResources(),preferenceFailure=!!sessionPreferences;
  const previousFocus=document.activeElement,scroll={x:scrollX,y:scrollY},shell=document.querySelector('main.shell'),wasInert=shell?.inert;
  const bodyStyle={position:document.body.style.position,top:document.body.style.top,width:document.body.style.width};
  const modal=el('div','modal open report-modal'),dialog=el('div','dialog report-dialog'),heading=el('div','report-heading'),title=el('h2'),headerActions=el('div','report-header-actions'),shareButton=el('button','btn ghost report-icon report-share'),closeButton=el('button','btn ghost report-icon report-close');
  title.id='report-title';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby',title.id);dialog.tabIndex=-1;
  shareButton.append(icon('M12 16V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3'));closeButton.append(icon('m6 6 12 12M18 6 6 18'));headerActions.append(shareButton,closeButton);heading.append(title,headerActions);
- const modes=el('div','report-modes'),weekly=el('button','btn alt'),monthly=el('button','btn alt');modes.setAttribute('role','group');modes.append(weekly,monthly);
+ const modes=el('div','report-modes'),weekly=el('button','btn alt'),monthly=el('button','btn alt'),yearly=el('button','btn alt');modes.setAttribute('role','group');modes.append(weekly,monthly,yearly);
  const periods=el('div','report-period-controls'),previous=el('button','btn ghost','←'),picker=el('input','field report-period-picker'),next=el('button','btn ghost','→'),periodText=el('p','report-period-text');periods.append(previous,picker,next);
  const settings=el('div','report-preferences'),scoreLabel=el('label'),score=el('input'),scoreText=el('span');
  const releaseLabel=el('label'),releaseOnly=el('input'),releaseText=el('span');
  score.type='checkbox';score.id='report-score';scoreLabel.append(score,scoreText);releaseOnly.type='checkbox';releaseOnly.id='report-release-only';releaseLabel.append(releaseOnly,releaseText);settings.append(scoreLabel,releaseLabel);
- const preferenceNote=el('p','report-note report-preference-note'),status=el('p','report-note report-status'),retry=el('button','btn alt'),stage=el('div','report-stage'),loading=el('div','report-loading'),spinner=el('span','report-spinner'),loadingText=el('span'),reading=el('article','report-reading'),preview=el('img','report-preview');
+ const preferenceNote=el('p','report-note report-preference-note'),status=el('p','report-note report-status'),retry=el('button','btn alt'),stage=el('div','report-stage'),loading=el('div','report-loading'),spinner=el('span','report-spinner'),loadingText=el('span'),showMore=el('button','btn alt report-more'),reading=el('article','report-reading'),preview=el('img','report-preview');
  spinner.setAttribute('aria-hidden','true');loading.setAttribute('role','status');loading.setAttribute('aria-live','polite');loading.append(spinner,loadingText);stage.append(loading,preview,reading);status.setAttribute('role','status');status.setAttribute('aria-live','polite');preferenceNote.setAttribute('role','status');
  preview.hidden=true;preview.width=1080;preview.height=1350;preview.style.maxWidth='100%';preview.style.height='auto';modal.style.zIndex='30';retry.hidden=true;shareButton.disabled=true;status.hidden=true;reading.hidden=true;
  const content=el('div','report-body');content.append(modes,periods,periodText,settings,preferenceNote,status,retry,stage);dialog.append(heading,content);modal.append(dialog);
  for(const button of modal.querySelectorAll('button'))button.type='button';
- const controls=[weekly,monthly,previous,picker,next,score,releaseOnly,retry];
+ showMore.type='button';const controls=[weekly,monthly,yearly,previous,picker,next,score,releaseOnly,retry,showMore];
  function setStatus(message=''){status.textContent=message;status.hidden=!message}
  function showLabels(){
-  title.textContent=t('リスニングレポート','Listening Reports');shareButton.setAttribute('aria-label',t('レポートを保存・共有','Save or share report'));closeButton.setAttribute('aria-label',t('閉じる','Close'));shareButton.title=shareButton.getAttribute('aria-label');closeButton.title=closeButton.getAttribute('aria-label');weekly.textContent='Weekly Report';monthly.textContent='Monthly Report';modes.setAttribute('aria-label',t('レポートの種類','Report type'));
-  previous.setAttribute('aria-label',t('前の期間','Previous period'));next.setAttribute('aria-label',t('次の期間','Next period'));picker.setAttribute('aria-label',range.mode==='weekly'?t('週に含まれる日を選択','Choose a day in the week'):t('対象の月','Report month'));
-  weekly.setAttribute('aria-pressed',String(range.mode==='weekly'));monthly.setAttribute('aria-pressed',String(range.mode==='monthly'));
-  picker.type=range.mode==='weekly'?'date':'month';picker.min=range.mode==='weekly'?'0001-01-01':'0001-01';picker.max=range.mode==='weekly'?M.today(now()):M.today(now()).slice(0,7);picker.value=range.mode==='weekly'?anchor:anchor.slice(0,7);
+  title.textContent=t('リスニングレポート','Listening Reports');shareButton.setAttribute('aria-label',t('レポートを保存・共有','Save or share report'));closeButton.setAttribute('aria-label',t('閉じる','Close'));shareButton.title=shareButton.getAttribute('aria-label');closeButton.title=closeButton.getAttribute('aria-label');weekly.textContent='Weekly';monthly.textContent='Monthly';yearly.textContent='Yearly';showMore.textContent=t('さらに表示','Show more');modes.setAttribute('aria-label',t('レポートの種類','Report type'));
+  previous.setAttribute('aria-label',t('前の期間','Previous period'));next.setAttribute('aria-label',t('次の期間','Next period'));picker.setAttribute('aria-label',range.mode==='weekly'?t('週に含まれる日を選択','Choose a day in the week'):range.mode==='yearly'?t('対象年','Report year'):t('対象の月','Report month'));
+  weekly.setAttribute('aria-pressed',String(range.mode==='weekly'));monthly.setAttribute('aria-pressed',String(range.mode==='monthly'));yearly.setAttribute('aria-pressed',String(range.mode==='yearly'));
+  picker.type=range.mode==='yearly'?'number':range.mode==='weekly'?'date':'month';picker.min=range.mode==='yearly'?'1':range.mode==='weekly'?'0001-01-01':'0001-01';picker.max=range.mode==='yearly'?M.today(now()).slice(0,4):range.mode==='weekly'?M.today(now()):M.today(now()).slice(0,7);picker.step='1';picker.value=range.mode==='yearly'?String(M.targetYear(range)):range.mode==='weekly'?anchor:anchor.slice(0,7);if(range.mode==='yearly')picker.inputMode='numeric';else picker.removeAttribute('inputmode');
   periodText.textContent=range.start+' — '+range.last+(range.ongoing?t('（集計途中）',' (In progress)'):'');next.disabled=sharing||!range.canNext;previous.disabled=sharing||range.start==='0001-01-01';
   score.checked=preferences.score;scoreText.textContent=t('スコア表示','Show scores');
   releaseOnly.checked=preferences.releaseOnly;const year=M.targetYear(range);releaseText.textContent=t(year+'年リリースのみ',year+' Releases Only');
@@ -69,25 +69,29 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
   if(typeof IntersectionObserver==='function')observer=new IntersectionObserver(entries=>{if(closedCovers||closed||ticket!==epoch)return;for(const entry of entries){const item=lookup.get(entry.target);if(entry.isIntersecting){item.near=true;near.add(item)}else leave(item)}schedule()},{root:dialog,rootMargin:'160px 0px'});
   if(observer)for(const item of items)observer.observe(item.cover);else schedule();dialog.addEventListener('scroll',schedule,{passive:true});
   coverCleanup=()=>{closedCovers=true;observer?.disconnect();dialog.removeEventListener('scroll',schedule);cancelAnimationFrame(frame);for(const item of items){item.near=false;item.lease?.release();item.lease=null}near.clear()};
+  return added=>{if(closedCovers||closed||ticket!==epoch)return;for(const item of added){items.push(item);lookup.set(item.cover,item);observer?.observe(item.cover)}schedule()};
  }
  function renderReading(model,snapshot){
-  const coverItems=[];
   const metrics=el('dl','report-metrics');for(const [label,count] of [['Albums',model.total],['Artists',model.artists]]){const group=el('div');group.append(el('dt','',label),el('dd','',String(count)));metrics.append(group)}
-  const albums=el('section','report-top-albums'),albumList=el('ol','report-albums');albums.append(el('h3','',model.topTitle),albumList);
-  for(const row of model.rows){
-   const r=row.record,item=el('li','report-album'),cover=el('div','report-cover'),meta=el('div','report-album-meta');item.dataset.entryId=r.entryId;if(row.rank!==null)item.dataset.rank=String(row.rank);
-   cover.setAttribute('role','img');cover.setAttribute('aria-label',r.title||t('ジャケット','Album artwork'));cover.textContent='♫';
-   coverItems.push({cover,record:r});
-   meta.append(el('h4','report-album-title',r.title||t('タイトル未設定','Untitled')),el('p','report-album-artist',r.artist||t('アーティスト不明','Unknown Artist')));if(snapshot.score)meta.append(rating(row.score));item.append(cover,meta);albumList.append(item);
+  const albums=el('section','report-top-albums'),albumList=el('ol','report-albums');albums.append(el('h3','',model.topTitle),albumList);albumList.id='report-album-list';showMore.setAttribute('aria-controls',albumList.id);
+  function appendRows(limit){
+   const added=[],fragment=document.createDocumentFragment();
+   for(const row of model.rows.slice(albumList.childElementCount,limit)){
+    const r=row.record,item=el('li','report-album'),cover=el('div','report-cover'),meta=el('div','report-album-meta');item.dataset.entryId=r.entryId;if(row.rank!==null)item.dataset.rank=String(row.rank);
+    cover.setAttribute('role','img');cover.setAttribute('aria-label',r.title||t('ジャケット','Album artwork'));cover.textContent='♫';added.push({cover,record:r});
+    meta.append(el('h4','report-album-title',r.title||t('タイトル未設定','Untitled')),el('p','report-album-artist',r.artist||t('アーティスト不明','Unknown Artist')));if(snapshot.score)meta.append(rating(row.score));item.append(cover,meta);fragment.append(item);
+   }
+   albumList.append(fragment);showMore.hidden=model.range.mode!=='yearly'||albumList.childElementCount>=model.rows.length;return added;
   }
+  const covers=appendRows(model.range.mode==='yearly'?yearlyVisible:model.rows.length);
   if(!model.rows.length)albums.append(el('p','report-empty',t('鑑賞記録なし','No listening records')));
-  const sections=[metrics,albums];
-  reading.replaceChildren(...sections);reading.hidden=false;observeCovers(coverItems);
+  reading.replaceChildren(metrics,albums,showMore);reading.hidden=false;const register=observeCovers(covers);
+  showMore.onclick=()=>{if(sharing||closed||showMore.hidden)return;yearlyVisible=Math.min(model.rows.length,albumList.childElementCount+30);register(appendRows(yearlyVisible))};
  }
  async function generate(){
   invalidate();busy();const ticket=epoch;abort=new AbortController();const signal=abort.signal,snapshot={...preferences};
   try{
-   range=M.period(range.mode,anchor,M.today(now()));showLabels();const records=getRecords().slice(),model=M.summarize(records,range,snapshot);let result;
+   range=M.period(range.mode,anchor,M.today(now()));const nextKey=range.mode+':'+range.start+':'+snapshot.releaseOnly;if(nextKey!==readingKey)yearlyVisible=30;readingKey=nextKey;showLabels();const records=getRecords().slice(),model=M.summarize(records,range,snapshot);let result;
    const opts={model,lang:language(),score:snapshot.score,resources,signal};
    try{result=await R.render(opts)}catch(error){if(error.name!=='SecurityError')throw error;resources.dispose();resources=R.createResources();result=await R.render({...opts,resources,external:false})}
    if(closed||signal.aborted||ticket!==epoch)return;
@@ -100,10 +104,10 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  }
  function schedule(){invalidate();busy();timer=setTimeout(generate,100)}
  function changeMode(nextMode){if(sharing)return;range=M.period(nextMode,anchor,M.today(now()));showLabels();schedule()}
- weekly.onclick=()=>changeMode('weekly');monthly.onclick=()=>changeMode('monthly');
+ weekly.onclick=()=>changeMode('weekly');monthly.onclick=()=>changeMode('monthly');yearly.onclick=()=>changeMode('yearly');
  function navigate(delta){if(sharing)return;range=M.move(range,delta,M.today(now()));anchor=range.start;showLabels();schedule()}
  previous.onclick=()=>navigate(-1);next.onclick=()=>navigate(1);
- picker.onchange=()=>{if(sharing)return;const value=picker.value,candidate=range.mode==='monthly'?value+'-01':value;try{const chosen=M.period(range.mode,candidate,M.today(now()));anchor=candidate;range=chosen;picker.setCustomValidity('');showLabels();schedule()}catch{showLabels();setStatus(t('有効な過去または現在の期間を選択してください。','Choose a valid past or current period.'))}};
+ picker.onchange=()=>{if(sharing)return;const value=picker.value,candidate=range.mode==='yearly'&&/^\d{1,4}$/.test(value)?value.padStart(4,'0')+'-01-01':range.mode==='monthly'?value+'-01':value;try{const chosen=M.period(range.mode,candidate,M.today(now()));anchor=candidate;range=chosen;picker.setCustomValidity('');showLabels();schedule()}catch{showLabels();setStatus(t('有効な過去または現在の期間を選択してください。','Choose a valid past or current period.'))}};
  function savePreferences(){if(sharing)return;preferences={version:1,score:score.checked,releaseOnly:releaseOnly.checked};try{const value=JSON.stringify(preferences);localStorage.setItem(M.SETTINGS_KEY,value);if(localStorage.getItem(M.SETTINGS_KEY)!==value)throw Error('Readback mismatch');sessionPreferences=null;preferenceFailure=false}catch{sessionPreferences={...preferences};preferenceFailure=true}showLabels();schedule()}
  score.onchange=releaseOnly.onchange=savePreferences;retry.onclick=generate;
  shareButton.onclick=async()=>{

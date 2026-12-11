@@ -71,7 +71,22 @@ test('release preference is optional v1 field; old score choice and key are pres
 });
 test('local calendar period and release year do not depend on timezone parsing',()=>{
  const {execFileSync}=require('node:child_process');
- const code=`const M=require('./reports-model.js');const now=new Date(2027,0,10,12);const rows=['2026-01-04','2027-01-03','2027-01-10'].map(d=>{const r=M.period('weekly',d,M.today(now));return [r.start,r.last,M.targetYear(r)]});console.log(JSON.stringify(rows));`;
- const expected=[['2025-12-29','2026-01-04',2025],['2026-12-28','2027-01-03',2026],['2027-01-04','2027-01-10',2027]];
+ const code=`const M=require('./reports-model.js');const now=new Date(2027,0,10,12);const rows=['2026-01-04','2027-01-03','2027-01-10'].map(d=>{const r=M.period('weekly',d,M.today(now));return [r.start,r.last,M.targetYear(r)]});rows.push(...['2027-01-10','2024-02-29'].map(d=>{const r=M.period('yearly',d,M.today(now));return [r.start,r.last,M.targetYear(r)]}));console.log(JSON.stringify(rows));`;
+ const expected=[['2025-12-29','2026-01-04',2025],['2026-12-28','2027-01-03',2026],['2027-01-04','2027-01-10',2027],['2027-01-01','2027-12-31',2027],['2024-01-01','2024-12-31',2024]];
  for(const TZ of ['UTC','Asia/Tokyo','America/Los_Angeles','Pacific/Kiritimati','Pacific/Honolulu'])assert.deepEqual(JSON.parse(execFileSync(process.execPath,['-e',code],{cwd:require('node:path').resolve(__dirname,'..'),env:{...process.env,TZ}})),expected,TZ);
+});
+test('yearly periods cover complete calendar years, leap day, navigation and future exclusion',()=>{
+ const current=M.period('yearly','2026-12-11','2026-12-11');assert.deepEqual(current,{mode:'yearly',start:'2026-01-01',end:'2027-01-01',last:'2026-12-31',ongoing:true,canNext:false});
+ const prev=M.move(current,-1,'2026-12-11');assert.equal(prev.start,'2025-01-01');assert.equal(prev.ongoing,false);assert.equal(M.move(prev,1,'2026-12-11').start,current.start);assert.deepEqual(M.move(current,1,'2026-12-11'),current);
+ assert.throws(()=>M.period('yearly','2027-01-01','2026-12-11'));assert.equal(M.period('yearly','2024-02-29','2026-12-11').last,'2024-12-31');
+ const first=M.period('yearly','0001-07-01','2026-12-11');assert.equal(first.start,'0001-01-01');assert.equal(M.move(first,-1,'2026-12-11').start,first.start);
+ for(const mode of ['weekly','monthly','yearly'])assert.equal(M.targetYear(M.period(mode,'2026-12-11','2026-12-11')),2026);
+});
+test('yearly ranking is global and top10, complete dates only, filter before all statistics',()=>{
+ const rows=Array.from({length:1200},(_,i)=>({entryId:String(i),id:'duplicate-work',date:i===1199?'2026-12-31':i%2?'2026-06-30':'2026-01-01',release:i%2?'2025':'2026',artist:'Artist '+i%40,rating:i===1199?'10':i%17===0?'':String(i%11)}));
+ rows.push({date:'2025-12-31',rating:'10'},{date:'2027-01-01',rating:'10'},{date:'2026',rating:'10'},{date:'2026-12',rating:'10'});
+ const original=JSON.stringify(rows),range=M.period('yearly','2026-12-11','2026-12-11'),all=M.summarize(rows,range),filtered=M.summarize(rows,range,{releaseOnly:true});
+ assert.equal(all.total,1200);assert.equal(all.artists,40);assert.equal(all.rows.length,1200);assert.equal(all.top.length,10);assert.equal(all.rows.at(-1).score,null);assert.equal(filtered.total,600);assert.equal(filtered.artists,20);assert.equal(filtered.top.length,10);assert(filtered.rows.every(r=>r.record.release==='2026'));assert.equal(JSON.stringify(rows),original);
+ const late=M.summarize([...Array.from({length:35},(_,i)=>({entryId:'low'+i,date:'2026-01-01',rating:'2'})),{entryId:'late-best',date:'2026-12-31',rating:'10'},{entryId:'zero',date:'2026-12-31',rating:'0'},{entryId:'unrated',date:'2026-12-31',rating:''}],range);assert.equal(late.top[0].record.entryId,'late-best');assert.equal(late.rows.at(-2).score,0);assert.equal(late.rows.at(-1).score,null);
+ for(let n=0;n<=11;n++){const m=M.summarize(Array.from({length:n},(_,i)=>({date:'2026-01-01',rating:'8',entryId:String(i)})),range);assert.equal(m.total,n);assert.equal(m.top.length,Math.min(n,10))}
 });
