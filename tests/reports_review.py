@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/reports-evidence'
+OUT=ROOT/'docs/reports-rework';OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com'
 results=[];errors=[];blocked=[]
 
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
    assert p.evaluate('(label)=>drawnText.includes(label)',label)==expected
    p.locator('.report-close').click()
    results.append({'language':language,'now':now,'period':'2026-11-30 / 2026-12-06','ongoingInUIAndPNG':expected})
-  p.locator('#insights-screen').click();insights=p.locator('#listening-insights').inner_html();y=p.evaluate('scrollY')
+  p.locator('#insights-screen').click();p.locator('#monthly-report').scroll_into_view_if_needed();insights=p.locator('#listening-insights').inner_html();y=p.evaluate('scrollY')
   p.locator('#monthly-report').click();p.wait_for_function("!document.querySelector('.report-preview').hidden")
   explanation='removed per final UI approval'
   assert p.locator('.report-details').count()==0
@@ -66,7 +66,7 @@ with sync_playwright() as pw:
 assert not errors and not blocked,(errors,blocked)
 unchanged={}
 import subprocess
-for name in ['reports-model.js']:
+for name in ['insights.js']:
  data=(ROOT/name).read_bytes();old=subprocess.check_output(['git','show','df10eba:'+name],cwd=ROOT)
  assert data==old,name
  unchanged[name]=hashlib.sha256(data).hexdigest()

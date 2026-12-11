@@ -1,0 +1,32 @@
+✔ listening independent totals and no mutation (24.604266ms)
+✔ collection independent totals and no mutation (0.594793ms)
+✔ live independent totals and no mutation (0.289434ms)
+✔ classifications trim, fold case and deduplicate each record (1.552852ms)
+✔ live artists count shows, never infer from title (0.56717ms)
+✔ stable top 30, short and empty rankings (1.155486ms)
+✔ pie preserves sums and top fifteen across boundaries (0.972077ms)
+✔ strict date precision and leap boundaries (0.320443ms)
+✔ time includes year-only yearly, no invented January; periods and boundaries (1.084751ms)
+✔ future and empty dates never become current; year pagination (0.675195ms)
+✔ release year and decade boundaries; unknown excluded (0.82764ms)
+✔ listening decade cases: numeric descending, unchanged sums and immutable inputs (3.976575ms)
+✔ collection decade cases: numeric descending, unchanged sums and immutable inputs (1.757888ms)
+✔ area counts remain independent (0.546875ms)
+✔ timeline excludes prehistory but retains gaps and empty states (1.471037ms)
+✔ score ranking zero, unknown dates, ties, duplicate records and available years (0.79529ms)
+✔ layout defaults, independent areas, unknown/duplicate IDs and future additions (0.966326ms)
+✔ monthly paging reaches record start; gaps and scale inputs remain intact (0.732357ms)
+✔ live continuous months start at first dated month and retain gaps through now (0.628118ms)
+✔ period colors are stable identities, adjacent periods differ, palette cycles (0.377283ms)
+✔ existing Live layout gains score at end; reset defaults place score second (0.440318ms)
+✔ Live all-period score ranking preserves duplicates, zero, stable ties and unknown dates (0.27602ms)
+✔ Collection score source and filters use independent purchase records (0.338568ms)
+✔ saved Collection layout retains all eight items and appends score; reset places it second (0.241213ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.20505

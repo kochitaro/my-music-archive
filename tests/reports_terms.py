@@ -4,18 +4,16 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
 
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-evidence'
-BASE='c7195e4ed0ad5eb49e0ca2e6a253679d083b5bda'
-JA='利用者が本サービスで生成・保存した画像等をSNSその他の外部サービスへ公開する場合は、第三者の著作権その他の権利を尊重し、利用者自身の判断と責任で行うものとします。'
-EN='When publishing images or other material generated or saved using the Service on social media or other external services, users must respect third parties’ copyrights and other rights and do so at their own discretion and responsibility.'
-JDATE='<p>改定日：未確定・施行日：未確定（公開前の改定案）</p><p>初回施行日：2026年12月1日</p>'
-EDATE='<p>Revised: Pending · Effective: Pending (draft revision, not yet effective)</p><p>Originally effective: December 1, 2026</p>'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-rework';OUT.mkdir(parents=True,exist_ok=True)
+BASE='8d508111533e099841d52ef84120cb18a7e4ffb5'
+JA='利用者は、本サービスで生成したレポート画像をSNS等で公開する際には、第三者の著作権その他の権利を尊重し、適用される法令を遵守するものとします。'
+EN='When publishing report images generated using the Service on social media or elsewhere, users must respect third parties’ copyrights and other rights and comply with applicable laws.'
 def original(name):return subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT)
 text=(ROOT/'terms.html').read_text()
-reverted=text.replace('\n<li>'+JA+'</li>','').replace('\n<li>'+EN+'</li>','').replace(JDATE,'<p>施行日：2026年12月1日</p>').replace(EDATE,'<p>Effective date: December 1, 2026</p>')
+reverted=text.replace(JA,'利用者が本サービスで生成・保存した画像等をSNSその他の外部サービスへ公開する場合は、第三者の著作権その他の権利を尊重し、利用者自身の判断と責任で行うものとします。').replace(EN,'When publishing images or other material generated or saved using the Service on social media or other external services, users must respect third parties’ copyrights and other rights and do so at their own discretion and responsibility.').replace('外部サービスから提供されるデータや画像（レポートに含まれるアルバムジャケット等）に関する権利は、それぞれの権利者に帰属します。','外部サービスから提供されるデータや画像に関する権利は、それぞれの権利者に帰属します。').replace('Rights in data and images provided by external services, including album artwork contained in reports, belong to their respective rights holders.','Rights in data and images provided by external services belong to their respective rights holders.')
 assert reverted.encode()==original('terms.html'),'Unexpected unrelated terms change'
 unchanged={}
-for name in ['privacy.html','legal.js','legal.css','reports-model.js','analytics.js']:
+for name in ['privacy.html','legal.js','legal.css','analytics.js']:
  data=(ROOT/name).read_bytes();assert data==original(name),name
  unchanged[name]=hashlib.sha256(data).hexdigest()
 results=[];errors=[];external=[]
@@ -51,5 +49,5 @@ with sync_playwright() as pw:
   c.close()
  b.close()
 assert not errors and not external,(errors,external)
-report={'status':'passed','termsChangesOnlyApprovedClauseAndDraftDates':True,'cases':results,'unchangedFromPreviousPR':unchanged,'externalRequests':external,'pageErrors':errors,'releaseDateFinalization':'Before Production publication, set revised/effective dates in both languages to the approved actual publication schedule; rebuild and re-hash. Do not treat Preview date as effective date.'}
+report={'status':'passed','termsChangesOnlyArticles4_6And5_4':True,'cases':results,'unchangedFromPreviousPR':unchanged,'externalRequests':external,'pageErrors':errors,'releaseDateFinalization':'Before Production publication, set revised/effective dates in both languages to the approved actual publication schedule; rebuild and re-hash. Do not treat Preview date as effective date.'}
 (OUT/'terms-review-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False,indent=2))
