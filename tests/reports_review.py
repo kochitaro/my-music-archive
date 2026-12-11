@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/reports-final-addition';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'docs/reports-release-filter';OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com'
 results=[];errors=[];blocked=[]
 
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
    p.wait_for_function("document.querySelector('.report-preview')&&!document.querySelector('.report-preview').hidden")
    label='集計途中' if language=='ja' else 'In progress'
    assert (label in p.locator('.report-period-text').inner_text())==expected
-   assert p.evaluate('(label)=>drawnText.includes(label)',label)==expected
+   assert p.evaluate("()=>drawnText.includes('In Progress')")==expected
    p.locator('.report-close').click()
    results.append({'language':language,'now':now,'period':'2026-11-30 / 2026-12-06','ongoingInUIAndPNG':expected})
   p.locator('#archive-screen').click();p.locator('#monthly-report').scroll_into_view_if_needed();insights=p.locator('#listening-insights').inner_html();y=p.evaluate('scrollY')

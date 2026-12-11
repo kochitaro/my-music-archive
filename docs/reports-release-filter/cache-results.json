@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "primedOldUnversionedAssets": true,
+  "primedPreviousVersionedAssets": true,
+  "versionedBundleLoaded": true,
+  "incompatibleModelFailsLocally": true,
+  "missingAssetsAlsoCoveredIn": "reports_browser.py",
+  "realIPhoneCacheAcceptance": false
+}

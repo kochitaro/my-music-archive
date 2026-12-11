@@ -1,12 +1,12 @@
 /* Report modal: one read-only model, separate reading view and prepared PNG. */
 (()=>{'use strict';
 let active=null,sessionPreferences=null;
-const VERSION=4;
+const VERSION=5;
 function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  if(active){active.focus();return}
  const M=globalThis.MLAReportsModel,R=globalThis.MLAReportsRenderer;
  const language=()=>getLanguage()==='ja'?'ja':'en',t=(ja,en)=>language()==='ja'?ja:en;
- if(M?.VERSION!==3||R?.VERSION!==VERSION||!globalThis.MLAInsights?.aggregate){alert(t('レポート機能を読み込めません。ページを再読み込みしてください。','Reports could not be loaded. Please reload the page.'));return}
+ if(M?.VERSION!==4||R?.VERSION!==VERSION||!globalThis.MLAInsights?.aggregate){alert(t('レポート機能を読み込めません。ページを再読み込みしてください。','Reports could not be loaded. Please reload the page.'));return}
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
  const svg=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);return n};
  function icon(path){const n=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'});n.append(svg('path',{d:path}));return n}
@@ -21,13 +21,14 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  const modes=el('div','report-modes'),weekly=el('button','btn alt'),monthly=el('button','btn alt');modes.setAttribute('role','group');modes.append(weekly,monthly);
  const periods=el('div','report-period-controls'),previous=el('button','btn ghost','←'),picker=el('input','field report-period-picker'),next=el('button','btn ghost','→'),periodText=el('p','report-period-text');periods.append(previous,picker,next);
  const settings=el('div','report-preferences'),scoreLabel=el('label'),score=el('input'),scoreText=el('span');
- score.type='checkbox';score.id='report-score';scoreLabel.append(score,scoreText);settings.append(scoreLabel);
+ const releaseLabel=el('label'),releaseOnly=el('input'),releaseText=el('span');
+ score.type='checkbox';score.id='report-score';scoreLabel.append(score,scoreText);releaseOnly.type='checkbox';releaseOnly.id='report-release-only';releaseLabel.append(releaseOnly,releaseText);settings.append(scoreLabel,releaseLabel);
  const preferenceNote=el('p','report-note report-preference-note'),status=el('p','report-note report-status'),retry=el('button','btn alt'),stage=el('div','report-stage'),loading=el('div','report-loading'),spinner=el('span','report-spinner'),loadingText=el('span'),reading=el('article','report-reading'),preview=el('img','report-preview');
  spinner.setAttribute('aria-hidden','true');loading.setAttribute('role','status');loading.setAttribute('aria-live','polite');loading.append(spinner,loadingText);stage.append(loading,preview,reading);status.setAttribute('role','status');status.setAttribute('aria-live','polite');preferenceNote.setAttribute('role','status');
  preview.hidden=true;preview.width=1080;preview.height=1350;preview.style.maxWidth='100%';preview.style.height='auto';modal.style.zIndex='30';retry.hidden=true;shareButton.disabled=true;status.hidden=true;reading.hidden=true;
  const content=el('div','report-body');content.append(modes,periods,periodText,settings,preferenceNote,status,retry,stage);dialog.append(heading,content);modal.append(dialog);
  for(const button of modal.querySelectorAll('button'))button.type='button';
- const controls=[weekly,monthly,previous,picker,next,score,retry];
+ const controls=[weekly,monthly,previous,picker,next,score,releaseOnly,retry];
  function setStatus(message=''){status.textContent=message;status.hidden=!message}
  function showLabels(){
   title.textContent=t('リスニングレポート','Listening Reports');shareButton.setAttribute('aria-label',t('レポートを保存・共有','Save or share report'));closeButton.setAttribute('aria-label',t('閉じる','Close'));shareButton.title=shareButton.getAttribute('aria-label');closeButton.title=closeButton.getAttribute('aria-label');weekly.textContent='Weekly Report';monthly.textContent='Monthly Report';modes.setAttribute('aria-label',t('レポートの種類','Report type'));
@@ -36,6 +37,7 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
   picker.type=range.mode==='weekly'?'date':'month';picker.min=range.mode==='weekly'?'0001-01-01':'0001-01';picker.max=range.mode==='weekly'?M.today(now()):M.today(now()).slice(0,7);picker.value=range.mode==='weekly'?anchor:anchor.slice(0,7);
   periodText.textContent=range.start+' — '+range.last+(range.ongoing?t('（集計途中）',' (In progress)'):'');next.disabled=sharing||!range.canNext;previous.disabled=sharing||range.start==='0001-01-01';
   score.checked=preferences.score;scoreText.textContent=t('スコア表示','Show scores');
+  releaseOnly.checked=preferences.releaseOnly;const year=M.targetYear(range);releaseText.textContent=t(year+'年リリースのみ',year+' Releases Only');
   preferenceNote.hidden=!preferenceFailure;preferenceNote.textContent=t('表示設定を端末に保存できませんでした。このセッションにのみ適用しています。','Display preferences could not be saved. Applied for this session only.');
   retry.textContent=t('再生成','Generate again');loadingText.textContent=t('レポートを生成しています…','Generating report…');preview.alt=t('保存用リスニングレポート。画像を長押しして保存できます。','Listening report for saving. Touch and hold the image to save it.');
  }
@@ -71,7 +73,7 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  function renderReading(model,snapshot){
   const coverItems=[];
   const metrics=el('dl','report-metrics');for(const [label,count] of [['Albums',model.total],['Artists',model.artists]]){const group=el('div');group.append(el('dt','',label),el('dd','',String(count)));metrics.append(group)}
-  const albums=el('section','report-top-albums'),albumList=el('ol','report-albums');albums.append(el('h3','','Top Albums'),albumList);
+  const albums=el('section','report-top-albums'),albumList=el('ol','report-albums');albums.append(el('h3','',model.topTitle),albumList);
   for(const row of model.rows){
    const r=row.record,item=el('li','report-album'),cover=el('div','report-cover'),meta=el('div','report-album-meta');item.dataset.entryId=r.entryId;if(row.rank!==null)item.dataset.rank=String(row.rank);
    cover.setAttribute('role','img');cover.setAttribute('aria-label',r.title||t('ジャケット','Album artwork'));cover.textContent='♫';
@@ -85,7 +87,7 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  async function generate(){
   invalidate();busy();const ticket=epoch;abort=new AbortController();const signal=abort.signal,snapshot={...preferences};
   try{
-   range=M.period(range.mode,anchor,M.today(now()));showLabels();const records=getRecords().slice(),model=M.summarize(records,range);let result;
+   range=M.period(range.mode,anchor,M.today(now()));showLabels();const records=getRecords().slice(),model=M.summarize(records,range,snapshot);let result;
    const opts={model,lang:language(),score:snapshot.score,resources,signal};
    try{result=await R.render(opts)}catch(error){if(error.name!=='SecurityError')throw error;resources.dispose();resources=R.createResources();result=await R.render({...opts,resources,external:false})}
    if(closed||signal.aborted||ticket!==epoch)return;
@@ -102,14 +104,14 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  function navigate(delta){if(sharing)return;range=M.move(range,delta,M.today(now()));anchor=range.start;showLabels();schedule()}
  previous.onclick=()=>navigate(-1);next.onclick=()=>navigate(1);
  picker.onchange=()=>{if(sharing)return;const value=picker.value,candidate=range.mode==='monthly'?value+'-01':value;try{const chosen=M.period(range.mode,candidate,M.today(now()));anchor=candidate;range=chosen;picker.setCustomValidity('');showLabels();schedule()}catch{showLabels();setStatus(t('有効な過去または現在の期間を選択してください。','Choose a valid past or current period.'))}};
- function savePreferences(){if(sharing)return;preferences={version:1,score:score.checked};try{const value=JSON.stringify(preferences);localStorage.setItem(M.SETTINGS_KEY,value);if(localStorage.getItem(M.SETTINGS_KEY)!==value)throw Error('Readback mismatch');sessionPreferences=null;preferenceFailure=false}catch{sessionPreferences={...preferences};preferenceFailure=true}showLabels();schedule()}
- score.onchange=savePreferences;retry.onclick=generate;
+ function savePreferences(){if(sharing)return;preferences={version:1,score:score.checked,releaseOnly:releaseOnly.checked};try{const value=JSON.stringify(preferences);localStorage.setItem(M.SETTINGS_KEY,value);if(localStorage.getItem(M.SETTINGS_KEY)!==value)throw Error('Readback mismatch');sessionPreferences=null;preferenceFailure=false}catch{sessionPreferences={...preferences};preferenceFailure=true}showLabels();schedule()}
+ score.onchange=releaseOnly.onchange=savePreferences;retry.onclick=generate;
  shareButton.onclick=async()=>{
   if(!prepared||sharing)return;const file=prepared,data={files:[file]};
   if(!canShare(file)){fallback();return}
-  sharing=true;shareButton.disabled=true;for(const control of controls)control.disabled=true;
+  sharing=true;shareButton.disabled=true;setStatus();for(const control of controls)control.disabled=true;
   try{const operation=navigator.share(data);await operation;if(!closed)setStatus(t('共有操作を終了しました。写真への保存結果は写真アプリで確認してください。','Sharing ended. Check Photos / Gallery to confirm whether the image was saved.'))}
-  catch(error){if(!closed){setStatus(error.name==='AbortError'?t('共有を中止したか、共有先を利用できません。画像は保持しています。','Sharing was canceled or no target is available. The image is retained.'):t('共有できませんでした。再度操作するか画像を長押しして保存してください。','Sharing failed. Retry, or touch and hold the image to save it.'));if(error.name!=='AbortError')preview.scrollIntoView({block:'center'})}}
+  catch(error){if(!closed){if(error.name==='AbortError')setStatus();else{setStatus(t('共有できませんでした。再度操作するか画像を長押しして保存してください。','Sharing failed. Retry, or touch and hold the image to save it.'));preview.scrollIntoView({block:'center'})}}}
   finally{sharing=false;if(!closed){for(const control of controls)control.disabled=false;showLabels();shareButton.disabled=!prepared}}
  };
  function close(){if(closed)return;closed=true;invalidate();resources.dispose();modal.remove();document.removeEventListener('keydown',keyboard);window.removeEventListener('storage',storage);languageControl?.removeEventListener('change',languageChanged);if(shell)shell.inert=wasInert;Object.assign(document.body.style,bodyStyle);window.scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'});previousFocus?.focus({preventScroll:true});active=null}

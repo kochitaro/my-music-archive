@@ -1,0 +1,390 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "eight queued requests",
+      "stats": {
+        "active": 0,
+        "peakActive": 2,
+        "pending": 0,
+        "decodedCount": 8,
+        "decodedBytes": 2000000,
+        "thumbnailCount": 8,
+        "thumbnailBytes": 903168,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    },
+    {
+      "case": "UI cancellation retains PNG owner",
+      "value": {
+        "uiNull": true,
+        "pngWidth": 250
+      }
+    },
+    {
+      "case": "PNG cancellation retains visible owner",
+      "value": {
+        "pngNull": true,
+        "viewWidth": 250
+      }
+    },
+    {
+      "case": "URL in-flight deduplication",
+      "sameImage": true
+    },
+    {
+      "case": "visible work bypasses slow prefetch",
+      "value": {
+        "elapsed": 216.39999999850988,
+        "stats": {
+          "active": 0,
+          "peakActive": 2,
+          "pending": 0,
+          "decodedCount": 10,
+          "decodedBytes": 2500000,
+          "thumbnailCount": 14,
+          "thumbnailBytes": 1580544,
+          "concurrencyLimit": 2,
+          "decodedLimit": 10,
+          "decodedByteLimit": 16777216,
+          "thumbnailLimit": 24
+        }
+      }
+    },
+    {
+      "case": "cancellation is not a cached failure",
+      "value": {
+        "cacheAbsent": true,
+        "stats": {
+          "active": 0,
+          "peakActive": 2,
+          "pending": 0,
+          "decodedCount": 10,
+          "decodedBytes": 2500000,
+          "thumbnailCount": 14,
+          "thumbnailBytes": 1580544,
+          "concurrencyLimit": 2,
+          "decodedLimit": 10,
+          "decodedByteLimit": 16777216,
+          "thumbnailLimit": 24
+        }
+      }
+    },
+    {
+      "case": "LRU keeps recently viewed image unlike FIFO",
+      "value": {
+        "stats": {
+          "active": 0,
+          "peakActive": 1,
+          "pending": 0,
+          "decodedCount": 10,
+          "decodedBytes": 2500000,
+          "thumbnailCount": 11,
+          "thumbnailBytes": 1241856,
+          "concurrencyLimit": 2,
+          "decodedLimit": 10,
+          "decodedByteLimit": 16777216,
+          "thumbnailLimit": 24
+        },
+        "cachedWidth": 250,
+        "ms": 0
+      }
+    },
+    {
+      "case": "decoded-byte and thumbnail budgets/disposal",
+      "value": {
+        "first": {
+          "active": 0,
+          "peakActive": 1,
+          "pending": 0,
+          "decodedCount": 0,
+          "decodedBytes": 0,
+          "thumbnailCount": 1,
+          "thumbnailBytes": 112896,
+          "concurrencyLimit": 2,
+          "decodedLimit": 10,
+          "decodedByteLimit": 16777216,
+          "thumbnailLimit": 24
+        },
+        "last": {
+          "active": 0,
+          "peakActive": 1,
+          "pending": 0,
+          "decodedCount": 10,
+          "decodedBytes": 2500000,
+          "thumbnailCount": 24,
+          "thumbnailBytes": 2709504,
+          "concurrencyLimit": 2,
+          "decodedLimit": 10,
+          "decodedByteLimit": 16777216,
+          "thumbnailLimit": 24
+        },
+        "disposed": {
+          "active": 0,
+          "peakActive": 1,
+          "pending": 0,
+          "decodedCount": 0,
+          "decodedBytes": 0,
+          "thumbnailCount": 0,
+          "thumbnailBytes": 0,
+          "concurrencyLimit": 2,
+          "decodedLimit": 10,
+          "decodedByteLimit": 16777216,
+          "thumbnailLimit": 24
+        }
+      }
+    }
+  ],
+  "clientCoverRequestPeak": 2,
+  "requests": [
+    {
+      "name": "parallel-0",
+      "t": 1796996291012.7122
+    },
+    {
+      "name": "parallel-1",
+      "t": 1796996291012.903
+    },
+    {
+      "name": "parallel-2",
+      "t": 1796996291117.9731
+    },
+    {
+      "name": "parallel-3",
+      "t": 1796996291118.1501
+    },
+    {
+      "name": "parallel-4",
+      "t": 1796996291214.1362
+    },
+    {
+      "name": "parallel-5",
+      "t": 1796996291216.3484
+    },
+    {
+      "name": "parallel-6",
+      "t": 1796996291302.4683
+    },
+    {
+      "name": "parallel-7",
+      "t": 1796996291305.109
+    },
+    {
+      "name": "shared",
+      "t": 1796996291395.5554
+    },
+    {
+      "name": "shared-reverse",
+      "t": 1796996291483.2166
+    },
+    {
+      "name": "duplicate",
+      "t": 1796996291571.5352
+    },
+    {
+      "name": "slow-prefetch",
+      "t": 1796996291659.132
+    },
+    {
+      "name": "visible-1",
+      "t": 1796996291701.5066
+    },
+    {
+      "name": "visible-2",
+      "t": 1796996291701.7832
+    },
+    {
+      "name": "visible-3",
+      "t": 1796996291829.5386
+    },
+    {
+      "name": "slow-prefetch",
+      "t": 1796996291829.7024
+    },
+    {
+      "name": "slow-cancel",
+      "t": 1796996291919.2324
+    },
+    {
+      "name": "lru-0",
+      "t": 1796996291964.1255
+    },
+    {
+      "name": "lru-1",
+      "t": 1796996292049.9724
+    },
+    {
+      "name": "lru-2",
+      "t": 1796996292137.794
+    },
+    {
+      "name": "lru-3",
+      "t": 1796996292277.408
+    },
+    {
+      "name": "lru-4",
+      "t": 1796996292363.1375
+    },
+    {
+      "name": "lru-5",
+      "t": 1796996292448.959
+    },
+    {
+      "name": "lru-6",
+      "t": 1796996292534.481
+    },
+    {
+      "name": "lru-7",
+      "t": 1796996292621.9192
+    },
+    {
+      "name": "lru-8",
+      "t": 1796996292714.3862
+    },
+    {
+      "name": "lru-9",
+      "t": 1796996292800.8157
+    },
+    {
+      "name": "lru-10",
+      "t": 1796996292889.4875
+    },
+    {
+      "name": "large",
+      "t": 1796996292984.498
+    },
+    {
+      "name": "budget-0",
+      "t": 1796996293098.0344
+    },
+    {
+      "name": "budget-1",
+      "t": 1796996293185.833
+    },
+    {
+      "name": "budget-2",
+      "t": 1796996293272.7068
+    },
+    {
+      "name": "budget-3",
+      "t": 1796996293359.4846
+    },
+    {
+      "name": "budget-4",
+      "t": 1796996293446.0166
+    },
+    {
+      "name": "budget-5",
+      "t": 1796996293531.9885
+    },
+    {
+      "name": "budget-6",
+      "t": 1796996293618.4502
+    },
+    {
+      "name": "budget-7",
+      "t": 1796996293704.7588
+    },
+    {
+      "name": "budget-8",
+      "t": 1796996293794.6836
+    },
+    {
+      "name": "budget-9",
+      "t": 1796996293901.501
+    },
+    {
+      "name": "budget-10",
+      "t": 1796996293987.4302
+    },
+    {
+      "name": "budget-11",
+      "t": 1796996294073.9692
+    },
+    {
+      "name": "budget-12",
+      "t": 1796996294159.6921
+    },
+    {
+      "name": "budget-13",
+      "t": 1796996294245.6562
+    },
+    {
+      "name": "budget-14",
+      "t": 1796996294334.7578
+    },
+    {
+      "name": "budget-15",
+      "t": 1796996294420.229
+    },
+    {
+      "name": "budget-16",
+      "t": 1796996294506.2556
+    },
+    {
+      "name": "budget-17",
+      "t": 1796996294592.1387
+    },
+    {
+      "name": "budget-18",
+      "t": 1796996294680.2563
+    },
+    {
+      "name": "budget-19",
+      "t": 1796996294769.15
+    },
+    {
+      "name": "budget-20",
+      "t": 1796996294856.832
+    },
+    {
+      "name": "budget-21",
+      "t": 1796996294943.6873
+    },
+    {
+      "name": "budget-22",
+      "t": 1796996295030.6782
+    },
+    {
+      "name": "budget-23",
+      "t": 1796996295119.5679
+    },
+    {
+      "name": "budget-24",
+      "t": 1796996295206.18
+    },
+    {
+      "name": "budget-25",
+      "t": 1796996295292.7256
+    },
+    {
+      "name": "budget-26",
+      "t": 1796996295379.809
+    },
+    {
+      "name": "budget-27",
+      "t": 1796996295466.151
+    },
+    {
+      "name": "budget-28",
+      "t": 1796996295553.8765
+    },
+    {
+      "name": "budget-29",
+      "t": 1796996295640.414
+    },
+    {
+      "name": "budget-30",
+      "t": 1796996295727.5393
+    },
+    {
+      "name": "budget-31",
+      "t": 1796996295814.8513
+    }
+  ],
+  "pageErrors": [],
+  "realDeviceAcceptance": false
+}

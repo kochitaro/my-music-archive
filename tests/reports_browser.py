@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from urllib.parse import urlsplit
 from PIL import Image,ImageChops
 from playwright.sync_api import sync_playwright,expect
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-final-addition';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-release-filter';OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com';KEY='my-music-archive-pilot-v03';source=(ROOT/'reports.js').read_text();seam='url=nextURL;prepared=result.file;';assert source.count(seam)==1
 source=source.replace(seam,'window.__reportTest={file:result.file,model,snapshot,trace:result.trace};'+seam)
 results=[];errors=[];unexpected=[];caa=[];collector=[]
@@ -55,8 +55,9 @@ with sync_playwright() as pw:
    assert row['text'] not in ['Genres','Top Labels','mylisteningarchive.com']
   return m
  def png(p,name):
-  data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-rework'/name
-  if baseline.exists():assert ImageChops.difference(Image.open(io.BytesIO(data)).convert('RGB'),Image.open(baseline).convert('RGB')).getbbox() is None,'PNG pixels changed: '+name
+  data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-final-addition'/name
+  if baseline.exists():
+   diff=ImageChops.difference(Image.open(io.BytesIO(data)).convert('RGB'),Image.open(baseline).convert('RGB'));diff.paste((0,0,0),(790,110,1020,160));diff.paste((0,0,0),(200,670,880,760));assert diff.getbbox() is None,'PNG changed outside approved fixed text: '+name
   assert p.evaluate("async()=>{const a=new Uint8Array(await __reportTest.file.arrayBuffer()),b=new Uint8Array(await(await fetch(document.querySelector('.report-preview').src)).arrayBuffer());return a.length===b.length&&a.every((v,i)=>v===b[i])}")
  def full_capture(p,name):
   p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="none";e.style.overflow="visible"}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="absolute";e.style.alignItems="start"}');p.locator('.report-dialog').screenshot(path=str(OUT/name));p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="";e.style.overflow=""}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="";e.style.alignItems=""}')
@@ -92,6 +93,7 @@ with sync_playwright() as pw:
  for scenario in ['resolve','AbortError','NotAllowedError','DataError','InvalidStateError','unsupported']:
   p.evaluate("""scenario=>{shareCalls=[];Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>scenario!=='unsupported'});Object.defineProperty(navigator,'share',{configurable:true,value:({files})=>{shareCalls.push({file:files[0],active:navigator.userActivation.isActive});return scenario==='resolve'?Promise.resolve():Promise.reject(new DOMException('synthetic',scenario))}})}""",scenario)
   p.locator('.report-share').click();p.wait_for_timeout(30);assert not p.locator('.report-share').is_disabled();text=p.locator('.report-status').inner_text();assert '保存完了' not in text and '保存しました' not in text
+  if scenario=='AbortError':assert p.locator('.report-status').is_hidden()
   if scenario=='unsupported':assert not p.evaluate('shareCalls.length') and p.locator('.report-preview').is_visible()
   else:assert p.evaluate('shareCalls[0].active&&shareCalls[0].file===__reportTest.file')
  for name in ['report-share','report-close']:
@@ -101,6 +103,6 @@ with sync_playwright() as pw:
  browser.close()
 assert not errors and not unexpected,(errors,unexpected)
 protected={}
-for name in ['terms.html','reports-model.js','privacy.html','analytics.js','legal.js','legal.css','insights.js','insights.css','archive-store.js','photo-store.js','photo-lifecycle.js','recovery-export.js','brand.css','B-4.svg','josefin-sans.woff2']:
+for name in ['terms.html','privacy.html','analytics.js','legal.js','legal.css','insights.js','insights.css','archive-store.js','photo-store.js','photo-lifecycle.js','recovery-export.js','brand.css','B-4.svg','josefin-sans.woff2']:
  data=(ROOT/name).read_bytes();assert data==subprocess.check_output(['git','show','4946106:'+name],cwd=ROOT);protected[name]=hashlib.sha256(data).hexdigest()
 report={'status':'passed','groups':results,'scope':'Chromium mobile-size/desktop mocks; not iPhone Safari/WebKit or Android device acceptance','protected':protected,'pageErrors':errors,'unexpectedExternalRequests':unexpected,'CAARequestsMocked':True,'collectorMocked':True};(OUT/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print('Groups passed:',len(results))

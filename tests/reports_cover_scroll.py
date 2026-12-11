@@ -3,7 +3,7 @@ import json,mimetypes
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-final-addition'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-release-filter'
 errors=[];unexpected=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);c=b.new_context(viewport={'width':393,'height':852},service_workers='block');p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)))
