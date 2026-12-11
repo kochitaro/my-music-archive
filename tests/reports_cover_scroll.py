@@ -3,7 +3,7 @@ import json,mimetypes
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright,expect
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-rework'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-final-addition'
 errors=[];unexpected=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);c=b.new_context(viewport={'width':393,'height':852},service_workers='block');p=c.new_page();p.on('pageerror',lambda e:errors.append(str(e)))
@@ -13,7 +13,7 @@ with sync_playwright() as pw:
   if u.path=='/seed':r.fulfill(body='<html></html>',content_type='text/html');return
   f=ROOT/(u.path.lstrip('/') or 'index.html');r.fulfill(body=f.read_bytes(),content_type=mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
  c.route('**/*',route);p.goto('https://cover-test.invalid/seed');p.evaluate("""()=>{const canvas=document.createElement('canvas');canvas.width=canvas.height=8;const x=canvas.getContext('2d');const rows=Array.from({length:120},(_,i)=>{x.fillStyle=`hsl(${i*3} 60% 50%)`;x.fillRect(0,0,8,8);return {entryId:'scroll-'+i,title:'Synthetic '+i,artist:'Artist',rating:String(10-i%11),date:'2026-12-01',photo:canvas.toDataURL()}});localStorage.setItem('my-music-archive-pilot-v03',JSON.stringify({version:3,listening:rows,collection:[],live:[]}))}""")
- p.goto('https://cover-test.invalid/');p.evaluate('MLAReady');p.locator('#insights-screen').click();p.locator('#monthly-report').click();p.wait_for_function("!document.querySelector('.report-reading').hidden")
+ p.goto('https://cover-test.invalid/');p.evaluate('MLAReady');p.locator('#archive-screen').click();p.locator('#monthly-report').click();p.wait_for_function("!document.querySelector('.report-reading').hidden")
  counts=[]
  for y in [0,1500,7000,14000,0]:
   p.locator('.report-dialog').evaluate('(e,y)=>e.scrollTop=y',y);p.wait_for_timeout(150);counts.append(p.locator('.report-reading canvas').count());assert counts[-1]<25

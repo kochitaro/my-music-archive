@@ -1,17 +1,17 @@
 /* Report modal: one read-only model, separate reading view and prepared PNG. */
 (()=>{'use strict';
 let active=null,sessionPreferences=null;
-const VERSION=3;
+const VERSION=4;
 function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  if(active){active.focus();return}
  const M=globalThis.MLAReportsModel,R=globalThis.MLAReportsRenderer;
  const language=()=>getLanguage()==='ja'?'ja':'en',t=(ja,en)=>language()==='ja'?ja:en;
- if(M?.VERSION!==VERSION||R?.VERSION!==VERSION||!globalThis.MLAInsights?.aggregate){alert(t('レポート機能を読み込めません。ページを再読み込みしてください。','Reports could not be loaded. Please reload the page.'));return}
+ if(M?.VERSION!==3||R?.VERSION!==VERSION||!globalThis.MLAInsights?.aggregate){alert(t('レポート機能を読み込めません。ページを再読み込みしてください。','Reports could not be loaded. Please reload the page.'));return}
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
  const svg=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);return n};
  function icon(path){const n=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'});n.append(svg('path',{d:path}));return n}
  function readPreferences(){if(sessionPreferences)return M.settings(sessionPreferences);try{return M.settings(JSON.parse(localStorage.getItem(M.SETTINGS_KEY)))}catch{return M.settings(null)}}
- let coverObserver=null,coverQueue=[],coverJob=0;
+ let coverCleanup=null;
  let preferences=readPreferences(),anchor=M.today(now()),range=M.period(mode,anchor,anchor),epoch=0,timer=0,abort=null,prepared=null,url=null,sharing=false,closed=false,resources=R.createResources(),preferenceFailure=!!sessionPreferences;
  const previousFocus=document.activeElement,scroll={x:scrollX,y:scrollY},shell=document.querySelector('main.shell'),wasInert=shell?.inert;
  const bodyStyle={position:document.body.style.position,top:document.body.style.top,width:document.body.style.width};
@@ -22,10 +22,10 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  const periods=el('div','report-period-controls'),previous=el('button','btn ghost','←'),picker=el('input','field report-period-picker'),next=el('button','btn ghost','→'),periodText=el('p','report-period-text');periods.append(previous,picker,next);
  const settings=el('div','report-preferences'),scoreLabel=el('label'),score=el('input'),scoreText=el('span');
  score.type='checkbox';score.id='report-score';scoreLabel.append(score,scoreText);settings.append(scoreLabel);
- const preferenceNote=el('p','report-note report-preference-note'),status=el('p','report-note report-status'),retry=el('button','btn alt'),stage=el('div','report-stage'),loading=el('div','report-loading'),spinner=el('span','report-spinner'),loadingText=el('span'),reading=el('article','report-reading'),exportView=el('details','report-export'),exportTitle=el('summary'),preview=el('img','report-preview');
- spinner.setAttribute('aria-hidden','true');loading.setAttribute('role','status');loading.setAttribute('aria-live','polite');loading.append(spinner,loadingText);stage.append(loading,reading);status.setAttribute('role','status');status.setAttribute('aria-live','polite');preferenceNote.setAttribute('role','status');
- preview.hidden=true;preview.width=1080;preview.height=1350;preview.style.maxWidth='100%';preview.style.height='auto';modal.style.zIndex='30';retry.hidden=true;shareButton.disabled=true;status.hidden=true;reading.hidden=true;exportView.hidden=true;exportView.append(exportTitle,preview);
- const content=el('div','report-body');content.append(modes,periods,periodText,settings,preferenceNote,status,retry,stage,exportView);dialog.append(heading,content);modal.append(dialog);
+ const preferenceNote=el('p','report-note report-preference-note'),status=el('p','report-note report-status'),retry=el('button','btn alt'),stage=el('div','report-stage'),loading=el('div','report-loading'),spinner=el('span','report-spinner'),loadingText=el('span'),reading=el('article','report-reading'),preview=el('img','report-preview');
+ spinner.setAttribute('aria-hidden','true');loading.setAttribute('role','status');loading.setAttribute('aria-live','polite');loading.append(spinner,loadingText);stage.append(loading,preview,reading);status.setAttribute('role','status');status.setAttribute('aria-live','polite');preferenceNote.setAttribute('role','status');
+ preview.hidden=true;preview.width=1080;preview.height=1350;preview.style.maxWidth='100%';preview.style.height='auto';modal.style.zIndex='30';retry.hidden=true;shareButton.disabled=true;status.hidden=true;reading.hidden=true;
+ const content=el('div','report-body');content.append(modes,periods,periodText,settings,preferenceNote,status,retry,stage);dialog.append(heading,content);modal.append(dialog);
  for(const button of modal.querySelectorAll('button'))button.type='button';
  const controls=[weekly,monthly,previous,picker,next,score,retry];
  function setStatus(message=''){status.textContent=message;status.hidden=!message}
@@ -37,28 +37,38 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
   periodText.textContent=range.start+' — '+range.last+(range.ongoing?t('（集計途中）',' (In progress)'):'');next.disabled=sharing||!range.canNext;previous.disabled=sharing||range.start==='0001-01-01';
   score.checked=preferences.score;scoreText.textContent=t('スコア表示','Show scores');
   preferenceNote.hidden=!preferenceFailure;preferenceNote.textContent=t('表示設定を端末に保存できませんでした。このセッションにのみ適用しています。','Display preferences could not be saved. Applied for this session only.');
-  retry.textContent=t('再生成','Generate again');loadingText.textContent=t('レポートを生成しています…','Generating report…');exportTitle.textContent=t('保存用画像を確認','View image for saving');preview.alt=t('保存用リスニングレポート。画像を長押しして保存できます。','Listening report for saving. Touch and hold the image to save it.');
+  retry.textContent=t('再生成','Generate again');loadingText.textContent=t('レポートを生成しています…','Generating report…');preview.alt=t('保存用リスニングレポート。画像を長押しして保存できます。','Listening report for saving. Touch and hold the image to save it.');
  }
- function release(){coverObserver?.disconnect();coverObserver=null;coverQueue=[];for(const c of reading.querySelectorAll('canvas'))c.width=c.height=1;prepared=null;shareButton.disabled=true;preview.hidden=true;preview.removeAttribute('src');exportView.hidden=true;reading.hidden=true;reading.replaceChildren();if(url){URL.revokeObjectURL(url);url=null}}
+ function release(){coverCleanup?.();coverCleanup=null;for(const c of reading.querySelectorAll('canvas'))c.width=c.height=1;prepared=null;shareButton.disabled=true;preview.hidden=true;preview.removeAttribute('src');reading.hidden=true;reading.replaceChildren();if(url){URL.revokeObjectURL(url);url=null}}
  function invalidate(){epoch++;clearTimeout(timer);abort?.abort();release();retry.hidden=true}
  function busy(){loading.hidden=false;stage.setAttribute('aria-busy','true');setStatus()}
  function canShare(file){try{return typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})}catch{return false}}
- function fallback(){exportView.open=true;setStatus(t('共有を利用できません。「保存用画像を確認」の画像を長押しして保存してください。','Sharing is unavailable. Open “View image for saving” and touch and hold the image to save it.'))}
+ function fallback(){preview.scrollIntoView({block:'center'});setStatus(t('共有を利用できません。画像を長押しして保存してください。','Sharing is unavailable. Touch and hold the image to save it.'))}
  function rating(value){
   if(value===null){const empty=el('span','report-rating report-unrated','—');empty.setAttribute('aria-label',t('未評価','Unrated'));return empty}
   const box=el('span','rating-readout report-rating'),stars=el('span','rating-stars');stars.setAttribute('aria-hidden','true');
   for(let i=0;i<5;i++){const star=el('span','star-symbol'),empty=svg('svg',{viewBox:'0 0 24 24'}),fill=el('span','star-fill'),colored=svg('svg',{viewBox:'0 0 24 24'});empty.append(svg('path',{d:R.STAR_PATH,fill:'#596675'}));colored.append(svg('path',{d:R.STAR_PATH,fill:value>=4.3?'#E08AA1':'#e9bc78'}));fill.style.width=Math.max(0,Math.min(1,value-i))*100+'%';fill.append(colored);star.append(empty,fill);stars.append(star)}
   box.append(stars,el('span','rating-number',value.toFixed(1)+'/5'));return box;
  }
- function observeCovers(items,top,artworks){
-  const ticket=epoch,readyArt=new Map(top.map((row,i)=>[row.record,artworks[i]]));
-  const paint=(item,img)=>{if(closed||ticket!==epoch||!item.visible)return;if(!img){item.cover.textContent='♫';return}const thumb=el('canvas');thumb.width=thumb.height=168;const side=Math.min(img.naturalWidth,img.naturalHeight);try{thumb.getContext('2d').drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,168,168);item.cover.replaceChildren(thumb)}catch{item.cover.textContent='♫'}};
-  async function drain(){if(coverJob===ticket)return;coverJob=ticket;try{while(coverQueue.length&&ticket===epoch&&!closed){const item=coverQueue.shift();if(!item.visible)continue;if(readyArt.has(item.record)){const img=readyArt.get(item.record);if(!img||img.naturalWidth){paint(item,img);continue}readyArt.delete(item.record)}const r=item.record,src=r.photo||(r.id?'https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250':null);paint(item,src?await resources.image(src,abort.signal):null)}}finally{if(coverJob===ticket)coverJob=0}}
-  const enter=item=>{item.visible=true;coverQueue.push(item);drain()};
-  if(typeof IntersectionObserver!=='function'){for(const item of items){const r=item.record,src=r.photo||(r.id?'https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250':null);if(!src)continue;const img=el('img');img.loading='lazy';img.alt='';img.src=src;img.onerror=()=>{img.remove();item.cover.textContent='♫'};item.cover.replaceChildren(img)}return}
-  const lookup=new Map(items.map(item=>[item.cover,item]));coverObserver=new IntersectionObserver(entries=>{if(closed||ticket!==epoch)return;for(const entry of entries){const item=lookup.get(entry.target);if(entry.isIntersecting&&!item.visible)enter(item);else if(!entry.isIntersecting&&item.visible){item.visible=false;for(const c of item.cover.querySelectorAll('canvas'))c.width=c.height=1;item.cover.textContent='♫'}}},{root:dialog,rootMargin:'160px 0px'});for(const item of items)coverObserver.observe(item.cover);
+ function observeCovers(items){
+  const ticket=epoch,near=new Set(),lookup=new Map(items.map(item=>[item.cover,item]));let frame=0,closedCovers=false,observer=null;
+  const source=r=>r.photo||(r.id?'https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250':null);
+  const paint=(item,thumb)=>{if(closedCovers||closed||ticket!==epoch||!item.near)return;if(!thumb){item.cover.textContent='♫';item.painted=true;return}const c=el('canvas');c.width=c.height=168;c.getContext('2d').drawImage(thumb,0,0);item.cover.replaceChildren(c);item.painted=true};
+  function update(){frame=0;if(closedCovers||closed||ticket!==epoch)return;if(!observer){const bounds=dialog.getBoundingClientRect();for(const item of items){const rect=item.cover.getBoundingClientRect(),inside=rect.bottom>bounds.top-160&&rect.top<bounds.bottom+160;if(inside){item.near=true;near.add(item)}else leave(item)}}const top=heading.getBoundingClientRect().bottom,bottom=dialog.getBoundingClientRect().bottom;
+   for(const item of near){const rect=item.cover.getBoundingClientRect(),visible=rect.bottom>top&&rect.top<bottom,src=source(item.record);if(!src){if(!item.painted)paint(item,null);continue}
+    // Cached drawing never waits behind a network slot, even while another image stalls.
+    const cached=resources.peek(src);if(cached){item.lease?.release();item.lease=null;if(!item.painted)paint(item,cached.image);continue}
+    if(item.lease){item.lease.setPriority(visible?2:0);continue}
+    const lease=resources.acquire(src,abort.signal,true,visible?2:0);item.lease=lease;lease.promise.then(img=>{if(item.lease!==lease||closedCovers||closed||ticket!==epoch||!item.near)return;item.lease=null;paint(item,resources.thumbnail(src,img))});
+   }
+  }
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+  function leave(item){item.near=false;near.delete(item);item.lease?.release();item.lease=null;item.painted=false;for(const c of item.cover.querySelectorAll('canvas'))c.width=c.height=1;item.cover.textContent='♫'}
+  if(typeof IntersectionObserver==='function')observer=new IntersectionObserver(entries=>{if(closedCovers||closed||ticket!==epoch)return;for(const entry of entries){const item=lookup.get(entry.target);if(entry.isIntersecting){item.near=true;near.add(item)}else leave(item)}schedule()},{root:dialog,rootMargin:'160px 0px'});
+  if(observer)for(const item of items)observer.observe(item.cover);else schedule();dialog.addEventListener('scroll',schedule,{passive:true});
+  coverCleanup=()=>{closedCovers=true;observer?.disconnect();dialog.removeEventListener('scroll',schedule);cancelAnimationFrame(frame);for(const item of items){item.near=false;item.lease?.release();item.lease=null}near.clear()};
  }
- function renderReading(model,snapshot,artworks){
+ function renderReading(model,snapshot){
   const coverItems=[];
   const metrics=el('dl','report-metrics');for(const [label,count] of [['Albums',model.total],['Artists',model.artists]]){const group=el('div');group.append(el('dt','',label),el('dd','',String(count)));metrics.append(group)}
   const albums=el('section','report-top-albums'),albumList=el('ol','report-albums');albums.append(el('h3','','Top Albums'),albumList);
@@ -70,8 +80,7 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
   }
   if(!model.rows.length)albums.append(el('p','report-empty',t('鑑賞記録なし','No listening records')));
   const sections=[metrics,albums];
-  const footer=el('footer','report-reading-footer'),brand=el('div','brand report-brand'),symbol=el('img','brand-symbol');symbol.src='B-4.svg';symbol.alt='';symbol.setAttribute('aria-hidden','true');brand.append(el('span','report-wordmark','My Listening Archive'),symbol);
-  footer.append(brand);sections.push(footer);reading.replaceChildren(...sections);reading.hidden=false;observeCovers(coverItems,model.top,artworks);
+  reading.replaceChildren(...sections);reading.hidden=false;observeCovers(coverItems);
  }
  async function generate(){
   invalidate();busy();const ticket=epoch;abort=new AbortController();const signal=abort.signal,snapshot={...preferences};
@@ -83,8 +92,8 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
    const nextURL=URL.createObjectURL(result.blob),image=new Image();image.src=nextURL;
    try{await image.decode()}catch(error){URL.revokeObjectURL(nextURL);throw error}
    if(closed||signal.aborted||ticket!==epoch){URL.revokeObjectURL(nextURL);return}
-   url=nextURL;prepared=result.file;renderReading(model,snapshot,result.artworks);preview.src=url;preview.hidden=false;exportView.hidden=false;loading.hidden=true;stage.setAttribute('aria-busy','false');shareButton.disabled=sharing;
-   setStatus(canShare(prepared)?'':t('共有を利用できません。「保存用画像を確認」を開き、画像を長押しして保存してください。','Sharing is unavailable. Open “View image for saving” and touch and hold the image to save it.'));
+   url=nextURL;prepared=result.file;renderReading(model,snapshot);preview.src=url;preview.hidden=false;loading.hidden=true;stage.setAttribute('aria-busy','false');shareButton.disabled=sharing;
+   setStatus(canShare(prepared)?'':t('共有を利用できません。画像を長押しして保存してください。','Sharing is unavailable. Touch and hold the image to save it.'));
   }catch(error){if(closed||ticket!==epoch||signal.aborted)return;release();loading.hidden=true;stage.setAttribute('aria-busy','false');retry.hidden=false;setStatus(t('レポートを生成できませんでした。再生成するか、閉じてページを再読み込みしてください。','The report could not be generated. Retry, or close and reload the page.'))}
  }
  function schedule(){invalidate();busy();timer=setTimeout(generate,100)}
@@ -100,7 +109,7 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
   if(!canShare(file)){fallback();return}
   sharing=true;shareButton.disabled=true;for(const control of controls)control.disabled=true;
   try{const operation=navigator.share(data);await operation;if(!closed)setStatus(t('共有操作を終了しました。写真への保存結果は写真アプリで確認してください。','Sharing ended. Check Photos / Gallery to confirm whether the image was saved.'))}
-  catch(error){if(!closed){setStatus(error.name==='AbortError'?t('共有を中止したか、共有先を利用できません。画像は保持しています。','Sharing was canceled or no target is available. The image is retained.'):t('共有できませんでした。再度操作するか「保存用画像を確認」の画像を長押しして保存してください。','Sharing failed. Retry, or open “View image for saving” and touch and hold the image to save it.'));if(error.name!=='AbortError')exportView.open=true}}
+  catch(error){if(!closed){setStatus(error.name==='AbortError'?t('共有を中止したか、共有先を利用できません。画像は保持しています。','Sharing was canceled or no target is available. The image is retained.'):t('共有できませんでした。再度操作するか画像を長押しして保存してください。','Sharing failed. Retry, or touch and hold the image to save it.'));if(error.name!=='AbortError')preview.scrollIntoView({block:'center'})}}
   finally{sharing=false;if(!closed){for(const control of controls)control.disabled=false;showLabels();shareButton.disabled=!prepared}}
  };
  function close(){if(closed)return;closed=true;invalidate();resources.dispose();modal.remove();document.removeEventListener('keydown',keyboard);window.removeEventListener('storage',storage);languageControl?.removeEventListener('change',languageChanged);if(shell)shell.inert=wasInert;Object.assign(document.body.style,bodyStyle);window.scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'});previousFocus?.focus({preventScroll:true});active=null}
