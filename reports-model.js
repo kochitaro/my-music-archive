@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const insights=typeof module==='object'&&module.exports?require('./insights.js'):root.MLAInsights;
-const VERSION=1,SETTINGS_KEY='mla-report-display-v1';
+const VERSION=3,SETTINGS_KEY='mla-report-display-v1';
 const pad=n=>String(n).padStart(2,'0');
 function date(year,month,day){const d=new Date(0);d.setUTCHours(0,0,0,0);d.setUTCFullYear(year,month-1,day);return d}
 function key(d){return String(d.getUTCFullYear()).padStart(4,'0')+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
@@ -30,13 +30,14 @@ function move(range,delta,now=today()){
 }
 function summarize(records,range){
  const selected=records.filter(r=>parse(r.date)&&r.date>=range.start&&r.date<range.end);
- const stats=insights.aggregate(selected,'listening');
- const top=insights.scoreRanking(selected,'date').rows.slice(0,range.mode==='weekly'?3:5);
- const entries=stats.categories.genre,slices=entries.slice(0,5).map(r=>({...r}));
- if(entries.length>5)slices.push({name:'',other:true,count:entries.slice(5).reduce((s,r)=>s+r.count,0)});
- return {range,total:stats.total,artists:stats.artists.length,top,genres:slices,genreTotal:entries.reduce((s,r)=>s+r.count,0),labels:stats.categories.label.slice(0,5)};
+ // Scored order and ties are exactly the existing Insights ranking.
+ const ranked=insights.scoreRanking(selected,'date').rows;
+ // Archive score sorting already puts unrated records last, retaining input order.
+ const unrated=selected.filter(record=>insights.recordScore(record)===null).map(record=>({record,score:null,rank:null}));
+ return {range,total:selected.length,artists:insights.counts(selected,r=>[r.artist]).length,rows:[...ranked,...unrated],top:ranked.slice(0,5)};
 }
-function settings(value){return value&&value.version===1&&typeof value.score==='boolean'&&typeof value.topLabels==='boolean'?{version:1,score:value.score,topLabels:value.topLabels}:{version:1,score:true,topLabels:true}}
+function settings(value){return value&&value.version===1&&typeof value.score==='boolean'?{version:1,score:value.score}:{version:1,score:true}}
+
 const api={VERSION,SETTINGS_KEY,parse,key,today,addDays,period,move,summarize,settings};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.MLAReportsModel=api;
 })(globalThis);
