@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 from urllib.parse import urlsplit
 from PIL import Image,ImageChops
 from playwright.sync_api import sync_playwright,expect
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-yearly';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-aoty-polish';OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com';KEY='my-music-archive-pilot-v03';source=(ROOT/'reports.js').read_text();seam='url=nextURL;prepared=result.file;';assert source.count(seam)==1
 source=source.replace(seam,'window.__reportTest={file:result.file,model,snapshot,trace:result.trace};'+seam)
 results=[];errors=[];unexpected=[];caa=[];collector=[]
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
    assert row['text'] not in ['Genres','Top Labels','mylisteningarchive.com']
   return m
  def png(p,name):
-  data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-release-filter'/name
+  data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-yearly'/name
   if baseline.exists():
    assert ImageChops.difference(Image.open(io.BytesIO(data)).convert('RGB'),Image.open(baseline).convert('RGB')).getbbox() is None,'Weekly/Monthly PNG changed: '+name
   assert p.evaluate("async()=>{const a=new Uint8Array(await __reportTest.file.arrayBuffer()),b=new Uint8Array(await(await fetch(document.querySelector('.report-preview').src)).arrayBuffer());return a.length===b.length&&a.every((v,i)=>v===b[i])}")

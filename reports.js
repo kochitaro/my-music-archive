@@ -1,7 +1,7 @@
 /* Report modal: one read-only model, separate reading view and prepared PNG. */
 (()=>{'use strict';
 let active=null,sessionPreferences=null;
-const VERSION=6;
+const VERSION=7;
 function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
  if(active){active.focus();return}
  const M=globalThis.MLAReportsModel,R=globalThis.MLAReportsRenderer;
@@ -98,7 +98,7 @@ function open({mode='weekly',getRecords,getLanguage,now=()=>new Date()}){
    const nextURL=URL.createObjectURL(result.blob),image=new Image();image.src=nextURL;
    try{await image.decode()}catch(error){URL.revokeObjectURL(nextURL);throw error}
    if(closed||signal.aborted||ticket!==epoch){URL.revokeObjectURL(nextURL);return}
-   url=nextURL;prepared=result.file;renderReading(model,snapshot);preview.src=url;preview.hidden=false;loading.hidden=true;stage.setAttribute('aria-busy','false');shareButton.disabled=sharing;
+   url=nextURL;prepared=result.file;renderReading(model,snapshot);preview.src=url;[preview.width,preview.height]=result.trace.imageSize;preview.style.aspectRatio=preview.width+'/'+preview.height;preview.hidden=false;loading.hidden=true;stage.setAttribute('aria-busy','false');shareButton.disabled=sharing;
    setStatus(canShare(prepared)?'':t('共有を利用できません。画像を長押しして保存してください。','Sharing is unavailable. Touch and hold the image to save it.'));
   }catch(error){if(closed||ticket!==epoch||signal.aborted)return;release();loading.hidden=true;stage.setAttribute('aria-busy','false');retry.hidden=false;setStatus(t('レポートを生成できませんでした。再生成するか、閉じてページを再読み込みしてください。','The report could not be generated. Retry, or close and reload the page.'))}
  }

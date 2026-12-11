@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-yearly'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-aoty-polish'
 f=io.BytesIO();Image.new('RGB',(250,250),'#97c4ce').save(f,format='PNG');PNG=f.getvalue()
 async def main():
  results=[];errors=[]

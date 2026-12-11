@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from datetime import datetime,timezone
 from PIL import Image
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-yearly';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-aoty-polish';OUT.mkdir(exist_ok=True)
 ORIGIN='https://yearly-test.invalid';source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latest={file:result.file,model,snapshot,trace:result.trace};url=nextURL;prepared=result.file;')
 f=io.BytesIO();Image.new('RGB',(250,250),'#97c4ce').save(f,format='PNG');COVER=f.getvalue()
 results=[];errors=[];unexpected=[];performance=[]
@@ -29,21 +29,40 @@ async def main():
     if u.netloc!='yearly-test.invalid':unexpected.append(r.request.url);await r.abort();return
     name=u.path.lstrip('/') or 'index.html';f=ROOT/name;await r.fulfill(body=source if name=='reports.js' else f.read_bytes(),content_type=mimetypes.guess_type(name)[0] or 'application/octet-stream')
    await c.route('**/*',route);await p.clock.set_fixed_time(datetime(2026,12,11,12,tzinfo=timezone.utc));await p.goto(ORIGIN+'/');await p.evaluate('MLAReady');await p.add_script_tag(content=(ROOT/'tests/report-fixtures.js').read_text())
-   await p.evaluate("""([n,lang,network])=>{document.getElementById('ui-language').value=lang;document.getElementById('ui-language').dispatchEvent(new Event('change'));const covers=Array.from({length:5},(_,i)=>syntheticCover(i));window.makeRows=n=>Array.from({length:n},(_,i)=>({entryId:'year-'+i,id:network?'synthetic-'+i:'',title:['静かな軌道','Across the Pale Horizon','記憶の風景','夜明けのかけら','The Shape of Silence'][i%5]+' '+(i+1),artist:['架空の演奏家','Imaginary Ensemble','Northern Trio'][i%3],date:'2026-'+String(i%12+1).padStart(2,'0')+'-01',release:i%3===0?'2025':'2026',rating:i===n-1?'10':i%17===0?'':String((i%10)),photo:network?'':covers[i%5]}));window.rows=makeRows(n);window.generations=[];window.pools=[];window.drawn=[];window.calls=[];const create=MLAReportsRenderer.createResources,render=MLAReportsRenderer.render;MLAReportsRenderer.createResources=()=>{const r=create();pools.push(r);return r};MLAReportsRenderer.render=async opts=>{const start=performance.now();const result=await render(opts);generations.push({mode:opts.model.range.mode,ms:performance.now()-start,bytes:result.file.size,top:opts.model.top.length,score:opts.score,poolAtPNG:opts.resources.stats()});return result};const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){if(this.canvas.width===1080&&this.canvas.height===1350)drawn.push({text:String(text),x,y,width:this.measureText(text).width});return fill.call(this,text,x,y,...rest)};Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:({files})=>{calls.push({file:files[0],active:navigator.userActivation.isActive});return Promise.resolve()}})}""",[n,lang,network])
+   await p.evaluate("""([n,lang,network])=>{document.getElementById('ui-language').value=lang;document.getElementById('ui-language').dispatchEvent(new Event('change'));const covers=Array.from({length:5},(_,i)=>syntheticCover(i));window.makeRows=n=>Array.from({length:n},(_,i)=>({entryId:'year-'+i,id:network?'synthetic-'+i:'',title:['静かな軌道','Across the Pale Horizon','記憶の風景','夜明けのかけら','The Shape of Silence'][i%5]+' '+(i+1),artist:['架空の演奏家','Imaginary Ensemble','Northern Trio'][i%3],date:'2026-'+String(i%12+1).padStart(2,'0')+'-01',release:i%3===0?'2025':'2026',rating:i===n-1?'10':i%17===0?'':String((i%10)),photo:network?'':covers[i%5]}));window.rows=makeRows(n);window.generations=[];window.pools=[];window.drawn=[];window.calls=[];const create=MLAReportsRenderer.createResources,render=MLAReportsRenderer.render;MLAReportsRenderer.createResources=()=>{const r=create();pools.push(r);return r};MLAReportsRenderer.render=async opts=>{window.drawn=[];const start=performance.now();const result=await render(opts);generations.push({mode:opts.model.range.mode,ms:performance.now()-start,bytes:result.file.size,top:opts.model.top.length,score:opts.score,poolAtPNG:opts.resources.stats()});return result};const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){if(this.canvas.width===1080&&[1350,1512].includes(this.canvas.height))drawn.push({text:String(text),x,y,width:this.measureText(text).width,color:this.fillStyle,font:this.font,ascent:this.measureText(text).actualBoundingBoxAscent,descent:this.measureText(text).actualBoundingBoxDescent});return fill.call(this,text,x,y,...rest)};Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:({files})=>{calls.push({file:files[0],active:navigator.userActivation.isActive});return Promise.resolve()}})}""",[n,lang,network])
    return c,p,requests,lambda:peak
   async def ready(p):await p.wait_for_function("document.querySelector('.report-share')&&!document.querySelector('.report-share').disabled");await p.wait_for_timeout(30)
   async def open_report(p,mode='yearly'):
    start=time.perf_counter();await p.evaluate("mode=>MLAReports.open({mode,getRecords:()=>rows,getLanguage:()=>document.getElementById('ui-language').value})",mode);await ready(p);return (time.perf_counter()-start)*1000
   async def png(p,name):
-   raw=base64.b64decode(await p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await latest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(raw)).size==(1080,1350);(OUT/name).write_bytes(raw)
+   raw=base64.b64decode(await p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await latest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(raw)).size==((1080,1512) if await p.evaluate('latest.model.range.mode')=='yearly' else (1080,1350));(OUT/name).write_bytes(raw)
   async def check(p):
    model=await p.evaluate('latest.model');visible=await p.locator('.report-album').count();ids=await p.locator('.report-album').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.entryId)');assert ids==[r['record']['entryId'] for r in model['rows'][:visible]]
    assert await p.locator('.report-metrics dd').all_text_contents()==[str(model['total']),str(model['artists'])];assert await p.locator('.report-top-albums h3').inner_text()==model['topTitle']
    trace=await p.evaluate('latest.trace.cards');assert len(trace)==len(model['top'])<=10
    for card in trace:
-    assert card['x']>=69 and card['x']+card['size']<=1011 and card['artistEnd']<1272,card
+    assert card['x']>=47 and card['x']+card['size']<=1033 and card['artistEnd']<1440,card
     assert card['titleEnd']<card['artistY'];assert card['scoreY'] is None or card['artistEnd']<card['scoreY']
-   for text in await p.evaluate('drawn'):assert text['x']>=0 and text['x']+text['width']<=1081 and text['y']<1350,text
+   for text in await p.evaluate('drawn'):assert text['x']>=0 and text['x']+text['width']<=1081 and text['y']<1512,text
+   if model['range']['mode']=='yearly':
+    trace=await p.evaluate('latest.trace');assert trace['imageSize']==[1080,1512] and trace['summaryVisible']==(not model['releaseOnly'])
+    assert await p.locator('.report-preview').get_attribute('width')=='1080' and await p.locator('.report-preview').get_attribute('height')=='1512'
+    box=await p.locator('.report-preview').bounding_box();assert abs(box['width']/box['height']-5/7)<.002
+    drawn=await p.evaluate('drawn');texts=[t['text'] for t in drawn];assert 'In Progress' not in texts and model['range']['start']+' — '+model['range']['last'] not in texts
+    assert ('Albums' in texts)==(not model['releaseOnly']) and ('Artists' in texts)==(not model['releaseOnly'])
+    assert [t['text'] for t in drawn if t['color'].lower()=='#97c4ce']==[str(row['rank']) for row in model['top']]
+    groups=max((card['group'] for card in trace['cards']),default=-1)+1;assert len(trace['rowRules'])==max(0,groups-1)
+    for card,row in zip(trace['cards'],model['top']):
+     assert card['rank']==row['rank'] and card['rankX']==card['x'] and card['rankY']+4<card['y'];assert card['rankSize']==(32 if card['group']==0 else 24)
+     assert card['artistY']==card['titleEnd']+card['artistSize']+4
+     if len(card['titleRows'])==1:assert len(card['artistRows'])<=2
+    for group in range(groups):assert len({card['scoreY'] for card in trace['cards'] if card['group']==group})==1
+    for rule in trace['rowRules']:
+     before=[c for c in trace['cards'] if c['group']==rule['afterGroup']];after=[c for c in trace['cards'] if c['group']==rule['afterGroup']+1]
+     assert max(c['scoreY']+c['starSize']+6 if c['scoreY'] is not None else c['artistEnd']+8 for c in before)<rule['y']
+     assert min(c['rankY']-c['rankSize'] for c in after)>rule['y']
+    if len(trace['cards'])==10:
+     assert [c['size'] for c in trace['cards']]==([312,288,288,240,240,240,212,212,212,212] if model['releaseOnly'] else [280,256,256,216,216,216,192,192,192,192])
    assert await p.locator('.report-dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
    assert await p.evaluate("async()=>{const a=new Uint8Array(await latest.file.arrayBuffer()),b=new Uint8Array(await(await fetch(document.querySelector('.report-preview').src)).arrayBuffer());return a.length===b.length&&a.every((x,i)=>x===b[i])}")
    return model
@@ -62,7 +81,7 @@ async def main():
    # Annual paging, reset/retain rules, filter, year picker, share/cancel.
    for lang,width in [('ja',393),('en',1280)]:
     c,p,_,_=await setup(n=67,lang=lang,width=width);await open_report(p);m=await check(p);assert m['total']==67 and len(m['top'])==10 and await p.locator('.report-album').count()==30;assert m['top'][0]['record']['entryId']=='year-66'
-    assert await p.locator('.report-period-picker').input_value()=='2026';assert await p.locator('.report-period-controls button').last.is_disabled();assert await p.evaluate("drawn.some(t=>t.text==='AOTY 2026')&&drawn.some(t=>t.text==='In Progress')")
+    assert await p.locator('.report-period-picker').input_value()=='2026';assert await p.locator('.report-period-controls button').last.is_disabled();assert await p.evaluate("drawn.some(t=>t.text==='AOTY 2026')&&!drawn.some(t=>t.text==='In Progress')")
     if lang=='ja':await p.screenshot(path=str(OUT/'yearly-reading.png'));await png(p,'aoty-off.png')
     else:await p.screenshot(path=str(OUT/'yearly-reading-en.png'))
     await p.locator('.report-more').scroll_into_view_if_needed()
@@ -103,6 +122,16 @@ async def main():
    await p.evaluate("()=>{rows=makeRows(12).map((r,i)=>({...r,rating:'8.6',title:'長い作品名：音楽と記憶の季節 / A Very Long Album Title '.repeat(4),artist:'The Imaginary Ensemble and 長いアーティスト名'.repeat(4),photo:i===0?'data:image/png;base64,invalid':r.photo}));}");await open_report(p);await p.locator('#report-score').check();await ready(p);await check(p);await png(p,'aoty-long.png');assert await p.evaluate('latest.model.top.every(r=>r.rank===1)')
    await p.locator('.report-close').click();await p.evaluate("()=>rows=makeRows(35).map((r,i)=>({...r,rating:i===34?'0':''}))");await open_report(p);m=await check(p);assert len(m['top'])==1 and m['top'][0]['score']==0 and m['rows'][-1]['score'] is None;await p.locator('.report-close').click();await p.evaluate("()=>rows=makeRows(35).map(r=>({...r,rating:''}))");await open_report(p);m=await check(p);assert m['total']==35 and not m['top'] and await p.locator('.report-album').count()==30;await p.locator('.report-more').click();assert await p.locator('.report-album').count()==35;await p.locator('.report-close').click();await c.close()
    results.append('paging counts 0/29/30/31/60/61; PNG rated counts 0..11, 3/3/4 geometry, score both ways, long Japanese/English, failed image, ties/unrated/zero')
+   # Operator review samples: same 14 synthetic records, unique ranked top10, both filter states.
+   c,p,_,_=await setup(n=14)
+   await p.evaluate("()=>{const titles=['静かな軌道','Across the Pale Horizon','記憶の風景','夜明けのかけら','The Shape of Silence','Echoes at Dawn','光と影の間','Letters to Winter','An Open Window','旅の続き'];const artists=['架空の演奏家','Imaginary Ensemble','Northern Trio','海辺の楽団','Paper Lanterns','Silent Coast','架空の四重奏団','Aster Bloom','遠い日の声','The Morning Circle'];rows=makeRows(14).map((r,i)=>({...r,title:titles[i%10],artist:artists[i%10],release:i<10?'2026':'2025',rating:(10-i*.4).toFixed(1)}))}")
+   await open_report(p);await check(p);await png(p,'aoty-design-off.png')
+   await p.locator('#report-release-only').check();await ready(p);m=await check(p);assert m['total']==10;await png(p,'aoty-design-on.png');await p.screenshot(path=str(OUT/'yearly-filtered-reading.png'))
+   await p.locator('#report-score').uncheck();await ready(p);await check(p);await png(p,'aoty-design-score-off.png');await p.locator('.report-close').click()
+   await p.evaluate("()=>rows=rows.slice(0,4)");await open_report(p);await p.locator('#report-score').check();await ready(p);await check(p);await png(p,'aoty-design-small.png');await p.locator('.report-close').click()
+   await p.evaluate("()=>rows=makeRows(12).map((r,i)=>({...r,release:'2026',rating:(10-i*.4).toFixed(1),title:i%2?'Long Album Title: Melodies Across the Quiet Winter Landscape':'長い作品名：音楽と記憶の季節を旅するアルバムの記録',artist:'The Imaginary Ensemble with Friends / 架空の演奏家たち'}))");await open_report(p);await check(p);await png(p,'aoty-design-long.png');await p.locator('.report-close').click();await c.close()
+   results.append('design-specific 1512px, numbers from existing ranks outside covers, summaries only OFF, no dates/progress, artist adjacency, aligned scores and rule bounds; five review PNGs')
+
   if '--acceptance-only' not in sys.argv:
    # Synthetic network performance. Initial list stays offscreen below PNG; no all-row image sweep.
    for n,delay in [(300,.025),(1200,.025),(1200,.25)]:
