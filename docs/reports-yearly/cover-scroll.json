@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "records": 120,
+  "uniqueSavedCovers": 120,
+  "canvasCountsAtScrolls": [
+    1,
+    2,
+    8,
+    4,
+    1
+  ],
+  "firstCoverReturnsAfterCacheEviction": true,
+  "disposedOnClose": true,
+  "pageErrors": [],
+  "unexpectedRequests": []
+}

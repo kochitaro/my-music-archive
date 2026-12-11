@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/reports-release-filter';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'docs/reports-yearly';OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com'
 results=[];errors=[];blocked=[]
 

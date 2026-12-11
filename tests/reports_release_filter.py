@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from PIL import Image,ImageChops
 from playwright.sync_api import sync_playwright,expect
 
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-release-filter';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-yearly';OUT.mkdir(exist_ok=True)
 ORIGIN='https://release-test.invalid';KEY='my-music-archive-pilot-v03';PREF='mla-report-display-v1'
 source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latest={model,snapshot,file:result.file,trace:result.trace};url=nextURL;prepared=result.file;')
 results=[];errors=[];external=[];comparisons=[]
