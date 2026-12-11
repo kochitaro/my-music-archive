@@ -147,3 +147,7 @@ CAA取得成功・CORS成功は、ジャケットの複製やSNSへの公衆送�
 ## 14. Yearly / AOTY追加
 
 3種別をWeekly / Monthly / Yearlyへ統一。Yearlyは暦年全体の共通集計、30件ずつの閲覧、最大10件のAOTY PNGを追加した。追加表示はPNGを作り直さず、score変更は表示数を保持。Weekly/MonthlyのPNG画素・全件表示・保存基盤を維持する。[年次の報告・構図・実寸・大量記録の模擬計測・残確認](reports-yearly/REPORT.md)を現行仕様とする。AOTY画像と実機の最終承認は運営者確認待ち。
+
+## 15. AOTY保存PNGのブラッシュアップ
+
+Yearlyだけ1080×1512（5:7）へ再構成し、日付/In Progressを削除。絞り込みONはPNGの数値欄を省き、ジャケットをさらに広げた。画像外の既存順位・段間の横線・実際のタイトル行数に沿うartist配置・段内のscore高さを追加/調整した。Weekly/Monthlyは全画素一致、集計/閲覧/段階表示/保存/通信/キャッシュは維持。[完成候補5画像・実寸・限定検証・負荷比較](reports-aoty-polish/REPORT.md)を現行のYearly画像仕様とし、運営者のデザイン最終承認を待つ。
