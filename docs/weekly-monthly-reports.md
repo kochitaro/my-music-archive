@@ -68,7 +68,7 @@
 
 ## 4. キャッシュ・混在対策
 
-今回追加する4資産はすべて `?v=20261211-reports-01` で参照し、変更していないInsightsの既存版付きURLは維持。controller/model/rendererはAPI VERSIONを照合し、欠落・不整合は当該機能だけで再読み込み案内を出す。CSS欠落時も既存modalの基本styleと画像最大幅の小さなfallbackを使い、アーカイブは利用可能。旧HTMLは新機能を読み込まない。サイトデータ消去やアイコンの再追加を更新手段にしない。
+今回追加する4資産は版付きURLで参照し（model/rendererは `?v=20261211-reports-01`、レビュー修正後のUI JS/CSSは `?v=20261211-reports-02`）、変更していないInsightsの既存版付きURLは維持。controller/model/rendererはAPI VERSIONを照合し、欠落・不整合は当該機能だけで再読み込み案内を出す。CSS欠落時も既存modalの基本styleと画像最大幅の小さなfallbackを使い、アーカイブは利用可能。旧HTMLは新機能を読み込まない。サイトデータ消去やアイコンの再追加を更新手段にしない。
 
 service worker／manifest／Cloudflareキャッシュ設定の変更や全体再設計はしていない。Cloud Chromiumでのcache/missing-asset試験は、既存iPhoneアイコンに実際に残るキャッシュの受入証拠ではない。
 
@@ -93,3 +93,17 @@ CAA取得成功・CORS成功は、ジャケットの複製やSNSへの公衆送�
 開発環境には現在Cloudflare Secretがなく、削除済み認証を探索・復旧していない。Production/LAB等への変更操作はなく、現在のAPI状態を本実装セッションで独立再照合したとはしない。GitHub連携による意図しない配信を防ぐため、commitメッセージの先頭にCloudflare公式の `[CF-Pages-Skip]` を付けてpushする（[公式説明](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message)）。これは設定変更ではない。既知のPreview対象 `deploy/preview` やProduction branchは更新しない。
 
 実装PRはこの作業ブランチをmainへ提案するだけで、merge・配信承認を含まない。
+
+## 8. merge前の限定レビュー対応（2026-12-11）
+
+1. **集計途中：修正不要。** Weekly完成候補（2026-11-30〜12-06）はテストclockを12月6日（日）12:00 UTCに固定して生成していた。判定は利用端末の当日を基準とする `start <= today < end` で、週の排他的終了境界は12月7日。終了日当日にも記録を追加できるため、12月6日は正常に集計途中となる。12月7日・11日には同じ週の画面／Canvas描画文字の双方で集計途中が出ないことを日英で確認した。元の候補画像は修正・再生成していない。
+2. **説明文：翻訳表現を修正。** 「日まで登録された鑑賞日が対象です。」は日付変数の欠落ではなく、完全な日付を意味した静的な日本語説明だった。「鑑賞日が年月日まで登録された記録が対象です。Albumsは鑑賞記録件数です。」へ明確化。英語・集計処理は変更していない。
+3. **固定見出し：レポートだけに適用。** 既存 `.modal` / `.dialog` の外枠・背景・閉じるボタンを維持し、専用 `.report-heading` を不透明背景のsticky見出しにした。本文を `.report-body` にまとめ、初期の余白を保ち、モーダル内の先頭／途中／末尾でタイトルと閉じるを表示する。他モーダルの共通CSS・動作は変更していない。
+
+限定検証 `python tests/reports_review.py` 合格：日英の期間境界6ケース、393px/1280px幅の2レイアウトで見出し座標・クリック可能性・末尾から閉じる・Insights DOM/scroll復帰・既存モーダルのstyle維持を確認。実Canvasの文字描画を観測し、画面だけの確認で代用していない。変更したJS/CSSのURL更新に合わせ、小さな既存cache検証も合格した。全テストの再実施はしていない。
+
+`review-results.json` は集計model・PNG renderer・元のWeekly/Monthly完成候補PNGが元PRとバイト一致することも記録する。保存方式・画像の基本デザイン・集計仕様は不変。検証はすべて合成データ・HTTPモックのChromiumであり、iPhone実機のsticky表示確認を代替しない。
+
+スクロール末尾での画像：[日本語393px](reports-evidence/review-sticky-ja.png) ／ [英語1280px](reports-evidence/review-sticky-en.png)。詳細結果は `review-results.json` / `review-run.log`。merge・配信・Token発行は行わない。
+
+権利面の推奨：CAA/APIへのアクセス可否、メタデータlicense、画像自体の著作権を区別する。端末内の画像生成成功や共有APIの利用可否は、ジャケットの複製・SNSへの公衆送信の許諾を意味しない。出典表記だけでも代替できない。公開前に、利用条件と想定する公開用途を確認し、利用者向け注意事項・権利者からの申出への対応方針を運営者が定める。許諾・適法な利用根拠が確認できない画像について、SNS共有を無条件に許可済みと案内しない。本対応では法務画面の変更や新たな画像処理機能は追加していない。

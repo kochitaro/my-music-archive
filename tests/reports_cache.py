@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  p.goto(base+'/prime');assert p.evaluate('staleReportBundle');p.goto(base+'/');p.evaluate('MLAReady')
  assert p.evaluate('typeof staleReportBundle')=='undefined'
  assert p.evaluate('[MLAReports.VERSION,MLAReportsModel.VERSION,MLAReportsRenderer.VERSION]')==[1,1,1]
- for name in ['reports.js','reports-model.js','reports-renderer.js','reports.css']:assert '/'+name+'?v=20261211-reports-01' in requests
+ for name,version in [('reports.js','02'),('reports.css','02'),('reports-model.js','01'),('reports-renderer.js','01')]:assert '/'+name+'?v=20261211-reports-'+version in requests
  p.locator('#insights-screen').click();assert p.locator('#weekly-report').is_visible();p.locator('#weekly-report').click();p.wait_for_function("!document.querySelector('.report-preview').hidden")
  assert p.evaluate("getComputedStyle(document.getElementById('listening-report-actions')).display")=='flex'
  p.locator('.report-heading button').click();p.evaluate('MLAReportsModel.VERSION=0');alerts=[];p.on('dialog',lambda d:(alerts.append(d.message),d.accept()));p.locator('#weekly-report').click();assert alerts and p.locator('.report-modal').count()==0

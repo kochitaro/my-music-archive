@@ -107,6 +107,22 @@
     "bytes": 407,
     "sha256": "1b48748faed718038ff6ca875d93f3d10929a4f6b2f251ea0821ce96876b61c5"
   },
+  "review-results.json": {
+    "bytes": 2125,
+    "sha256": "499599073cd1028ba70b4933fffd8e667b91730fe168598c2fa47d4a156c72bd"
+  },
+  "review-run.log": {
+    "bytes": 2125,
+    "sha256": "499599073cd1028ba70b4933fffd8e667b91730fe168598c2fa47d4a156c72bd"
+  },
+  "review-sticky-en.png": {
+    "bytes": 105902,
+    "sha256": "7b6f6a869ac3706d74849a215a625304aaa7a7746336584ac575994bad46bfdc"
+  },
+  "review-sticky-ja.png": {
+    "bytes": 70835,
+    "sha256": "790213a4f159b1aff955a4e4935104e6b5644ba68bc9b1bfebd72ef3e859d125"
+  },
   "static-build.log": {
     "bytes": 104,
     "sha256": "34e5f400bc043bfc49909eb5773f678f6dbba56c01fff344595b7997ed233bda"
