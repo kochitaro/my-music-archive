@@ -4,6 +4,8 @@
 
 本書の区分：**コード確認**／**Chromium模擬検証**／**運営者の実機報告**／**未確認**。本体への実装・ローカル検証・PRまでの成果物であり、mergeや配信、正式環境での受入完了ではない。
 
+以下1〜8節は各段階の記録。利用規約追加と承認済みPreview配信の今回の範囲は第9節で更新する。
+
 ## 1. 実装結果と仕様照合
 
 |範囲|実装|
@@ -107,3 +109,17 @@ CAA取得成功・CORS成功は、ジャケットの複製やSNSへの公衆送�
 スクロール末尾での画像：[日本語393px](reports-evidence/review-sticky-ja.png) ／ [英語1280px](reports-evidence/review-sticky-en.png)。詳細結果は `review-results.json` / `review-run.log`。merge・配信・Token発行は行わない。
 
 権利面の推奨：CAA/APIへのアクセス可否、メタデータlicense、画像自体の著作権を区別する。端末内の画像生成成功や共有APIの利用可否は、ジャケットの複製・SNSへの公衆送信の許諾を意味しない。出典表記だけでも代替できない。公開前に、利用条件と想定する公開用途を確認し、利用者向け注意事項・権利者からの申出への対応方針を運営者が定める。許諾・適法な利用根拠が確認できない画像について、SNS共有を無条件に許可済みと案内しない。本対応では法務画面の変更や新たな画像処理機能は追加していない。
+
+## 9. 利用規約の承認済み追記・既存Preview配信（2026-12-11）
+
+運営者承認により `terms.html` の第4条末尾へ、生成・保存した画像等をSNSその他の外部サービスに公開する場合の第三者権利尊重と、利用者自身の判断・責任に関する1項を日英で追加した。既存の第4条1〜5項、他の条文、問い合わせ窓口、第8条の責任制限の法令上の留保は不変。プライバシーポリシー、法務用JS/CSS、レポートの機能・画像・保存方式・解析は変更していない。前述のprotected-files記録は初回実装時点のものとし、今回のterms変更だけは承認された追加として区別する。
+
+このPreviewは改定規約の正式施行ではない。改定日・施行日は日英とも未確定／Pendingとし、公開前の改定案であることを表示する。2026-12-01の初回施行履歴は別表示で維持する。正式公開の直前に、承認された実際の改定・施行予定日に日英4欄を確定し、再ビルド・hash照合する。Preview作業日を施行日として流用しない。正式公開を延期した場合も日付を再確認する。
+
+限定検証 `python tests/reports_terms.py` 合格。承認済み日英1項とヘッダーの日付表示以外を逆変換すると、元termsにバイト一致する。390px/1280px × 日英の4条件で、全13条、第4条6項、言語切替／履歴復帰、問い合わせ、横溢れなし、storageアクセス0、外部要求0を確認した。privacy/legal/解析・レポート4資産は前Commitとバイト一致。既存の集計・画像生成・広範な回帰検証は反復していない。結果は `terms-review-results.json` / `terms-review-run.log`。
+
+今回許可された配信範囲は既存 `deploy/preview` と既存Git連携だけ。規約修正Commitをfeatureブランチへ[CF-Pages-Skip]付きでpushし、その候補Treeと同一Treeで、復旧基準 `0cc377b3ff4d99b407fd3c1efe46d16129ecfb17` を親とする別のPreview用Commitを作る。Preview用Commitには配信抑止prefixを付けず、通常pushする。main merge、Production、旧GitHub Pages、Access/Cloudflare設定、新規Token、既存LABは対象外。復旧基準をリセットやforce pushで失わない。
+
+事前のGitHub確認で既存Preview先端・Production branch・mainは記録と一致し、旧Preview先端のCloudflare Pages checkはsuccessで、Deployment IDも9b715275と一致した。現在Cloudflare Secretはないため、既存設定は運営者の当日確認（Production自動配信無効／Preview Access wildcard保護・許可メール1件・24h）を根拠とし、今回のAPI独立再照合とはしない。未認証HEADは403またはproxy tunnel 403となり、Accessログイン先行を実証できていない。配信後もGitHub check・固有URLの確認とAccess認証／hashの実通信確認を分け、後者が制限で未完なら合格としない。
+
+実配信Commit・Deployment・照合manifest・到達できた範囲の結果は、独立した今回の配信記録へ保存する。条件の不一致・push拒否・配信失敗では停止し、自動再配信・設定変更・別経路への移行をしない。
