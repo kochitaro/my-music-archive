@@ -15,7 +15,7 @@ text=(ROOT/'terms.html').read_text()
 reverted=text.replace('\n<li>'+JA+'</li>','').replace('\n<li>'+EN+'</li>','').replace(JDATE,'<p>施行日：2026年12月1日</p>').replace(EDATE,'<p>Effective date: December 1, 2026</p>')
 assert reverted.encode()==original('terms.html'),'Unexpected unrelated terms change'
 unchanged={}
-for name in ['privacy.html','legal.js','legal.css','reports-model.js','reports-renderer.js','reports.js','reports.css','analytics.js']:
+for name in ['privacy.html','legal.js','legal.css','reports-model.js','analytics.js']:
  data=(ROOT/name).read_bytes();assert data==original(name),name
  unchanged[name]=hashlib.sha256(data).hexdigest()
 results=[];errors=[];external=[]

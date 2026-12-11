@@ -41,7 +41,7 @@ with sync_playwright() as pw:
   p.goto(ORIGIN+'/');p.evaluate('MLAReady');p.wait_for_function("!document.querySelector('main.shell').inert")
   if storage_failure:p.evaluate('''()=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='mla-report-display-v1')throw new DOMException('synthetic quota','QuotaExceededError');return set.call(this,k,v)}}''')
   return ctx,p,errors,seed
- def ready(p):p.wait_for_function("document.querySelector('.report-preview')&&!document.querySelector('.report-preview').hidden&&!document.querySelector('.report-actions button').disabled")
+ def ready(p):p.wait_for_function("document.querySelector('.report-preview')&&!document.querySelector('.report-preview').hidden&&!document.querySelector('.report-share').disabled")
  def open_report(p,mode='weekly'):
   p.locator('#insights-screen').click();p.locator('#'+mode+'-report').click();ready(p)
  def export_image(p,name):
@@ -69,10 +69,10 @@ with sync_playwright() as pw:
      assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert p.evaluate(STATE)==baseline;assert p.evaluate('reportIDBWrites')==0
   assert p.evaluate('(k)=>localStorage.getItem(k)',KEY)==legacy and p.evaluate("localStorage.getItem('umami.disabled')")==flag
-  p.locator('.report-heading button').click();assert p.evaluate("document.querySelector('main.shell').inert")==False
+  p.locator('.report-close').click();assert p.evaluate("document.querySelector('main.shell').inert")==False
   p.reload();p.evaluate('MLAReady');open_report(p,'monthly');assert not p.locator('#report-score').is_checked() and not p.locator('#report-labels').is_checked()
   done(lang+': 8 PNG settings, shared ranking, persisted preferences, exact preview/File, no IDB/archive/flag writes')
-  p.locator('.report-heading button').click()
+  p.locator('.report-close').click()
   # Keep existing Insights controls and scroll; report opening must not rerender them.
   section=p.locator('#listening-insights [data-insight=genre]');section.get_by_role('button',name='ランキング' if lang=='ja' else 'Ranking',exact=True).click()
   score_section=p.locator('#listening-insights [data-insight=score]');score_section.get_by_role('button',name='鑑賞年' if lang=='ja' else 'Listening Year',exact=True).click()
@@ -94,20 +94,20 @@ with sync_playwright() as pw:
  ctx,p,errors,seed=context();open_report(p);share_results=[]
  for scenario in ['resolve','AbortError','NotAllowedError','DataError','InvalidStateError','unsupported']:
   p.evaluate('''scenario=>{window.reportShare=null;Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>scenario!=='unsupported'});Object.defineProperty(navigator,'share',{configurable:true,value:data=>{reportShare={active:navigator.userActivation.isActive,type:data.files[0].type,bytes:data.files[0].size};return scenario==='resolve'?Promise.resolve():Promise.reject(new DOMException('synthetic',scenario))}})}''',scenario)
-  p.locator('.report-actions button').first.click();p.wait_for_timeout(30);status=p.locator('.report-status').inner_text();call=p.evaluate('reportShare');assert '保存完了' not in status and '保存しました' not in status
+  p.locator('.report-share').first.click();p.wait_for_timeout(30);status=p.locator('.report-status').inner_text();call=p.evaluate('reportShare');assert '保存完了' not in status and '保存しました' not in status
   if scenario=='unsupported':assert call is None
   else:assert call['active'] and call['type']=='image/png'
-  assert not p.locator('.report-actions button').first.is_disabled();share_results.append({'scenario':scenario,'call':call,'status':status})
+  assert not p.locator('.report-share').first.is_disabled();share_results.append({'scenario':scenario,'call':call,'status':status})
  done('6 share outcomes: transient activation, no false Photos success, retry remains possible')
  # Future period rejected; direct historical selection, mode switching and current period reset.
  picker=p.locator('.report-period-picker');picker.fill('2027-01-01');picker.dispatch_event('change');assert p.evaluate('__reportTest.model.range.start')=='2026-11-30'
  picker.fill('2020-02-29');picker.dispatch_event('change');ready(p);assert p.evaluate('__reportTest.model.range.start')=='2020-02-24';assert p.evaluate('__reportTest.model.total')==0
  p.locator('.report-modes button').nth(1).click();ready(p);assert p.evaluate('__reportTest.model.range.start')=='2020-02-01'
- p.locator('.report-heading button').click();open_report(p);assert p.evaluate('__reportTest.model.range.start')=='2026-11-30';assert p.evaluate('__reportTest.model.range.ongoing')
+ p.locator('.report-close').click();open_report(p);assert p.evaluate('__reportTest.model.range.start')=='2026-11-30';assert p.evaluate('__reportTest.model.range.ongoing')
  done('future blocked, direct past/week/month selection, empty PNG, initial current period reset')
  all_errors.extend(errors);ctx.close()
  # Preferences storage failure is isolated from archive storage.
- ctx,p,errors,_=context(storage_failure=True);open_report(p);p.locator('#report-score').uncheck();ready(p);expect(p.locator('.report-preference-note')).to_be_visible();p.locator('.report-heading button').click();open_report(p);assert not p.locator('#report-score').is_checked();done('preference quota failure: session fallback and notice');all_errors.extend(errors);ctx.close()
+ ctx,p,errors,_=context(storage_failure=True);open_report(p);p.locator('#report-score').uncheck();ready(p);expect(p.locator('.report-preference-note')).to_be_visible();p.locator('.report-close').click();open_report(p);assert not p.locator('#report-score').is_checked();done('preference quota failure: session fallback and notice');all_errors.extend(errors);ctx.close()
  ctx,p,errors,_=context(preferences={'version':1,'score':'invalid','topLabels':False});open_report(p);assert p.locator('#report-score').is_checked() and p.locator('#report-labels').is_checked();done('invalid preference schema uses both-ON defaults');all_errors.extend(errors);ctx.close()
  # Simulate a stale/missing report bundle; existing app must continue to work.
  ctx,p,errors,_=context(missing=True);p.locator('#insights-screen').click();alerts=[];p.on('dialog',lambda d:(alerts.append(d.message),d.accept()));p.locator('#weekly-report').click();assert alerts;expect(p.locator('.report-modal')).to_have_count(0);p.locator('[data-section=collection]').click();assert p.locator('#library').is_visible();done('missing report assets fail locally; existing app remains available');all_errors.extend(errors);ctx.close()
@@ -117,8 +117,8 @@ with sync_playwright() as pw:
  before=len(collector);ctx,p,errors,_=context(excluded=False);p.wait_for_timeout(100);initial=len(collector);assert initial>before;open_report(p);p.locator('#report-labels').uncheck();ready(p);assert len(collector)==initial;done('formal-origin analytics positive control: reports add zero requests');all_errors.extend(errors);ctx.close()
  # Font/CORS failures and stale generations never publish an old image.
  ctx,p,errors,_=context();p.evaluate("""()=>{const render=MLAReportsRenderer.render;let first=true;window.renderOptions=[];MLAReportsRenderer.render=async opts=>{renderOptions.push(opts.external!==false);if(first){first=false;throw new DOMException('synthetic taint','SecurityError')}return render(opts)}}""");open_report(p);assert p.evaluate('renderOptions')==[True,False];done('unexpected Canvas taint regenerates without external images');all_errors.extend(errors);ctx.close()
- ctx,p,errors,_=context();p.evaluate("""()=>{const render=MLAReportsRenderer.render;let first=true;MLAReportsRenderer.render=opts=>{if(first){first=false;return new Promise((resolve,reject)=>{window.releaseOldReport=()=>render(opts).then(resolve,reject)})}return render(opts)}}""");p.locator('#insights-screen').click();p.locator('#weekly-report').click();p.wait_for_function('window.releaseOldReport');p.locator('.report-modes button').nth(1).click();ready(p);p.evaluate('releaseOldReport()');p.wait_for_timeout(100);assert p.evaluate('__reportTest.model.range.mode')=='monthly';p.locator('.report-heading button').click();expect(p.locator('.report-modal')).to_have_count(0);done('rapid period change discards aborted old generation; close remains usable');all_errors.extend(errors);ctx.close()
- ctx,p,errors,_=context(missing='css');open_report(p);assert p.locator('.report-preview').bounding_box()['width']<393;done('missing report CSS retains constrained image and existing modal fallback');all_errors.extend(errors);ctx.close()
+ ctx,p,errors,_=context();p.evaluate("""()=>{const render=MLAReportsRenderer.render;let first=true;MLAReportsRenderer.render=opts=>{if(first){first=false;return new Promise((resolve,reject)=>{window.releaseOldReport=()=>render(opts).then(resolve,reject)})}return render(opts)}}""");p.locator('#insights-screen').click();p.locator('#weekly-report').click();p.wait_for_function('() => typeof window.releaseOldReport === "function"');p.locator('.report-modes button').nth(1).click();ready(p);p.evaluate('releaseOldReport()');p.wait_for_timeout(100);assert p.evaluate('__reportTest.model.range.mode')=='monthly';p.locator('.report-close').click();expect(p.locator('.report-modal')).to_have_count(0);done('rapid period change discards aborted old generation; close remains usable');all_errors.extend(errors);ctx.close()
+ ctx,p,errors,_=context(missing='css');open_report(p);p.locator('.report-export').evaluate('(e)=>e.open=true');assert p.locator('.report-preview').bounding_box()['width']<393;done('missing report CSS retains constrained image and existing modal fallback');all_errors.extend(errors);ctx.close()
  for variant in ['long','empty','unrated']:
   ctx,p,errors,_=context(variant=variant);open_report(p)
   for mode in ['weekly','monthly']:
@@ -129,7 +129,7 @@ with sync_playwright() as pw:
  ctx,p,errors,seed=context(width=1280);open_report(p)
  for mode in ['weekly','monthly']:
   p.locator('.report-modes button').nth(int(mode=='monthly')).click();ready(p);export_image(p,f'{mode}-candidate.png');p.screenshot(path=str(OUT/f'{mode}-modal-desktop.png'))
- p.locator('.report-heading button').click();all_errors.extend(errors);ctx.close()
+ p.locator('.report-close').click();all_errors.extend(errors);ctx.close()
  ctx,p,errors,_=context();open_report(p,'monthly');p.screenshot(path=str(OUT/'monthly-modal-iphone-sized.png'));p.locator('.report-dialog').evaluate('(e)=>e.scrollTop=e.scrollHeight');p.screenshot(path=str(OUT/'monthly-modal-iphone-sized-preview.png'));all_errors.extend(errors);ctx.close()
  browser.close()
 assert not all_errors,all_errors
