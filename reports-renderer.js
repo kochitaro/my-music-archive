@@ -75,7 +75,7 @@ function createResources(){
 
 let brandPromise;
 async function brand(){if(!brandPromise)brandPromise=(async()=>{const font=new FontFace('Josefin Sans','url(josefin-sans.woff2)',{weight:'400'});await font.load();document.fonts.add(font);await document.fonts.load('400 39px "Josefin Sans"');await document.fonts.ready;const img=await loadSafe('B-4.svg');if(!img)throw Error('Official B-4 unavailable');return img})();return brandPromise.catch(error=>{brandPromise=null;throw error})}
-async function render({model,lang='ja',score=true,resources,signal,external=true}){
+async function render({model,score=true,resources,signal,external=true}){
  const mode=model.range.mode==='monthly'?'Monthly':'Weekly',symbol=await brand(),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  const check=()=>{if(signal?.aborted)throw new DOMException('Aborted','AbortError')};check();
  const trace={cards:[],imageSize:[1080,1350]};
@@ -86,27 +86,27 @@ async function render({model,lang='ja',score=true,resources,signal,external=true
  const drawLines=(rows,px,py,size,color=FG)=>{rows.forEach((text,i)=>txt(text,px,py+i*(size+6),size,color));return py+(rows.length-1)*(size+6)};
  const rule=y=>{x.strokeStyle='#414d5d';x.lineWidth=1.5;x.beginPath();x.moveTo(70,y);x.lineTo(1010,y);x.stroke()};
  function stars(value,px,py,size){for(let k=0;k<5;k++){x.save();x.translate(px+k*size,py);x.scale(size/24,size/24);const path=new Path2D(STAR_PATH);x.fillStyle='#596675';x.fill(path);x.save();x.beginPath();x.rect(0,0,24*Math.max(0,Math.min(1,value-k)),24);x.clip();x.fillStyle=value>=4.3?'#E08AA1':'#e9bc78';x.fill(path);x.restore();x.restore()}}
- txt(mode+' Listening Report',70,96,48);txt(model.range.start+' — '+model.range.last,70,146,27,MUTED);if(model.range.ongoing)txt(lang==='ja'?'集計途中':'In progress',800,146,25,'#97C4CE');rule(179);
+ txt(mode+' Listening Report',70,96,48);txt(model.range.start+' — '+model.range.last,70,146,27,MUTED);if(model.range.ongoing)txt('In Progress',800,146,25,'#97C4CE');rule(179);
  for(const [px,count,label] of [[70,model.total,'Albums'],[570,model.artists,'Artists']]){txt(String(count),px,272,76);const offset=x.measureText(String(count)).width;txt(label,px+offset+20,270,30,MUTED)}
- txt('Top Albums',70,330,32);
+ txt(model.topTitle,70,330,32);
  const top=model.top.slice(0,5),solo=top.length===1;
  for(const [i,row] of top.entries()){
   check();const r=row.record;let src=r.photo;if(!src&&external&&r.id)src='https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250';const img=src?await resources.image(src,signal,external):null;check();if(src)resources.thumbnail(src,img);
   const featured=i===0,n=top.length-1,size=featured?(solo?470:390):217,py=featured?(solo?460:362):796,px=featured?70:70+(940-(n*217+(n-1)*24))/2+(i-1)*241;
   x.fillStyle='#303b49';x.fillRect(px,py,size,size);if(img){const side=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,px,py,size,size)}else{txt('♫',px+size*.4,py+size*.6,featured?60:40,MUTED)}
   const textX=featured?px+size+40:px,width=featured?1010-textX:size,titleSize=featured?36:25,artistSize=featured?28:22;
-  const titleRows=lines(r.title||(lang==='ja'?'タイトル未設定':'Untitled'),width,titleSize,featured?3:2),artistRows=lines(r.artist||(lang==='ja'?'アーティスト不明':'Unknown Artist'),width,artistSize,featured?3:(score?2:3));
+  const titleRows=lines(r.title||'Untitled',width,titleSize,featured?3:2),artistRows=lines(r.artist||'Unknown Artist',width,artistSize,featured?3:(score?2:3));
   const blockHeight=titleRows.length*(titleSize+6)+12+artistRows.length*(artistSize+6)+(score?80:0);
   const titleY=featured?py+(size-blockHeight)/2+titleSize:1047;
   const titleEnd=drawLines(titleRows,textX,titleY,titleSize),artistY=titleEnd+titleSize+12,artistEnd=drawLines(artistRows,textX,artistY,artistSize,MUTED);
   let scoreY=null;if(score){scoreY=featured?artistEnd+26:1172;const starSize=featured?34:25;stars(row.score,textX,scoreY,starSize);if(featured)txt(row.score.toFixed(1)+'/5',textX,scoreY+65,28);else txt(row.score.toFixed(1)+'/5',textX+starSize*5+8,scoreY+23,23)}
   trace.cards.push({entryId:r.entryId,x:px,y:py,size,textX,width,titleY,titleEnd,artistY,artistEnd,scoreY});
  }
- if(!top.length){const message=lang==='ja'?'評価済み作品なし':'No rated albums';x.font='400 32px sans-serif';txt(message,(1080-x.measureText(message).width)/2,725,32,MUTED)}
+ if(!top.length){const message='No rated albums';x.font='400 32px sans-serif';txt(message,(1080-x.measureText(message).width)/2,725,32,MUTED)}
  rule(1235);x.font='400 39px "Josefin Sans"';const brandText='My Listening Archive',tw=x.measureText(brandText).width,bh=38,bw=bh*137.863/211.133,left=(1080-tw-bw-16)/2;txt(brandText,left,1300,39,FG,'"Josefin Sans"');x.drawImage(symbol,left+tw+16,1268,bw,bh);check();
  const blob=await new Promise((resolve,reject)=>{try{c.toBlob(b=>b?resolve(b):reject(Error('PNG encode returned null')),'image/png')}catch(e){reject(e)}});
  return {blob,file:new File([blob],`mla-${mode.toLowerCase()}-${model.range.start}.png`,{type:'image/png'}),trace};
  }finally{c.width=c.height=1}
 }
-globalThis.MLAReportsRenderer={VERSION:4,render,createResources,STAR_PATH};
+globalThis.MLAReportsRenderer={VERSION:5,render,createResources,STAR_PATH};
 })();
