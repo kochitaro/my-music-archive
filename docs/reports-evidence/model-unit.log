@@ -1,0 +1,15 @@
+✔ strict complete dates, real calendar, early years and leap years (1.762937ms)
+✔ Monday-Sunday, year transition, month ends, DST-independent days (0.595775ms)
+✔ past/current periods, future rejection, direct month and navigation (5.12011ms)
+✔ record counts, normalized artists, null vs zero, ties, duplicate works and boundaries (15.530016ms)
+✔ maximum 3/5 rows, competition ranks and Others use votes, not albums (1.204238ms)
+✔ empty, unrated-only and absent categories, including in-period future dates (0.507369ms)
+✔ shared settings are strict booleans with safe defaults (0.423356ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34.722677

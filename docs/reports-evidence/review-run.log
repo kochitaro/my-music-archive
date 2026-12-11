@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "language": "ja",
+      "now": "2026-12-06",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": true
+    },
+    {
+      "language": "ja",
+      "now": "2026-12-07",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "ja",
+      "now": "2026-12-11",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "ja",
+      "width": 393,
+      "explanation": "鑑賞日が年月日まで登録された記録が対象です。Albumsは鑑賞記録件数です。",
+      "stickyHeaderAtScrolls": [
+        180,
+        476,
+        0
+      ],
+      "closeAtBottom": true,
+      "insightsPreserved": true,
+      "existingModalUnchanged": true
+    },
+    {
+      "language": "en",
+      "now": "2026-12-06",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": true
+    },
+    {
+      "language": "en",
+      "now": "2026-12-07",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "en",
+      "now": "2026-12-11",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "en",
+      "width": 1280,
+      "explanation": "Only complete listening dates are included. Albums counts listening records.",
+      "stickyHeaderAtScrolls": [
+        180,
+        633,
+        0
+      ],
+      "closeAtBottom": true,
+      "insightsPreserved": true,
+      "existingModalUnchanged": true
+    }
+  ],
+  "unchangedFromOriginalPR": {
+    "reports-model.js": "40ebe8f69e915eb4ce0e31b02c194a09e429b77daec8866f98406ac6d4281ad7",
+    "reports-renderer.js": "2a784e7bb44ba4304eb5cb134e59c057c4243000496b63864b7321419eda227d",
+    "docs/reports-evidence/weekly-candidate.png": "a418c5df2e9f5d063ddacf1de281d281a0c579138acd0070cb15938ef5590e9c",
+    "docs/reports-evidence/monthly-candidate.png": "0668e2033f8ab55e97f2b57515edfa7457e156902b74176d3ddf88c091ee2ff7"
+  },
+  "pageErrors": [],
+  "unexpectedExternalRequests": [],
+  "realDeviceAcceptance": false
+}

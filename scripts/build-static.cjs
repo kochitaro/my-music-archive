@@ -6,6 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'dist');
 const core = [
+  'reports-model.js', 'reports-renderer.js', 'reports.js', 'reports.css',
   'index.html', 'analytics.js', 'insights.css', 'archive-toolbar.css',
   'brand.css', 'B-4.svg', 'josefin-sans.woff2', 'JosefinSans-OFL.txt', 'og-image.png',
   'apple-touch-icon.png', 'icon-192.png',
