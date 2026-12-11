@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/reports-rework';OUT.mkdir(parents=True,exist_ok=True)
+OUT=ROOT/'docs/reports-final-addition';OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com'
 results=[];errors=[];blocked=[]
 
@@ -40,11 +40,11 @@ with sync_playwright() as pw:
    assert p.evaluate('(label)=>drawnText.includes(label)',label)==expected
    p.locator('.report-close').click()
    results.append({'language':language,'now':now,'period':'2026-11-30 / 2026-12-06','ongoingInUIAndPNG':expected})
-  p.locator('#insights-screen').click();p.locator('#monthly-report').scroll_into_view_if_needed();insights=p.locator('#listening-insights').inner_html();y=p.evaluate('scrollY')
+  p.locator('#archive-screen').click();p.locator('#monthly-report').scroll_into_view_if_needed();insights=p.locator('#listening-insights').inner_html();y=p.evaluate('scrollY')
   p.locator('#monthly-report').click();p.wait_for_function("!document.querySelector('.report-preview').hidden")
   explanation='removed per final UI approval'
   assert p.locator('.report-details').count()==0
-  p.locator('.report-export').evaluate('(e)=>e.open=true')
+  assert p.locator('.report-preview').is_visible()
   heading=p.locator('.report-heading');initial=heading.bounding_box();scrolls=[]
   for target in [180,100000,0]:
    p.locator('.report-dialog').evaluate('(e,y)=>e.scrollTop=y',target)

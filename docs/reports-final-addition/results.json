@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "groups": [
+    "ja: existing Insights exact DOM, Archive-only card, both direct entries, all rows vs top5, mode/settings/persistence",
+    "en: existing Insights exact DOM, Archive-only card, both direct entries, all rows vs top5, mode/settings/persistence",
+    "count0: natural PNG layout and score toggle",
+    "count1: natural PNG layout and score toggle",
+    "count2: natural PNG layout and score toggle",
+    "count3: natural PNG layout and score toggle",
+    "count4: natural PNG layout and score toggle",
+    "count5: natural PNG layout and score toggle",
+    "count6: natural PNG layout and score toggle",
+    "unrated: natural PNG layout and score toggle",
+    "long: natural PNG layout and score toggle",
+    "caa: natural PNG layout and score toggle",
+    "240 records remain in score order, scrollable, visible thumbnail canvases bounded",
+    "spinner, stale result discard, fixed icons, six share outcomes preserve activation and File, long press fallback",
+    "formal-origin mocked analytics positive control: no report events added"
+  ],
+  "scope": "Chromium mobile-size/desktop mocks; not iPhone Safari/WebKit or Android device acceptance",
+  "protected": {
+    "terms.html": "52da3b840a50b13001ff59caba36aef63d83ba016a7369ae42c8eb1e2bd3bc0e",
+    "reports-model.js": "e081e7194811162e894e1e8735e0f585510918416d44e1d3ebffbc03d5128c69",
+    "privacy.html": "ad4031d65ae565b2f7e985941e046ec56beab9243288a4ff64218a3629a0726d",
+    "analytics.js": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351",
+    "legal.js": "2ee1e416b7c9c29fa94500a9abdb855957a586cac1dc61943baaf62ba9612263",
+    "legal.css": "71334a1fcf0168862f354e0693105b2daf3539c4a7dd38235227212bfc04fffe",
+    "insights.js": "aa0e5e30f967de2108523979b67ff6dc9a8a3a1930975f4fb35ac19271695c9f",
+    "insights.css": "3171b90993b3cf592236d070cc1a20e0828fb1bf7319e7185ab3e4a9eadb4832",
+    "archive-store.js": "45f19eda2e5edd14f00773ccef907fa9ef075f5f828f447f6a351a9eac182a53",
+    "photo-store.js": "056540967b08458cf412f17eecfdeaf9311be9830bd3f8505e416d9f8e662e26",
+    "photo-lifecycle.js": "5a9ef407b6eec5e162647a0fe67ffb247de0be927446efb1413c783b68af687b",
+    "recovery-export.js": "47f9070d4df0bd635a500242eb740480097f33c534118d00d99967afe742aebd",
+    "brand.css": "86f8e98edc71ede772875c911a73934fe4f8941c6307e0860e42609070647706",
+    "B-4.svg": "c89671eb21f1956b98860fb0dafa453c0f3b6fcbcaa5ecb93a3ced452f46d7e3",
+    "josefin-sans.woff2": "8dc6f07227fe5b2270410e95571062222a37bb5a732f32568b071cea532550a1"
+  },
+  "pageErrors": [],
+  "unexpectedExternalRequests": [],
+  "CAARequestsMocked": true,
+  "collectorMocked": true
+}

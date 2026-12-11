@@ -5,14 +5,80 @@ const STAR_PATH='M12 2.5 14.94 8.47 21.53 9.43 16.77 14.07 17.89 20.63 12 17.53 
 
 const segments=s=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s)].map(x=>x.segment):Array.from(s);
 async function loadSafe(src,signal,timeout=6000){return new Promise(resolve=>{const img=new Image();let settled=false;const done=result=>{if(settled)return;settled=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);img.onload=img.onerror=null;if(!result)img.removeAttribute('src');resolve(result)};const abort=()=>done(null),timer=setTimeout(abort,timeout);if(signal?.aborted){abort();return}signal?.addEventListener('abort',abort,{once:true});if(/^https?:/i.test(src)){img.crossOrigin='anonymous';img.referrerPolicy='no-referrer'}img.onload=()=>done(img);img.onerror=abort;img.src=src})}
-function createResources(){const cache=new Map();return {async image(src,signal,external=true){if(!external&&/^https?:/i.test(src))return null;if(cache.has(src))return cache.get(src);const img=await loadSafe(src,signal);if(signal?.aborted)return null;if(cache.size>=10){const first=cache.keys().next().value;cache.get(first)?.removeAttribute('src');cache.delete(first)}cache.set(src,img);return img},dispose(){for(const img of cache.values())img?.removeAttribute('src');cache.clear()}}}
+function createResources(){
+ const SOURCE_LIMIT=10,SOURCE_BYTES=16*1024*1024,THUMB_LIMIT=24,THUMB_SIZE=168,LIMIT=2;
+ const sources=new Map(),thumbs=new Map(),jobs=new Map(),active=new Set();
+ let sourceBytes=0,thumbBytes=0,sequence=0,pumpTimer=0,disposed=false,peak=0;
+ const touch=(map,key)=>{const value=map.get(key);map.delete(key);map.set(key,value);return value};
+ function remember(map,key,value,bytes,limit,budget){
+  if(map.has(key)){const old=map.get(key);if(map===sources)sourceBytes-=old.bytes;else thumbBytes-=old.bytes;map.delete(key)}
+  map.set(key,{value,bytes});if(map===sources)sourceBytes+=bytes;else thumbBytes+=bytes;
+  while(map.size>limit||(map===sources?sourceBytes:thumbBytes)>budget){const first=map.keys().next().value,old=map.get(first);map.delete(first);if(map===sources)sourceBytes-=old.bytes;else thumbBytes-=old.bytes}
+  // Dropping a cache reference must never invalidate an Image held by another consumer.
+ }
+ function thumbnail(src,img,refresh=false){
+  if(refresh&&thumbs.has(src)){thumbBytes-=thumbs.get(src).bytes;thumbs.delete(src)}
+  if(thumbs.has(src))return touch(thumbs,src).value;
+  if(disposed)return null;
+  let value=null,bytes=0;
+  if(img){const c=document.createElement('canvas');c.width=c.height=THUMB_SIZE;const side=Math.min(img.naturalWidth,img.naturalHeight);try{c.getContext('2d').drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,THUMB_SIZE,THUMB_SIZE);value=c;bytes=THUMB_SIZE*THUMB_SIZE*4}catch{c.width=c.height=1}}
+  remember(thumbs,src,value,bytes,THUMB_LIMIT,THUMB_LIMIT*THUMB_SIZE*THUMB_SIZE*4);return value;
+ }
+ function peek(src){
+  if(thumbs.has(src)){if(sources.has(src))touch(sources,src);return {image:touch(thumbs,src).value}}
+  if(sources.has(src))return {image:thumbnail(src,touch(sources,src).value)};
+  return undefined;
+ }
+ const priority=job=>Math.max(-1,...[...job.users].map(user=>user.priority));
+ function later(){if(disposed||pumpTimer)return;pumpTimer=setTimeout(()=>{pumpTimer=0;pump()},0)}
+ function stop(job,requeue=false){
+  ++job.attempt;active.delete(job);job.controller?.abort();job.controller=null;
+  if(requeue&&job.users.size){job.state='queued'}else{job.state='done';if(jobs.get(job.src)===job)jobs.delete(job.src)}
+ }
+ function completeUser(user,value){if(user.done)return;user.done=true;user.signal?.removeEventListener('abort',user.abort);user.job?.users.delete(user);user.resolve(value)}
+ function start(job){
+  job.state='running';const attempt=++job.attempt;job.controller=new AbortController();active.add(job);peak=Math.max(peak,active.size);
+  loadSafe(job.src,job.controller.signal).then(img=>{
+   if(disposed||job.attempt!==attempt)return;
+   active.delete(job);jobs.delete(job.src);job.state='done';
+   const bytes=img?img.naturalWidth*img.naturalHeight*4:0;remember(sources,job.src,img,bytes,SOURCE_LIMIT,SOURCE_BYTES);thumbnail(job.src,img,true);
+   for(const user of [...job.users])completeUser(user,img);later();
+  });
+ }
+ function pump(){
+  if(disposed)return;
+  const queued=()=>[...jobs.values()].filter(job=>job.state==='queued'&&job.users.size).sort((a,b)=>priority(b)-priority(a)||a.order-b.order);
+  let queue=queued();
+  // A visible/PNG consumer can preempt a prefetch-only request. Keep its leases queued.
+  while(queue.length){const urgent=priority(queue[0]);if(queue.filter(job=>priority(job)===urgent).length<=LIMIT-active.size)break;const victim=[...active].filter(job=>priority(job)<urgent).sort((a,b)=>priority(a)-priority(b))[0];if(!victim)break;stop(victim,true);queue=queued()}
+  // Reserve capacity for an arriving visible consumer; at most one prefetch in flight.
+  const low=[...active].filter(job=>priority(job)<=0);while(low.length>1)stop(low.pop(),true);
+  for(const job of queued()){
+   if(active.size>=LIMIT)break;
+   if(priority(job)<=0&&[...active].some(running=>priority(running)<=0))continue;
+   start(job);
+  }
+ }
+ function acquire(src,signal,external=true,requestedPriority=3){
+  if(disposed||signal?.aborted||(!external&&/^https?:/i.test(src)))return {promise:Promise.resolve(null),release(){},setPriority(){}};
+  if(sources.has(src))return {promise:Promise.resolve(touch(sources,src).value),release(){},setPriority(){}};
+  let job=jobs.get(src);if(!job){job={src,users:new Set(),state:'queued',controller:null,attempt:0,order:sequence++};jobs.set(src,job)}
+  let resolve;const promise=new Promise(done=>resolve=done),user={job,resolve,signal,priority:requestedPriority,done:false,abort:null};
+  const release=()=>{if(user.done)return;completeUser(user,null);if(!job.users.size)stop(job);later()};user.abort=release;job.users.add(user);signal?.addEventListener('abort',release,{once:true});later();
+  return {promise,release,setPriority(value){if(user.done)return;user.priority=value;later()}};
+ }
+ const api={acquire,image(src,signal,external=true,requestedPriority=3){return api.acquire(src,signal,external,requestedPriority).promise},peek,thumbnail,
+  stats(){return {active:active.size,peakActive:peak,pending:jobs.size,decodedCount:sources.size,decodedBytes:sourceBytes,thumbnailCount:thumbs.size,thumbnailBytes:thumbBytes,concurrencyLimit:LIMIT,decodedLimit:SOURCE_LIMIT,decodedByteLimit:SOURCE_BYTES,thumbnailLimit:THUMB_LIMIT}},
+  dispose(){if(disposed)return;disposed=true;clearTimeout(pumpTimer);for(const job of [...jobs.values()]){stop(job);for(const user of [...job.users])completeUser(user,null)}jobs.clear();sources.clear();thumbs.clear();sourceBytes=thumbBytes=0}
+ };return api;
+}
 
 let brandPromise;
 async function brand(){if(!brandPromise)brandPromise=(async()=>{const font=new FontFace('Josefin Sans','url(josefin-sans.woff2)',{weight:'400'});await font.load();document.fonts.add(font);await document.fonts.load('400 39px "Josefin Sans"');await document.fonts.ready;const img=await loadSafe('B-4.svg');if(!img)throw Error('Official B-4 unavailable');return img})();return brandPromise.catch(error=>{brandPromise=null;throw error})}
 async function render({model,lang='ja',score=true,resources,signal,external=true}){
  const mode=model.range.mode==='monthly'?'Monthly':'Weekly',symbol=await brand(),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  const check=()=>{if(signal?.aborted)throw new DOMException('Aborted','AbortError')};check();
- const trace={cards:[],imageSize:[1080,1350]},artworks=[];
+ const trace={cards:[],imageSize:[1080,1350]};
  try{
  x.fillStyle=BG;x.fillRect(0,0,1080,1350);
  const txt=(s,px,py,size=26,color=FG,family='sans-serif')=>{x.font=`400 ${size}px ${family}`;x.fillStyle=color;x.fillText(s,px,py)};
@@ -25,7 +91,7 @@ async function render({model,lang='ja',score=true,resources,signal,external=true
  txt('Top Albums',70,330,32);
  const top=model.top.slice(0,5),solo=top.length===1;
  for(const [i,row] of top.entries()){
-  check();const r=row.record;let src=r.photo;if(!src&&external&&r.id)src='https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250';const img=src?await resources.image(src,signal,external):null;check();artworks.push(img);
+  check();const r=row.record;let src=r.photo;if(!src&&external&&r.id)src='https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250';const img=src?await resources.image(src,signal,external):null;check();if(src)resources.thumbnail(src,img);
   const featured=i===0,n=top.length-1,size=featured?(solo?470:390):217,py=featured?(solo?460:362):796,px=featured?70:70+(940-(n*217+(n-1)*24))/2+(i-1)*241;
   x.fillStyle='#303b49';x.fillRect(px,py,size,size);if(img){const side=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,px,py,size,size)}else{txt('♫',px+size*.4,py+size*.6,featured?60:40,MUTED)}
   const textX=featured?px+size+40:px,width=featured?1010-textX:size,titleSize=featured?36:25,artistSize=featured?28:22;
@@ -39,8 +105,8 @@ async function render({model,lang='ja',score=true,resources,signal,external=true
  if(!top.length){const message=lang==='ja'?'評価済み作品なし':'No rated albums';x.font='400 32px sans-serif';txt(message,(1080-x.measureText(message).width)/2,725,32,MUTED)}
  rule(1235);x.font='400 39px "Josefin Sans"';const brandText='My Listening Archive',tw=x.measureText(brandText).width,bh=38,bw=bh*137.863/211.133,left=(1080-tw-bw-16)/2;txt(brandText,left,1300,39,FG,'"Josefin Sans"');x.drawImage(symbol,left+tw+16,1268,bw,bh);check();
  const blob=await new Promise((resolve,reject)=>{try{c.toBlob(b=>b?resolve(b):reject(Error('PNG encode returned null')),'image/png')}catch(e){reject(e)}});
- return {blob,file:new File([blob],`mla-${mode.toLowerCase()}-${model.range.start}.png`,{type:'image/png'}),trace,artworks};
+ return {blob,file:new File([blob],`mla-${mode.toLowerCase()}-${model.range.start}.png`,{type:'image/png'}),trace};
  }finally{c.width=c.height=1}
 }
-globalThis.MLAReportsRenderer={VERSION:3,render,createResources,STAR_PATH};
+globalThis.MLAReportsRenderer={VERSION:4,render,createResources,STAR_PATH};
 })();
