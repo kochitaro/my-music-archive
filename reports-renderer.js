@@ -27,9 +27,9 @@ async function render({model,lang='ja',score=true,labels=true,resources,signal,e
  txt(mode+' Listening Report',70,106,50);txt(model.range.start+' — '+model.range.last,70,155,27,MUTED);if(model.range.ongoing)txt(lang==='ja'?'集計途中':'In progress',800,155,25,BLUE);rule(193);
  for(const [px,n,label] of [[70,model.total,'Albums'],[570,model.artists,'Artists']]){txt(String(n),px,302,94);const offset=x.measureText(String(n)).width;txt(label,px+offset+24,300,32,MUTED)}
  txt('Top Albums',70,385,32);
- const ratings=[];
+ const ratings=[],artworks=[];
  const count=monthly?5:3,gap=monthly?18:26,w=(940-gap*(count-1))/count;
- for(const [i,row] of model.top.entries()){const r=row.record,px=70+i*(w+gap),py=420;let src=r.photo;if(!src&&external&&r.id)src='https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250';check();const img=src?await resources.image(src,signal,external):null;check();
+ for(const [i,row] of model.top.entries()){const r=row.record,px=70+i*(w+gap),py=420;let src=r.photo;if(!src&&external&&r.id)src='https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250';check();const img=src?await resources.image(src,signal,external):null;check();artworks.push(img);
   x.fillStyle='#303b49';x.fillRect(px,py,w,w);if(img){const side=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,px,py,w,w)}else{txt('♫',px+w*.4,py+w*.6,40,MUTED)}
 
   const titleY=py+w+34,titleSize=monthly?25:29,titleLines=monthly?(score?3:4):2;
@@ -51,12 +51,12 @@ async function render({model,lang='ja',score=true,labels=true,resources,signal,e
  if(!total)txt(lang==='ja'?'データなし':'No data',70,graphTop+150,24,MUTED);
  if(labels){const rows=model.labels,max=rows[0]?.count||1;for(const [i,r] of rows.entries()){const yy=graphTop+69+i*48;x.font='400 22px sans-serif';const long=x.measureText(r.name).width>392;wrap(r.name,570,yy,392,long?18:22,long?2:1,FG,true);txt(String(r.count),985,yy,22,MUTED);x.fillStyle=BLUE;x.fillRect(570,yy+(long?30:9),440*r.count/max,long?4:8)}if(!rows.length)txt(lang==='ja'?'データなし':'No data',570,graphTop+150,24,MUTED)}
  rule(1220);x.font='400 39px "Josefin Sans"';const brandText='My Listening Archive',tw=x.measureText(brandText).width,bh=38,bw=bh*137.863/211.133,left=(1080-tw-bw-16)/2;
- txt(brandText,left,1283,39,FG,'"Josefin Sans"');x.drawImage(symbol,left+tw+16,1251,bw,bh);x.font='400 23px sans-serif';const domain='mylisteningarchive.com';txt(domain,(1080-x.measureText(domain).width)/2,1323,23,MUTED);check();
+ txt(brandText,left,1283,39,FG,'"Josefin Sans"');x.drawImage(symbol,left+tw+16,1251,bw,bh);check();
 
  const blob=await new Promise((resolve,reject)=>{try{c.toBlob(b=>b?resolve(b):reject(Error('PNG encode returned null')),'image/png')}catch(e){reject(e)}});
  const file=new File([blob],`mla-${mode.toLowerCase()}-${model.range.start}.png`,{type:'image/png'});
- return {blob,file,trace};
+ return {blob,file,trace,artworks};
  }finally{c.width=c.height=1}
 }
-globalThis.MLAReportsRenderer={VERSION:1,render,createResources,STAR_PATH};
+globalThis.MLAReportsRenderer={VERSION:2,render,createResources,STAR_PATH};
 })();

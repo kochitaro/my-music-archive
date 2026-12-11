@@ -1,0 +1,202 @@
+{
+  "pixels": [
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    }
+  ],
+  "groups": [
+    "ja weekly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "ja monthly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "en weekly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "en monthly: settings, same model/ranking/File, only PNG domain pixels removed"
+  ]
+}

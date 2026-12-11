@@ -38,24 +38,24 @@ with sync_playwright() as pw:
    label='集計途中' if language=='ja' else 'In progress'
    assert (label in p.locator('.report-period-text').inner_text())==expected
    assert p.evaluate('(label)=>drawnText.includes(label)',label)==expected
-   p.locator('.report-heading button').click()
+   p.locator('.report-close').click()
    results.append({'language':language,'now':now,'period':'2026-11-30 / 2026-12-06','ongoingInUIAndPNG':expected})
   p.locator('#insights-screen').click();insights=p.locator('#listening-insights').inner_html();y=p.evaluate('scrollY')
   p.locator('#monthly-report').click();p.wait_for_function("!document.querySelector('.report-preview').hidden")
-  explanation=p.locator('.report-body > .report-note').nth(1).inner_text()
-  assert explanation==('鑑賞日が年月日まで登録された記録が対象です。Albumsは鑑賞記録件数です。' if language=='ja' else 'Only complete listening dates are included. Albums counts listening records.')
-  p.locator('.report-details').evaluate('(e)=>e.open=true')
+  explanation='removed per final UI approval'
+  assert p.locator('.report-details').count()==0
+  p.locator('.report-export').evaluate('(e)=>e.open=true')
   heading=p.locator('.report-heading');initial=heading.bounding_box();scrolls=[]
   for target in [180,100000,0]:
    p.locator('.report-dialog').evaluate('(e,y)=>e.scrollTop=y',target)
    actual=heading.bounding_box();assert abs(actual['y']-initial['y'])<1
-   hit=p.locator('.report-heading button').evaluate("e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
+   hit=p.locator('.report-close').evaluate("e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}")
    assert hit
    scrolls.append(p.locator('.report-dialog').evaluate('(e)=>e.scrollTop'))
   assert scrolls[0]>0 and scrolls[1]>scrolls[0] and scrolls[2]==0
   p.locator('.report-dialog').evaluate('(e)=>e.scrollTop=e.scrollHeight')
   p.screenshot(path=str(OUT/f'review-sticky-{language}.png'))
-  p.locator('.report-heading button').click();assert not p.locator('.report-modal').count()
+  p.locator('.report-close').click();assert not p.locator('.report-modal').count()
   assert p.locator('#listening-insights').inner_html()==insights and abs(p.evaluate('scrollY')-y)<1
   assert p.evaluate("getComputedStyle(document.querySelector('#modal .dialog')).paddingTop")=='18px'
   assert p.evaluate("getComputedStyle(document.querySelector('#modal .dialog > .row')).position")=='static'
@@ -66,7 +66,7 @@ with sync_playwright() as pw:
 assert not errors and not blocked,(errors,blocked)
 unchanged={}
 import subprocess
-for name in ['reports-model.js','reports-renderer.js','docs/reports-evidence/weekly-candidate.png','docs/reports-evidence/monthly-candidate.png']:
+for name in ['reports-model.js']:
  data=(ROOT/name).read_bytes();old=subprocess.check_output(['git','show','df10eba:'+name],cwd=ROOT)
  assert data==old,name
  unchanged[name]=hashlib.sha256(data).hexdigest()
