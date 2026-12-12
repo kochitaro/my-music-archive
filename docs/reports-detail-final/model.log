@@ -1,0 +1,21 @@
+✔ strict complete dates, real calendar, early years and leap years (1.524871ms)
+✔ Monday-Sunday, year transition, month ends, DST-independent days (3.341981ms)
+✔ past/current periods, future rejection, direct month and navigation (1.388037ms)
+✔ all records, stable existing ranking, unrated last, zero rated and duplicate records (1.312558ms)
+✔ Weekly and Monthly PNGs have at most five rated records, viewing is unlimited (2.907914ms)
+✔ zero to five, unrated only, insufficient scored entries and missing complete dates (0.705865ms)
+✔ score preference survives removal of legacy Top Labels setting without archive migration (0.276116ms)
+✔ optional release filter uses stored partial release date and preserves ranking/count definitions (8.545396ms)
+✔ release year comes from Monday/month start, including both year boundaries (0.448321ms)
+✔ release preference is optional v1 field; old score choice and key are preserved (0.372356ms)
+✔ local calendar period and release year do not depend on timezone parsing (223.968788ms)
+✔ yearly periods cover complete calendar years, leap day, navigation and future exclusion (0.408225ms)
+✔ yearly ranking is global and top10, complete dates only, filter before all statistics (14.413952ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.738384

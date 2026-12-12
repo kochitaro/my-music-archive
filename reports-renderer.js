@@ -83,13 +83,37 @@ async function render({model,score=true,resources,signal,external=true}){
  x.fillStyle=BG;x.fillRect(0,0,1080,c.height);
  const txt=(s,px,py,size=26,color=FG,family='sans-serif')=>{x.font=`400 ${size}px ${family}`;x.fillStyle=color;x.fillText(s,px,py)};
  function lines(value,width,size,max){x.font=`400 ${size}px sans-serif`;const chars=segments(String(value)),rows=[];while(chars.length&&rows.length<max){let row=[];while(chars.length&&x.measureText(row.join('')+chars[0]).width<=width)row.push(chars.shift());if(!row.length)row.push(chars.shift());if(chars.length&&rows.length<max-1&&/[A-Za-z]/.test(chars[0])&&/[A-Za-z]$/.test(row.join(''))){const last=row.lastIndexOf(' ');if(last>0){chars.unshift(...row.splice(last+1));row.pop()}}if(rows.length===max-1&&chars.length){while(row.length&&x.measureText(row.join('')+'…').width>width)row.pop();row.push('…')}rows.push(row.join('').trimEnd());while(chars[0]===' ')chars.shift()}return rows}
+ // AOTY-only wrapping: keep closing marks off new lines and avoid a one-character tail.
+ function aotyLines(value,width,size,max){
+  x.font=`400 ${size}px sans-serif`;const chars=segments(String(value)),rows=[];
+  const noStart=/^[、。，．・：；？！ー〜～…‥ゝゞ々ヽヾぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ)\]）］｝〕〉》」』】〙〗’”｠»,.;:!?]/u,noEnd=/^[([{（［｛〔〈《「『【〘〖‘“｟«]/u,latin=/[A-Za-z0-9]/;
+  const fits=row=>x.measureText(row.join('')).width<=width;
+  while(chars.length&&rows.length<max){
+   while(chars[0]===' ')chars.shift();if(!chars.length)break;
+   let row=[];while(chars.length&&fits([...row,chars[0]]))row.push(chars.shift());if(!row.length)row.push(chars.shift());
+   if(chars.length&&rows.length<max-1){
+    if(latin.test(chars[0])&&latin.test(row.at(-1))){const last=row.lastIndexOf(' ');if(last>0){chars.unshift(...row.splice(last+1));row.pop()}}
+    while(row.length>1&&(noStart.test(chars[0])||noEnd.test(row.at(-1))))chars.unshift(row.pop());
+    const tail=chars.filter(c=>c!==' ');
+    if(tail.length===1&&row.length>1){
+     const space=row.lastIndexOf(' '),word=space>0?row.slice(space+1):[];
+     if(latin.test(tail[0])&&word.length&&fits([...word,' ',...tail])){row=row.slice(0,space);chars.splice(0,chars.length,...word,' ',...tail)}
+     else if(!latin.test(tail[0])||space<0){chars.unshift(row.pop());while(row.length>1&&noStart.test(chars[0]))chars.unshift(row.pop())}
+    }
+   }
+   if(rows.length===max-1&&chars.length){while(row.length&&(!fits([...row,'…'])||noEnd.test(row.at(-1))))row.pop();row.push('…')}
+   rows.push(row.join('').trimEnd());
+  }
+  return rows;
+ }
+ const aotyDraw=(rows,px,py,size,color,leading)=>rows.forEach((text,i)=>txt(text,px,py+i*(size+leading),size,color));
  const drawLines=(rows,px,py,size,color=FG)=>{rows.forEach((text,i)=>txt(text,px,py+i*(size+6),size,color));return py+(rows.length-1)*(size+6)};
  const rule=y=>{x.strokeStyle='#414d5d';x.lineWidth=1.5;x.beginPath();x.moveTo(yearly?48:70,y);x.lineTo(yearly?1032:1010,y);x.stroke()};
  function stars(value,px,py,size){for(let k=0;k<5;k++){x.save();x.translate(px+k*size,py);x.scale(size/24,size/24);const path=new Path2D(STAR_PATH);x.fillStyle='#596675';x.fill(path);x.save();x.beginPath();x.rect(0,0,24*Math.max(0,Math.min(1,value-k)),24);x.clip();x.fillStyle=value>=4.3?'#E08AA1':'#e9bc78';x.fill(path);x.restore();x.restore()}}
  if(yearly){
-  txt('AOTY '+model.releaseYear,48,96,76);
-  if(trace.summaryVisible){rule(118);for(const [px,count,label] of [[48,model.total,'Albums'],[560,model.artists,'Artists']]){txt(String(count),px,164,54);const width=x.measureText(String(count)).width;txt(label,px+width+18,162,26,MUTED)}}
-  txt(model.topTitle,48,trace.summaryVisible?208:128,32);
+  txt('AOTY '+model.releaseYear,48,100,76);
+  if(trace.summaryVisible){rule(130);for(const [px,count,label] of [[48,model.total,'Albums'],[560,model.artists,'Artists']]){txt(String(count),px,180,54);const width=x.measureText(String(count)).width;txt(label,px+width+18,178,26,MUTED)}}
+  txt(model.topTitle,48,trace.summaryVisible?232:154,32);
  }else{
   txt(mode+' Listening Report',70,96,48);txt(model.range.start+' — '+model.range.last,70,146,27,MUTED);if(model.range.ongoing)txt('In Progress',800,146,25,'#97C4CE');rule(179);
   for(const [px,count,label] of [[70,model.total,'Albums'],[570,model.artists,'Artists']]){txt(String(count),px,272,76);const width=x.measureText(String(count)).width;txt(label,px+width+20,270,30,MUTED)}
@@ -98,22 +122,22 @@ async function render({model,score=true,resources,signal,external=true}){
  const top=model.top.slice(0,yearly?10:5),solo=top.length===1;
  const aoty=[];
  if(yearly&&top.length){
-  const rowCount=top.length>6?3:top.length>3?2:1,filtered=model.releaseOnly;let artTop=filtered?174:254;
+  const rowCount=top.length>6?3:top.length>3?2:1,filtered=model.releaseOnly;let artTop=filtered?212:292;
   for(let group=0;group<rowCount;group++){
    const begin=[0,3,6][group],count=Math.min([3,3,4][group],top.length-begin);
    const sizes=group===0?(solo?[filtered?520:470]:rowCount===1?(filtered?[340,312,312]:[332,304,304]):rowCount===2?(filtered?[340,312,312]:[320,296,296]):(filtered?[312,288,288]:[280,256,256])):Array(count).fill(group===1?(rowCount===2?(filtered?280:256):(filtered?240:216)):(filtered?212:192));
    const maxSize=Math.max(...sizes.slice(0,count)),size=sizes[0],gap=group===0?(count>1?(984-sizes.slice(0,count).reduce((a,b)=>a+b,0))/(count-1):0):(984-size*(group===1?3:4))/(group===1?2:3),cards=[];
    for(let index=0;index<count;index++){
     const i=begin+index,r=top[i].record,size=sizes[index],px=group===0?48+sizes.slice(0,index).reduce((a,b)=>a+b,0)+index*gap:(1080-count*size-(count-1)*gap)/2+index*(size+gap),py=artTop+maxSize-size;
-    const titleSize=[26,24,23][group],artistSize=[23,22,21][group],titleRows=lines(r.title||'Untitled',size,titleSize,2),artistRows=lines(r.artist||'Unknown Artist',size,artistSize,titleRows.length===1?2:1);
-    const titleY=artTop+maxSize+titleSize+5,titleEnd=titleY+(titleRows.length-1)*(titleSize+6),artistY=titleEnd+artistSize+4,artistEnd=artistY+(artistRows.length-1)*(artistSize+6);
-    cards.push({entryId:r.entryId,x:px,y:py,size,textX:px,width:size,titleY,titleEnd,artistY,artistEnd,group,titleRows,artistRows,titleSize,artistSize,rank:top[i].rank,rankX:px,rankY:py-12,rankSize:group===0?32:24});
+    const titleSize=[26,24,23][group],artistSize=[23,22,21][group],titleRows=aotyLines(r.title||'Untitled',size,titleSize,2),artistRows=aotyLines(r.artist||'Unknown Artist',size,artistSize,titleRows.length===1?2:1);
+    const titleY=artTop+maxSize+titleSize+4,titleEnd=titleY+(titleRows.length-1)*(titleSize+2),artistY=titleEnd+artistSize+2,artistEnd=artistY+(artistRows.length-1)*(artistSize+3);
+    cards.push({entryId:r.entryId,x:px,y:py,size,textX:px,width:size,titleY,titleEnd,artistY,artistEnd,group,titleRows,artistRows,titleSize,artistSize,rank:i+1,rankingRank:top[i].rank,rankX:px,rankY:py-(group===0?12:6),rankSize:group===0?32:24});
    }
-   const artistEnd=Math.max(...cards.map(card=>card.artistEnd)),scoreY=score?artistEnd+14:null,starSize=group===0?22:20,infoBottom=score?scoreY+starSize+6:artistEnd+8;
+   const artistEnd=Math.max(...cards.map(card=>card.artistEnd)),scoreY=score?artistEnd+8:null,starSize=group===0?22:20,infoBottom=score?scoreY+starSize+5:artistEnd+8;
    for(const card of cards){card.scoreY=scoreY;card.starSize=starSize;aoty.push(card)}
-   if(group<rowCount-1){trace.rowRules.push({afterGroup:group,y:infoBottom+14});artTop=infoBottom+56}
+   if(group<rowCount-1){trace.rowRules.push({afterGroup:group,y:infoBottom+8});artTop=infoBottom+40}
    else{
-    const slack=Math.max(0,1428-infoBottom),offset=rowCount<3?slack/2:0,extra=rowCount===3?Math.min(32,slack/2):0;
+    const slack=Math.max(0,1398-infoBottom),offset=rowCount<3?slack/2:0,extra=rowCount===3?Math.min(32,slack/2):0;
     for(const card of aoty){const dy=offset+extra*card.group;for(const key of ['y','titleY','titleEnd','artistY','artistEnd','rankY'])card[key]+=dy;if(card.scoreY!==null)card.scoreY+=dy}
     for(const separator of trace.rowRules)separator.y+=offset+extra*separator.afterGroup;
    }
@@ -125,7 +149,7 @@ async function render({model,score=true,resources,signal,external=true}){
    const card=aoty[i],{x:px,y:py,size,titleRows,artistRows,titleY,artistY,titleSize,artistSize,scoreY,starSize}=card;
    txt(String(card.rank),card.rankX,card.rankY,card.rankSize,'#97C4CE');
    x.fillStyle='#303b49';x.fillRect(px,py,size,size);if(img){const side=Math.min(img.naturalWidth,img.naturalHeight);x.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,px,py,size,size)}else txt('♫',px+size*.4,py+size*.6,40,MUTED);
-   drawLines(titleRows,px,titleY,titleSize);drawLines(artistRows,px,artistY,artistSize,MUTED);
+   aotyDraw(titleRows,px,titleY,titleSize,FG,2);aotyDraw(artistRows,px,artistY,artistSize,MUTED,3);
    if(score){stars(row.score,px,scoreY,starSize);txt(row.score.toFixed(1)+'/5',px+starSize*5+8,scoreY+starSize,22)}
    trace.cards.push(card);
   }else{
@@ -142,10 +166,10 @@ async function render({model,score=true,resources,signal,external=true}){
  }
  if(!top.length){const message='No rated albums';x.font='400 32px sans-serif';txt(message,(1080-x.measureText(message).width)/2,yearly?810:725,32,MUTED)}
  if(yearly)for(const separator of trace.rowRules){x.strokeStyle='#34414f';x.lineWidth=1;x.beginPath();x.moveTo(48,separator.y);x.lineTo(1032,separator.y);x.stroke()}
- rule(yearly?1440:1235);x.font='400 39px "Josefin Sans"';const brandText='My Listening Archive',tw=x.measureText(brandText).width,bh=38,bw=bh*137.863/211.133,left=(1080-tw-bw-16)/2;txt(brandText,left,yearly?1482:1300,39,FG,'"Josefin Sans"');x.drawImage(symbol,left+tw+16,yearly?1450:1268,bw,bh);check();
+ rule(yearly?1420:1235);x.font='400 39px "Josefin Sans"';const brandText='My Listening Archive',tw=x.measureText(brandText).width,bh=38,bw=bh*137.863/211.133,left=(1080-tw-bw-16)/2;txt(brandText,left,yearly?1468:1300,39,FG,'"Josefin Sans"');x.drawImage(symbol,left+tw+16,yearly?1436:1268,bw,bh);check();
  const blob=await new Promise((resolve,reject)=>{try{c.toBlob(b=>b?resolve(b):reject(Error('PNG encode returned null')),'image/png')}catch(e){reject(e)}});
  return {blob,file:new File([blob],`mla-${mode.toLowerCase()}-${model.range.start}.png`,{type:'image/png'}),trace};
  }finally{c.width=c.height=1}
 }
-globalThis.MLAReportsRenderer={VERSION:7,render,createResources,STAR_PATH};
+globalThis.MLAReportsRenderer={VERSION:8,render,createResources,STAR_PATH};
 })();

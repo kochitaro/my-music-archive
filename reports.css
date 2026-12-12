@@ -13,3 +13,5 @@
 .report-more{margin-top:20px;min-height:44px}.report-preview{display:block;width:min(100%,540px);height:auto;aspect-ratio:4/5;margin:0 auto 26px;background:#11151b;user-select:auto;-webkit-touch-callout:default}
 
 @media(max-width:540px){.report-modal{padding:8px}.report-dialog{max-height:96dvh}.report-body{padding:0 14px 14px}.report-heading{padding:10px 14px}.report-heading h2{font-size:18px}.report-entry{gap:8px}.report-entry>button,.report-modes>button{font-size:14px;padding-left:8px;padding-right:8px}.report-preferences{gap:14px}}
+
+.report-album[role=button]{cursor:pointer}.report-album[role=button]:focus-visible{outline:2px solid #97c4ce;outline-offset:3px}
