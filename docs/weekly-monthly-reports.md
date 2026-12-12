@@ -159,3 +159,7 @@ Yearly PNGだけ掲載連番1〜10とし、同点順・model競技順位は維�
 ## 17. Yearly PNGタイトル・ヘッダーの区別
 
 当年リリース絞り込みONはAOTY 20XXだけのヘッダーとし、Top Albums/Releases OnlyをPNGから削除。OFFはYearly Listening Report＋対象年とし、Albums/Artists/Top Albumsを維持する。ジャケット寸法・本文文字組み・禁則・フッター・閲覧UI・詳細連携・共有/データ基盤は維持。[今回の画像・限定比較・未確認事項](reports-yearly-header/REPORT.md)を現行のYearly PNGヘッダー仕様とする。
+
+## 18. Yearly・AOTYヘッダー余白
+
+Yearlyの年→線→数値→見出しの3つの余白を各10px拡大。上端20pxと段間計10pxを再配分し、寸法・文字組み・最下段・footerを維持した。AOTYには同じrule仕様の横線だけをy128へ追加し、ランキング位置は維持。[改修前後の実測値・比較画像・限定検証](reports-header-spacing/REPORT.md)を現行の余白仕様とし、運営者の実機確認を待つ。

@@ -12,8 +12,8 @@ class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
  def do_GET(self):
   requests.append(self.path);u=urlsplit(self.path)
-  if u.path=='/prime':body=b'<link rel="stylesheet" href="reports.css"><script src="reports-model.js"></script><script src="reports-renderer.js"></script><script src="reports.js"></script><link rel="stylesheet" href="reports.css?v=20261211-reports-07"><script src="reports-model.js?v=20261211-reports-07"></script><script src="reports-renderer.js?v=20261211-reports-08"></script><script src="reports-renderer.js?v=20261212-reports-09"></script><script src="reports.js?v=20261211-reports-08"></script>';kind='text/html'
-  elif (not u.query or (u.path in ['/reports.js','/reports-renderer.js'] and u.query=='v=20261211-reports-08') or (u.path=='/reports-renderer.js' and u.query=='v=20261212-reports-09') ) and u.path in ['/reports-model.js','/reports-renderer.js','/reports.js']:body=b'window.staleReportBundle=true;';kind='text/javascript'
+  if u.path=='/prime':body=b'<link rel="stylesheet" href="reports.css"><script src="reports-model.js"></script><script src="reports-renderer.js"></script><script src="reports.js"></script><link rel="stylesheet" href="reports.css?v=20261211-reports-07"><script src="reports-model.js?v=20261211-reports-07"></script><script src="reports-renderer.js?v=20261211-reports-08"></script><script src="reports-renderer.js?v=20261212-reports-09"></script><script src="reports-renderer.js?v=20261212-reports-10"></script><script src="reports.js?v=20261211-reports-08"></script>';kind='text/html'
+  elif (not u.query or (u.path in ['/reports.js','/reports-renderer.js'] and u.query=='v=20261211-reports-08') or (u.path=='/reports-renderer.js' and u.query in ['v=20261212-reports-09','v=20261212-reports-10']) ) and u.path in ['/reports-model.js','/reports-renderer.js','/reports.js']:body=b'window.staleReportBundle=true;';kind='text/javascript'
   elif (not u.query or u.query=='v=20261211-reports-07') and u.path=='/reports.css':body=b'.report-entry{display:none}';kind='text/css'
   else:return super().do_GET()
   self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Cache-Control','public,max-age=86400');self.end_headers();self.wfile.write(body)
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
  p.goto(base+'/prime');assert p.evaluate('staleReportBundle');p.goto(base+'/');p.evaluate('MLAReady')
  assert p.evaluate('typeof staleReportBundle')=='undefined'
  assert p.evaluate('[MLAReports.VERSION,MLAReportsModel.VERSION,MLAReportsRenderer.VERSION]')==[8,5,8]
- for name in ['reports.js','reports.css','reports-renderer.js']:assert '/'+name+'?v=20261212-reports-'+('10' if name=='reports-renderer.js' else '09') in requests
+ for name in ['reports.js','reports.css','reports-renderer.js']:assert '/'+name+'?v=20261212-reports-'+('11' if name=='reports-renderer.js' else '09') in requests
  assert '/reports-model.js?v=20261211-reports-07' in requests
  p.locator('#archive-screen').click();assert p.locator('#weekly-report').is_visible();p.locator('#weekly-report').click();p.wait_for_function("!document.querySelector('.report-preview').hidden")
  assert p.evaluate("getComputedStyle(document.querySelector('#listening-report-actions .report-entry')).display")=='flex'
