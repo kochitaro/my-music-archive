@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "period": "monthly",
+      "case": "300 records,6 keyboard visits,drag suppression",
+      "PNGRegenerations": 0,
+      "externalRequests": 0,
+      "roundTripMs": [
+        474.1,
+        273.1,
+        295.4,
+        308.1,
+        331.5,
+        340.9
+      ],
+      "stats": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 5,
+        "decodedBytes": 1280,
+        "thumbnailCount": 5,
+        "thumbnailBytes": 564480,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    },
+    {
+      "period": "weekly",
+      "case": "300 records,6 keyboard visits,drag suppression",
+      "PNGRegenerations": 0,
+      "externalRequests": 0,
+      "roundTripMs": [
+        342.8,
+        300.0,
+        316.1,
+        233.9,
+        247.7,
+        335.5
+      ],
+      "stats": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 5,
+        "decodedBytes": 1280,
+        "thumbnailCount": 5,
+        "thumbnailBytes": 564480,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedRequests": [],
+  "realDeviceAcceptance": false
+}

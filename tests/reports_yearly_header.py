@@ -1,12 +1,12 @@
-"""Common summary block and equal AOTY top row: synthetic geometry, pixel masks and unchanged UI."""
+"""Period detail expansion and equal Yearly top row: baseline pixels and summary invariants."""
 import asyncio,base64,io,json,mimetypes,subprocess
 from datetime import datetime,timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image,ImageChops
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-summary-design';OUT.mkdir(exist_ok=True)
-BASE='27e4db4cafaa4c323715d631c0fb6d3f02fffc36';ORIGIN='https://yearly-header.invalid'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-period-details';OUT.mkdir(exist_ok=True)
+BASE='e4675f917ac84d3dcd868f7a34ddfed815ae0901';ORIGIN='https://yearly-header.invalid'
 source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latestHeaderReport={model,snapshot,file:result.file,trace:result.trace};url=nextURL;prepared=result.file;')
 results=[];errors=[];external=[]
 def pixels(value):return Image.open(io.BytesIO(base64.b64decode(value['png']))).convert('RGB')
@@ -54,7 +54,7 @@ async def main():
   for mode in ['weekly','monthly']:
    for filtered in [False,True]:
     for score in [False,True]:
-     pair=await p.evaluate("""async({mode,filtered,score})=>{const range=MLAReportsModel.period(mode,'2026-12-01','2026-12-12'),model=MLAReportsModel.summarize(rows,range,{releaseOnly:filtered});return [await captureHeader(baselineHeaderRenderer,model,score),await captureHeader(currentHeaderRenderer,model,score)]}""",{'mode':mode,'filtered':filtered,'score':score});old,new=pair;before,after=pixels(old),pixels(new);same(before.crop((0,0,1080,180)),after.crop((0,0,1080,180)));same(before.crop((0,300,1080,1350)),after.crop((0,300,1080,1350)));assert old['trace']==new['trace'];check_summary(old,new,mode)
+     pair=await p.evaluate("""async({mode,filtered,score})=>{const range=MLAReportsModel.period(mode,'2026-12-01','2026-12-12'),model=MLAReportsModel.summarize(rows,range,{releaseOnly:filtered});return [await captureHeader(baselineHeaderRenderer,model,score),await captureHeader(currentHeaderRenderer,model,score)]}""",{'mode':mode,'filtered':filtered,'score':score});old,new=pair;before,after=pixels(old),pixels(new);same(before,after);assert old['trace']==new['trace'];check_summary(old,new,mode)
      if not filtered and score:
       (OUT/(mode+'-before.png')).write_bytes(base64.b64decode(old['png']));(OUT/(mode+'-after.png')).write_bytes(base64.b64decode(new['png']))
      results.append({'case':'Weekly/Monthly summary change; all other pixels identical','mode':mode,'filtered':filtered,'score':score,'before':{'drawn':old['drawn'],'rules':old['rules']},'after':{'drawn':new['drawn'],'rules':new['rules']}})
@@ -64,6 +64,7 @@ async def main():
      pair=await p.evaluate("""async({year,n,filtered,score})=>{const range=MLAReportsModel.period('yearly',year+'-12-01','2026-12-12'),model=MLAReportsModel.summarize(headerRows(year).slice(0,n),range,{releaseOnly:filtered});return [await captureHeader(baselineHeaderRenderer,model,score),await captureHeader(currentHeaderRenderer,model,score)]}""",{'year':year,'n':n,'filtered':filtered,'score':score})
      old,new=pair;oldpng,newpng=pixels(old),pixels(new);assert newpng.size==(1080,1512);same(oldpng.crop((0,1420,1080,1512)),newpng.crop((0,1420,1080,1512)))
      if filtered:
+      same(oldpng,newpng);assert old['trace']==new['trace']
       assert len([r for r in new['rules'] if r['x1']==r['x2']])==0
       assert [r['y'] for r in new['rules'] if r['width']==1.5]==[128,1420]
       top=new['trace']['cards'][:3]
@@ -71,7 +72,10 @@ async def main():
       for field in ['y','rankY','titleY','scoreY']:assert len({c[field] for c in top})<=1
       if len(top)==3:assert top[1]['x']-top[0]['x']-296==top[2]['x']-top[1]['x']-296==48
      else:
-      check_summary(old,new,'yearly');same(oldpng.crop((0,265,1080,1512)),newpng.crop((0,265,1080,1512)));assert old['trace']==new['trace']
+      check_summary(old,new,'yearly');same(oldpng.crop((0,0,1080,265)),newpng.crop((0,0,1080,265)))
+      top=new['trace']['cards'][:3];assert all(c['size']==264 and c['rankSize']==32 for c in top)
+      for field in ['y','rankY','titleY','scoreY']:assert len({c[field] for c in top})<=1
+      if len(top)==3:assert top[1]['x']-top[0]['x']-264==top[2]['x']-top[1]['x']-264==96
      texts=[d['text'] for d in new['drawn']];assert not any('In Progress' in t or ' — ' in t for t in texts)
      if filtered:assert 'AOTY '+str(year) in texts and not any('Top Albums' in t or 'Releases Only' in t for t in texts) and not any(t in texts for t in ['Albums','Artists','Yearly Listening Report'])
      else:assert all(t in texts for t in ['Yearly Listening Report',str(year),'Albums','Artists','Top Albums']) and not any('AOTY' in t for t in texts)
@@ -79,7 +83,7 @@ async def main():
      assert [r['rank'] for r in new['trace']['cards']]==list(range(1,n+1))
      for before,after in zip(old['trace']['cards'],new['trace']['cards']):
       for key in ['titleSize','artistSize','rank','rankingRank','starSize']:assert before[key]==after[key],key
-      if not filtered or after['group']>0:
+      if filtered or after['group']>0:
        for key in ['size','titleRows','artistRows']:assert before[key]==after[key],key
       if score:assert after['artistEnd']<after['scoreY']
      for line in new['trace']['rowRules']:
@@ -114,10 +118,12 @@ async def main():
    await p.locator('#report-release-only').uncheck();await ready(p);assert await p.locator('.report-metrics dd').all_text_contents()==['12','2'];assert await p.locator('.report-top-albums h3').inner_text()=='Top Albums';await p.locator('.report-close').click();results.append({'case':'unchanged UI, filter switch, stale sharing guard, preview/File equality, activation, cancellation, failure, scores and past year','language':lang,'width':width});await c.close()
   await b.close()
  assert not errors and not external,(errors,external)
- # The controller includes the Yearly detail bridge/re-generation conditions; keep it byte-for-byte.
+ # Protect the model/assets and normalize only the intentional controller eligibility/count/focus changes.
  protected={}
- for name in ['reports.js','reports.css','reports-model.js','archive-store.js','analytics.js','terms.html','privacy.html']:
+ for name in ['reports.css','reports-model.js','archive-store.js','analytics.js','terms.html','privacy.html']:
   data=(ROOT/name).read_bytes();assert data==subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT),name;protected[name]='byte identical'
- assert (ROOT/'index.html').read_bytes().replace(b'reports-renderer.js?v=20261212-reports-12',b'reports-renderer.js?v=20261212-reports-11')==subprocess.check_output(['git','show',BASE+':index.html'],cwd=ROOT)
- (OUT/'header-results.json').write_text(json.dumps({'status':'passed','baseline':BASE,'cases':results,'protected':protected,'pageErrors':errors,'externalRequests':external,'realDeviceAcceptance':False},ensure_ascii=False,indent=2)+'\n');print('PASS: 8 W/M masked pixel comparisons;20 Yearly/AOTY layouts;24 digit-count layouts;ja/en UI/share;unchanged controller')
+ assert (ROOT/'index.html').read_bytes().replace(b'reports.js?v=20261212-reports-13',b'reports.js?v=20261212-reports-09').replace(b'MLAReports?.VERSION!==9',b'MLAReports?.VERSION!==8').replace(b'reports-renderer.js?v=20261212-reports-13',b'reports-renderer.js?v=20261212-reports-12')==subprocess.check_output(['git','show',BASE+':index.html'],cwd=ROOT)
+ ui=(ROOT/'reports.js').read_text().replace('const VERSION=9;','const VERSION=8;').replace("if(typeof openRecord==='function'){","if(model.range.mode==='yearly'&&typeof openRecord==='function'){").replace("if(closed||detailPending||sharing||!prepared||typeof openRecord!=='function')","if(closed||detailPending||sharing||!prepared||range.mode!=='yearly'||typeof openRecord!=='function')").replace("(b.range.mode==='yearly'&&b.releaseOnly||","(b.releaseOnly||").replace('summary,[tabindex="0"]', 'summary')
+ assert ui.encode()==subprocess.check_output(['git','show',BASE+':reports.js'],cwd=ROOT),'Controller changes limited to mode eligibility, totals visibility and version'
+ (OUT/'header-results.json').write_text(json.dumps({'status':'passed','baseline':BASE,'cases':results,'protected':protected,'pageErrors':errors,'externalRequests':external,'realDeviceAcceptance':False},ensure_ascii=False,indent=2)+'\n');print('PASS: 8 W/M full pixel comparisons;AOTY full pixels;Yearly264 top row;24 digit layouts;ja/en UI/share;scoped controller changes')
 asyncio.run(main())

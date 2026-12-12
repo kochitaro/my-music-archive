@@ -1,11 +1,11 @@
 """Bounded Report pool: mocked images, consumer ownership, priority, LRU/byte limits."""
-import asyncio,io,json,time
+import asyncio,io,json,time,os
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-yearly';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('MLA_REPORT_EVIDENCE_DIR',str(ROOT/'docs/reports-yearly')));OUT.mkdir(parents=True,exist_ok=True)
 f=io.BytesIO();Image.new('RGB',(250,250),'#97c4ce').save(f,format='PNG');small=f.getvalue();f=io.BytesIO();Image.new('RGB',(2400,2400),'#e08aa1').save(f,format='PNG');large=f.getvalue()
 async def main():
  requests=[];client=set();peak=0;errors=[];results=[]

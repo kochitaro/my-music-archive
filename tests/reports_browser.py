@@ -55,11 +55,10 @@ with sync_playwright() as pw:
    assert row['text'] not in ['Genres','Top Labels','mylisteningarchive.com']
   return m
  def png(p,name):
-  data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-aoty-polish'/name
+  data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-summary-design'/name
   if baseline.exists():
    a,b=Image.open(io.BytesIO(data)).convert('RGB'),Image.open(baseline).convert('RGB')
-   assert ImageChops.difference(a.crop((0,0,1080,180)),b.crop((0,0,1080,180))).getbbox() is None,'Weekly/Monthly title changed: '+name
-   assert ImageChops.difference(a.crop((0,300,1080,1350)),b.crop((0,300,1080,1350))).getbbox() is None,'Weekly/Monthly content outside summary changed: '+name
+   assert ImageChops.difference(a,b).getbbox() is None,'Weekly/Monthly PNG changed: '+name
   assert p.evaluate("async()=>{const a=new Uint8Array(await __reportTest.file.arrayBuffer()),b=new Uint8Array(await(await fetch(document.querySelector('.report-preview').src)).arrayBuffer());return a.length===b.length&&a.every((v,i)=>v===b[i])}")
  def full_capture(p,name):
   p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="none";e.style.overflow="visible"}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="absolute";e.style.alignItems="start"}');p.locator('.report-dialog').screenshot(path=str(OUT/name));p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="";e.style.overflow=""}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="";e.style.alignItems=""}')
