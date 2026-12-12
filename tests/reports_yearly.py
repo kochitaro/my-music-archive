@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from datetime import datetime,timezone
 from PIL import Image
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-aoty-polish';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-detail-final';OUT.mkdir(exist_ok=True)
 ORIGIN='https://yearly-test.invalid';source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latest={file:result.file,model,snapshot,trace:result.trace};url=nextURL;prepared=result.file;')
 f=io.BytesIO();Image.new('RGB',(250,250),'#97c4ce').save(f,format='PNG');COVER=f.getvalue()
 results=[];errors=[];unexpected=[];performance=[]
@@ -50,16 +50,16 @@ async def main():
     box=await p.locator('.report-preview').bounding_box();assert abs(box['width']/box['height']-5/7)<.002
     drawn=await p.evaluate('drawn');texts=[t['text'] for t in drawn];assert 'In Progress' not in texts and model['range']['start']+' — '+model['range']['last'] not in texts
     assert ('Albums' in texts)==(not model['releaseOnly']) and ('Artists' in texts)==(not model['releaseOnly'])
-    assert [t['text'] for t in drawn if t['color'].lower()=='#97c4ce']==[str(row['rank']) for row in model['top']]
+    assert [t['text'] for t in drawn if t['color'].lower()=='#97c4ce']==[str(i+1) for i in range(len(model['top']))]
     groups=max((card['group'] for card in trace['cards']),default=-1)+1;assert len(trace['rowRules'])==max(0,groups-1)
-    for card,row in zip(trace['cards'],model['top']):
-     assert card['rank']==row['rank'] and card['rankX']==card['x'] and card['rankY']+4<card['y'];assert card['rankSize']==(32 if card['group']==0 else 24)
-     assert card['artistY']==card['titleEnd']+card['artistSize']+4
+    for i,(card,row) in enumerate(zip(trace['cards'],model['top'])):
+     assert card['rank']==i+1 and card['rankingRank']==row['rank'] and card['rankX']==card['x'] and card['rankY']+4<card['y'];assert card['rankSize']==(32 if card['group']==0 else 24)
+     assert card['artistY']==card['titleEnd']+card['artistSize']+2
      if len(card['titleRows'])==1:assert len(card['artistRows'])<=2
     for group in range(groups):assert len({card['scoreY'] for card in trace['cards'] if card['group']==group})==1
     for rule in trace['rowRules']:
      before=[c for c in trace['cards'] if c['group']==rule['afterGroup']];after=[c for c in trace['cards'] if c['group']==rule['afterGroup']+1]
-     assert max(c['scoreY']+c['starSize']+6 if c['scoreY'] is not None else c['artistEnd']+8 for c in before)<rule['y']
+     assert max(c['scoreY']+c['starSize']+5 if c['scoreY'] is not None else c['artistEnd']+8 for c in before)<rule['y']
      assert min(c['rankY']-c['rankSize'] for c in after)>rule['y']
     if len(trace['cards'])==10:
      assert [c['size'] for c in trace['cards']]==([312,288,288,240,240,240,212,212,212,212] if model['releaseOnly'] else [280,256,256,216,216,216,192,192,192,192])
@@ -130,7 +130,7 @@ async def main():
    await p.locator('#report-score').uncheck();await ready(p);await check(p);await png(p,'aoty-design-score-off.png');await p.locator('.report-close').click()
    await p.evaluate("()=>rows=rows.slice(0,4)");await open_report(p);await p.locator('#report-score').check();await ready(p);await check(p);await png(p,'aoty-design-small.png');await p.locator('.report-close').click()
    await p.evaluate("()=>rows=makeRows(12).map((r,i)=>({...r,release:'2026',rating:(10-i*.4).toFixed(1),title:i%2?'Long Album Title: Melodies Across the Quiet Winter Landscape':'長い作品名：音楽と記憶の季節を旅するアルバムの記録',artist:'The Imaginary Ensemble with Friends / 架空の演奏家たち'}))");await open_report(p);await check(p);await png(p,'aoty-design-long.png');await p.locator('.report-close').click();await c.close()
-   results.append('design-specific 1512px, numbers from existing ranks outside covers, summaries only OFF, no dates/progress, artist adjacency, aligned scores and rule bounds; five review PNGs')
+   results.append('design-specific 1512px, ordinal numbers with unchanged model ranks outside covers, summaries only OFF, no dates/progress, artist adjacency, aligned scores and rule bounds; five review PNGs')
 
   if '--acceptance-only' not in sys.argv:
    # Synthetic network performance. Initial list stays offscreen below PNG; no all-row image sweep.
@@ -138,7 +138,7 @@ async def main():
     c,p,requests,get_peak=await setup(n=n,network=True,delay=delay);cdp=await c.new_cdp_session(p);await cdp.send('Performance.enable');before=(await cdp.send('Runtime.getHeapUsage'))['usedSize'];elapsed=await open_report(p);m=await check(p);assert m['total']==n and await p.locator('.report-album').count()==30;await p.wait_for_timeout(80);initial_requests=len(requests);assert initial_requests<=15
     await p.locator('.report-more').scroll_into_view_if_needed();await p.wait_for_timeout(80);oldgens=await p.evaluate('generations.length');await p.evaluate("()=>{const b=document.querySelector('.report-more'),f=b.onclick;b.onclick=e=>{const t=performance.now();try{return f(e)}finally{window.appendScriptMs=performance.now()-t}}}");t=time.perf_counter();await p.locator('.report-more').click();append_ms=(time.perf_counter()-t)*1000;assert await p.locator('.report-album').count()==60 and await p.evaluate('generations.length')==oldgens
     for index in [1,45,5,55,0]:await p.locator('.report-album').nth(index).scroll_into_view_if_needed();await p.wait_for_timeout(40)
-    await p.wait_for_timeout(int(delay*2500));stats=await p.evaluate('pools.at(-1).stats()');assert get_peak()<=2 and stats['peakActive']<=2 and stats['decodedCount']<=10 and stats['decodedBytes']<=16777216 and stats['thumbnailCount']<=24
+    await p.wait_for_timeout(int(delay*2500));stats=await p.evaluate('pools.at(-1).stats()');assert get_peak()<=2 and stats['peakActive']<=2 and stats['decodedCount']<=10 and stats['decodedBytes']<=16777216 and stats['thumbnailCount']<=24,(n,delay,get_peak(),stats)
     heap=(await cdp.send('Runtime.getHeapUsage'))['usedSize'];event=(await p.evaluate('generations'))[0];performance.append({'records':n,'mockDelayMs':delay*1000,'openToReadyMs':round(elapsed,1),'PNGRenderMs':round(event['ms'],1),'PNGBytes':event['bytes'],'initialCoverRequests':initial_requests,'totalCoverRequests':len(requests),'clientPeak':get_peak(),'append30RoundTripMs':round(append_ms,1),'append30ScriptMs':round(await p.evaluate('appendScriptMs'),2),'poolAtPNG':event['poolAtPNG'],'JSHeapBefore':before,'JSHeapAfter':heap,'pool':stats})
     allowed={r['record']['entryId'].replace('year-','synthetic-') for r in m['rows'][:60]};assert all(u.split('/')[-2] in allowed for u in requests);assert len(requests)<100
     await p.locator('.report-close').click();await p.wait_for_timeout(100);assert await p.evaluate('pools.at(-1).stats().active===0&&pools.at(-1).stats().pending===0&&pools.at(-1).stats().thumbnailCount===0')
