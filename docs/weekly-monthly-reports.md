@@ -155,3 +155,7 @@ Yearlyだけ1080×1512（5:7）へ再構成し、日付/In Progressを削除。�
 ## 16. AOTY最終調整・Yearly既存詳細画面連携
 
 Yearly PNGだけ掲載連番1〜10とし、同点順・model競技順位は維持。ジャケット寸法を変えずヘッダー／フッターの余白と日本語禁則を調整した。Yearlyの作品行は鑑賞記録IDで既存詳細・編集を再利用し、閉じると年／設定／追加件数／近傍scrollを保持して復帰する。閲覧／cancelでPNG再生成なし、保存結果の描画差分がある時だけ再生成し古い共有を防止。Monthly/Weekly/Insightsには詳細連携を追加していない。[今回の実装・限定検証・画像・性能・未確認事項](reports-detail-final/REPORT.md)を現行とし、過去の報告は履歴とする。merge・本番反映はせず、運営者の実機確認を待つ。
+
+## 17. Yearly PNGタイトル・ヘッダーの区別
+
+当年リリース絞り込みONはAOTY 20XXだけのヘッダーとし、Top Albums/Releases OnlyをPNGから削除。OFFはYearly Listening Report＋対象年とし、Albums/Artists/Top Albumsを維持する。ジャケット寸法・本文文字組み・禁則・フッター・閲覧UI・詳細連携・共有/データ基盤は維持。[今回の画像・限定比較・未確認事項](reports-yearly-header/REPORT.md)を現行のYearly PNGヘッダー仕様とする。

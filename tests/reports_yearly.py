@@ -1,11 +1,11 @@
 """Synthetic Yearly acceptance and bounded performance observations; no live external requests."""
-import asyncio,base64,io,json,mimetypes,time,sys
+import asyncio,base64,io,json,mimetypes,time,sys,os
 from pathlib import Path
 from urllib.parse import urlsplit
 from datetime import datetime,timezone
 from PIL import Image
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-detail-final';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('MLA_REPORT_EVIDENCE_DIR',str(ROOT/'docs/reports-detail-final')));OUT.mkdir(exist_ok=True)
 ORIGIN='https://yearly-test.invalid';source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latest={file:result.file,model,snapshot,trace:result.trace};url=nextURL;prepared=result.file;')
 f=io.BytesIO();Image.new('RGB',(250,250),'#97c4ce').save(f,format='PNG');COVER=f.getvalue()
 results=[];errors=[];unexpected=[];performance=[]
@@ -50,6 +50,9 @@ async def main():
     box=await p.locator('.report-preview').bounding_box();assert abs(box['width']/box['height']-5/7)<.002
     drawn=await p.evaluate('drawn');texts=[t['text'] for t in drawn];assert 'In Progress' not in texts and model['range']['start']+' — '+model['range']['last'] not in texts
     assert ('Albums' in texts)==(not model['releaseOnly']) and ('Artists' in texts)==(not model['releaseOnly'])
+    assert (('AOTY '+str(model['releaseYear'])) in texts)==model['releaseOnly'] and ('Yearly Listening Report' in texts)==(not model['releaseOnly'])
+    assert any(t.startswith('Top Albums') for t in texts)==(not model['releaseOnly'])
+    if not model['releaseOnly']:assert str(model['releaseYear']) in texts
     assert [t['text'] for t in drawn if t['color'].lower()=='#97c4ce']==[str(i+1) for i in range(len(model['top']))]
     groups=max((card['group'] for card in trace['cards']),default=-1)+1;assert len(trace['rowRules'])==max(0,groups-1)
     for i,(card,row) in enumerate(zip(trace['cards'],model['top'])):
@@ -81,7 +84,7 @@ async def main():
    # Annual paging, reset/retain rules, filter, year picker, share/cancel.
    for lang,width in [('ja',393),('en',1280)]:
     c,p,_,_=await setup(n=67,lang=lang,width=width);await open_report(p);m=await check(p);assert m['total']==67 and len(m['top'])==10 and await p.locator('.report-album').count()==30;assert m['top'][0]['record']['entryId']=='year-66'
-    assert await p.locator('.report-period-picker').input_value()=='2026';assert await p.locator('.report-period-controls button').last.is_disabled();assert await p.evaluate("drawn.some(t=>t.text==='AOTY 2026')&&!drawn.some(t=>t.text==='In Progress')")
+    assert await p.locator('.report-period-picker').input_value()=='2026';assert await p.locator('.report-period-controls button').last.is_disabled();assert await p.evaluate("drawn.some(t=>t.text==='Yearly Listening Report')&&drawn.some(t=>t.text==='2026')&&!drawn.some(t=>t.text==='In Progress')")
     if lang=='ja':await p.screenshot(path=str(OUT/'yearly-reading.png'));await png(p,'aoty-off.png')
     else:await p.screenshot(path=str(OUT/'yearly-reading-en.png'))
     await p.locator('.report-more').scroll_into_view_if_needed()

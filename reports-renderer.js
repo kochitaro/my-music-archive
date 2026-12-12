@@ -111,9 +111,12 @@ async function render({model,score=true,resources,signal,external=true}){
  const rule=y=>{x.strokeStyle='#414d5d';x.lineWidth=1.5;x.beginPath();x.moveTo(yearly?48:70,y);x.lineTo(yearly?1032:1010,y);x.stroke()};
  function stars(value,px,py,size){for(let k=0;k<5;k++){x.save();x.translate(px+k*size,py);x.scale(size/24,size/24);const path=new Path2D(STAR_PATH);x.fillStyle='#596675';x.fill(path);x.save();x.beginPath();x.rect(0,0,24*Math.max(0,Math.min(1,value-k)),24);x.clip();x.fillStyle=value>=4.3?'#E08AA1':'#e9bc78';x.fill(path);x.restore();x.restore()}}
  if(yearly){
-  txt('AOTY '+model.releaseYear,48,100,76);
-  if(trace.summaryVisible){rule(130);for(const [px,count,label] of [[48,model.total,'Albums'],[560,model.artists,'Artists']]){txt(String(count),px,180,54);const width=x.measureText(String(count)).width;txt(label,px+width+18,178,26,MUTED)}}
-  txt(model.topTitle,48,trace.summaryVisible?232:154,32);
+  if(model.releaseOnly)txt('AOTY '+model.releaseYear,48,100,76);
+  else{
+   txt('Yearly Listening Report',48,90,48);txt(String(model.releaseYear),48,132,27,MUTED);
+   rule(150);for(const [px,count,label] of [[48,model.total,'Albums'],[560,model.artists,'Artists']]){txt(String(count),px,198,54);const width=x.measureText(String(count)).width;txt(label,px+width+18,196,26,MUTED)}
+   txt('Top Albums',48,232,32);
+  }
  }else{
   txt(mode+' Listening Report',70,96,48);txt(model.range.start+' — '+model.range.last,70,146,27,MUTED);if(model.range.ongoing)txt('In Progress',800,146,25,'#97C4CE');rule(179);
   for(const [px,count,label] of [[70,model.total,'Albums'],[570,model.artists,'Artists']]){txt(String(count),px,272,76);const width=x.measureText(String(count)).width;txt(label,px+width+20,270,30,MUTED)}
@@ -122,7 +125,7 @@ async function render({model,score=true,resources,signal,external=true}){
  const top=model.top.slice(0,yearly?10:5),solo=top.length===1;
  const aoty=[];
  if(yearly&&top.length){
-  const rowCount=top.length>6?3:top.length>3?2:1,filtered=model.releaseOnly;let artTop=filtered?212:292;
+  const rowCount=top.length>6?3:top.length>3?2:1,filtered=model.releaseOnly;let artTop=filtered?176:292;
   for(let group=0;group<rowCount;group++){
    const begin=[0,3,6][group],count=Math.min([3,3,4][group],top.length-begin);
    const sizes=group===0?(solo?[filtered?520:470]:rowCount===1?(filtered?[340,312,312]:[332,304,304]):rowCount===2?(filtered?[340,312,312]:[320,296,296]):(filtered?[312,288,288]:[280,256,256])):Array(count).fill(group===1?(rowCount===2?(filtered?280:256):(filtered?240:216)):(filtered?212:192));
@@ -137,7 +140,8 @@ async function render({model,score=true,resources,signal,external=true}){
    for(const card of cards){card.scoreY=scoreY;card.starSize=starSize;aoty.push(card)}
    if(group<rowCount-1){trace.rowRules.push({afterGroup:group,y:infoBottom+8});artTop=infoBottom+40}
    else{
-    const slack=Math.max(0,1398-infoBottom),offset=rowCount<3?slack/2:0,extra=rowCount===3?Math.min(32,slack/2):0;
+    // Share the removed filtered heading space between rows; keep the footer clearance.
+    const slack=Math.max(0,1398-infoBottom),offset=rowCount<3?slack/2:0,extra=rowCount===3?Math.min(filtered?50:32,slack/2):0;
     for(const card of aoty){const dy=offset+extra*card.group;for(const key of ['y','titleY','titleEnd','artistY','artistEnd','rankY'])card[key]+=dy;if(card.scoreY!==null)card.scoreY+=dy}
     for(const separator of trace.rowRules)separator.y+=offset+extra*separator.afterGroup;
    }
