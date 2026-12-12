@@ -109,17 +109,27 @@ async function render({model,score=true,resources,signal,external=true}){
  const aotyDraw=(rows,px,py,size,color,leading)=>rows.forEach((text,i)=>txt(text,px,py+i*(size+leading),size,color));
  const drawLines=(rows,px,py,size,color=FG)=>{rows.forEach((text,i)=>txt(text,px,py+i*(size+6),size,color));return py+(rows.length-1)*(size+6)};
  const rule=y=>{x.strokeStyle='#414d5d';x.lineWidth=1.5;x.beginPath();x.moveTo(yearly?48:70,y);x.lineTo(yearly?1032:1010,y);x.stroke()};
+ function summary(){
+  const left=yearly?48:70,right=1080-left,numberY=yearly?198:272,labelY=numberY-2,numberSize=yearly?54:76,labelSize=yearly?26:30,gap=yearly?18:20;
+  let top=Infinity,bottom=-Infinity;
+  for(const [center,count,label] of [[(left+540)/2,model.total,'Albums'],[(540+right)/2,model.artists,'Artists']]){
+   x.font=`400 ${numberSize}px sans-serif`;const number=x.measureText(String(count));x.font=`400 ${labelSize}px sans-serif`;const name=x.measureText(label),start=center-(number.width+gap+name.width)/2;
+   txt(String(count),start,numberY,numberSize);txt(label,start+number.width+gap,labelY,labelSize,MUTED);
+   top=Math.min(top,numberY-number.actualBoundingBoxAscent,labelY-name.actualBoundingBoxAscent);bottom=Math.max(bottom,numberY+number.actualBoundingBoxDescent,labelY+name.actualBoundingBoxDescent);
+  }
+  rule(yearly?210:291);x.beginPath();x.moveTo(540,Math.floor(top-4));x.lineTo(540,Math.ceil(bottom+4));x.stroke();
+ }
  function stars(value,px,py,size){for(let k=0;k<5;k++){x.save();x.translate(px+k*size,py);x.scale(size/24,size/24);const path=new Path2D(STAR_PATH);x.fillStyle='#596675';x.fill(path);x.save();x.beginPath();x.rect(0,0,24*Math.max(0,Math.min(1,value-k)),24);x.clip();x.fillStyle=value>=4.3?'#E08AA1':'#e9bc78';x.fill(path);x.restore();x.restore()}}
  if(yearly){
   if(model.releaseOnly){txt('AOTY '+model.releaseYear,48,100,76);rule(128)}
   else{
    txt('Yearly Listening Report',48,70,48);txt(String(model.releaseYear),48,112,27,MUTED);
-   rule(140);for(const [px,count,label] of [[48,model.total,'Albums'],[560,model.artists,'Artists']]){txt(String(count),px,198,54);const width=x.measureText(String(count)).width;txt(label,px+width+18,196,26,MUTED)}
-   txt('Top Albums',48,242,32);
+   rule(140);summary();
+   txt('Top Albums',48,248,32);
   }
  }else{
   txt(mode+' Listening Report',70,96,48);txt(model.range.start+' — '+model.range.last,70,146,27,MUTED);if(model.range.ongoing)txt('In Progress',800,146,25,'#97C4CE');rule(179);
-  for(const [px,count,label] of [[70,model.total,'Albums'],[570,model.artists,'Artists']]){txt(String(count),px,272,76);const width=x.measureText(String(count)).width;txt(label,px+width+20,270,30,MUTED)}
+  summary();
   txt(model.topTitle,70,330,32);
  }
  const top=model.top.slice(0,yearly?10:5),solo=top.length===1;
@@ -128,7 +138,7 @@ async function render({model,score=true,resources,signal,external=true}){
   const rowCount=top.length>6?3:top.length>3?2:1,filtered=model.releaseOnly,headerShift=filtered?0:10;let artTop=filtered?176:302;
   for(let group=0;group<rowCount;group++){
    const begin=[0,3,6][group],count=Math.min([3,3,4][group],top.length-begin);
-   const sizes=group===0?(solo?[filtered?520:470]:rowCount===1?(filtered?[340,312,312]:[332,304,304]):rowCount===2?(filtered?[340,312,312]:[320,296,296]):(filtered?[312,288,288]:[280,256,256])):Array(count).fill(group===1?(rowCount===2?(filtered?280:256):(filtered?240:216)):(filtered?212:192));
+   const sizes=group===0?(filtered?Array(count).fill(296):solo?[470]:rowCount===1?[332,304,304]:rowCount===2?[320,296,296]:[280,256,256]):Array(count).fill(group===1?(rowCount===2?(filtered?280:256):(filtered?240:216)):(filtered?212:192));
    const maxSize=Math.max(...sizes.slice(0,count)),size=sizes[0],gap=group===0?(count>1?(984-sizes.slice(0,count).reduce((a,b)=>a+b,0))/(count-1):0):(984-size*(group===1?3:4))/(group===1?2:3),cards=[];
    for(let index=0;index<count;index++){
     const i=begin+index,r=top[i].record,size=sizes[index],px=group===0?48+sizes.slice(0,index).reduce((a,b)=>a+b,0)+index*gap:(1080-count*size-(count-1)*gap)/2+index*(size+gap),py=artTop+maxSize-size;
@@ -141,7 +151,7 @@ async function render({model,score=true,resources,signal,external=true}){
    if(group<rowCount-1){trace.rowRules.push({afterGroup:group,y:infoBottom+(filtered?8:4)});artTop=infoBottom+40}
    else{
     // Redistribute row whitespace without moving the bottom row or footer.
-    const slack=Math.max(0,1398+headerShift-infoBottom),offset=rowCount<3?slack/2-headerShift:0,extra=rowCount===3?Math.min(filtered?50:32,slack/2)-headerShift/2:0;
+    const slack=Math.max(0,1398+headerShift-infoBottom),offset=rowCount<3?slack/2-headerShift:0,extra=rowCount===3?Math.min(filtered?58:32,slack/2)-headerShift/2:0;
     for(const card of aoty){const dy=offset+extra*card.group;for(const key of ['y','titleY','titleEnd','artistY','artistEnd','rankY'])card[key]+=dy;if(card.scoreY!==null)card.scoreY+=dy}
     for(const separator of trace.rowRules)separator.y+=offset+extra*separator.afterGroup;
    }

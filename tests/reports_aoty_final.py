@@ -34,7 +34,7 @@ async def main():
     }""",{'filtered':filtered,'score':score})
     old,new=value['observations'];cards=new['trace']['cards'];assert value['modelRanks']==[1]*10
     assert [c['rank'] for c in cards]==list(range(1,11)) and [c['entryId'] for c in cards]==value['ids']
-    assert [c['size'] for c in cards]==[c['size'] for c in old['trace']['cards']]
+    assert [c['size'] for c in cards]==([296,296,296,240,240,240,212,212,212,212] if filtered else [c['size'] for c in old['trace']['cards']])
     texts=[t['text'] for t in new['drawn']]
     assert any(t.startswith('Top Albums') for t in texts)==(not filtered)
     heading=next(t for t in new['drawn'] if t['text']==('AOTY 2026' if filtered else 'Top Albums'))
@@ -53,5 +53,5 @@ async def main():
     for observation in value['observations']:observation.pop('png')
     results.append({'filtered':filtered,'score':score,'comparison':value,'lastScoreBottom':scoreBottom,'footerRule':1420,'brand':brand})
   await b.close()
- (OUT/'aoty-final-results.json').write_text(json.dumps({'status':'passed','baseline':BASE,'cases':results,'realDeviceAcceptance':False},ensure_ascii=False,indent=2)+'\n');print('PASS AOTY final 4 combinations: ordinal ties, kinsoku reproduction, margins and unchanged cover dimensions')
+ (OUT/'aoty-final-results.json').write_text(json.dumps({'status':'passed','baseline':BASE,'cases':results,'realDeviceAcceptance':False},ensure_ascii=False,indent=2)+'\n');print('PASS AOTY final 4 combinations: ordinal ties, kinsoku reproduction, margins and requested cover dimensions')
 asyncio.run(main())
