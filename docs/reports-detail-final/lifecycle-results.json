@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "mode": "monthly",
+      "case": "period/score/release-filter regeneration with active requests",
+      "PNGReuseRequestsForTop5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sameSharedPNG": true
+    },
+    {
+      "mode": "monthly",
+      "case": "close while loading",
+      "disposedStats": {
+        "active": 0,
+        "peakActive": 2,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    },
+    {
+      "mode": "monthly",
+      "case": "observer-less fallback",
+      "disposedStats": {
+        "active": 0,
+        "peakActive": 2,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    },
+    {
+      "mode": "yearly",
+      "case": "period/score/release-filter regeneration with active requests",
+      "PNGReuseRequestsForTop5": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "sameSharedPNG": true
+    },
+    {
+      "mode": "yearly",
+      "case": "close while loading",
+      "disposedStats": {
+        "active": 0,
+        "peakActive": 2,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    },
+    {
+      "mode": "yearly",
+      "case": "close during initial PNG generation stops remaining top10",
+      "requestsBeforeClose": 4,
+      "disposedStats": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    },
+    {
+      "mode": "yearly",
+      "case": "observer-less fallback",
+      "disposedStats": {
+        "active": 0,
+        "peakActive": 2,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      }
+    }
+  ],
+  "pageErrors": []
+}

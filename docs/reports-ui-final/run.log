@@ -1,0 +1,14 @@
+PASS ja weekly: settings, same model/ranking/File, only PNG domain pixels removed
+PASS ja monthly: settings, same model/ranking/File, only PNG domain pixels removed
+PASS en weekly: settings, same model/ranking/File, only PNG domain pixels removed
+PASS en monthly: settings, same model/ranking/File, only PNG domain pixels removed
+PASS initial/change spinner; share blocked before ready; stale Weekly cannot replace Monthly
+PASS fixed accessible SVG icons; six share outcomes retain activation, exact File and long-press fallback
+PASS ja long: both modes, full names/empty, no horizontal overflow
+PASS en long: both modes, full names/empty, no horizontal overflow
+PASS ja empty: both modes, full names/empty, no horizontal overflow
+PASS en empty: both modes, full names/empty, no horizontal overflow
+PASS reading covers reuse renderer decode/cache; failed CAA uses same placeholder without extra fetch
+PASS generation error shows recoverable retry and never enables stale share
+PASS English loader and close during pending generation discard result
+Groups passed: 13 ; PNG comparisons: 16

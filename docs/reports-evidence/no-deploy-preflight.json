@@ -1,0 +1,12 @@
+{
+  "cloudflareSecretAvailable": false,
+  "cloudflareAPICurrentStateRechecked": false,
+  "reason": "No Cloudflare Secret in current development environment; no old credentials searched or restored",
+  "noCloudflareMutationCalled": true,
+  "commitPrefix": "[CF-Pages-Skip]",
+  "officialReference": "https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/#skipping-a-build-via-a-commit-message",
+  "targetBranch": "feat/listening-weekly-monthly-reports",
+  "productionBranchTouched": false,
+  "existingPreviewBranchTouched": false,
+  "LABDeploymentTouched": false
+}

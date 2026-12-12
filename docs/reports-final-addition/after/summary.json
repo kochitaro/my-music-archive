@@ -1,0 +1,160 @@
+{
+  "mode": "after",
+  "results": [
+    {
+      "PNGRenderMs": 1448.4,
+      "openToReadyMs": 1538.0,
+      "pngPreviewDecodeMs": 33.3,
+      "afterPreviewDecodeToReadyMs": 12.4,
+      "thumbnailDrawMsSum": 23.3,
+      "resourceCalls": 15,
+      "imageAssignments": 13,
+      "mockRequests": 13,
+      "mockMaxActive": 2,
+      "poolStats": {
+        "active": 2,
+        "peakActive": 2,
+        "pending": 4,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 11,
+        "thumbnailBytes": 1241856,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "clientPeak": 2,
+      "completed": 11,
+      "failed": 2,
+      "name": "report-250ms",
+      "visible": [
+        "e008",
+        "e009",
+        "e010",
+        "e011",
+        "e012",
+        "e013"
+      ],
+      "visiblePaintWaitMs": {
+        "e008": 352.2,
+        "e009": 359.4,
+        "e010": 646.9,
+        "e011": 655.7,
+        "e012": 912.5,
+        "e013": 949.4
+      }
+    },
+    {
+      "PNGRenderMs": 415.8,
+      "openToReadyMs": 507.0,
+      "pngPreviewDecodeMs": 31.0,
+      "afterPreviewDecodeToReadyMs": 13.1,
+      "thumbnailDrawMsSum": 13.5,
+      "resourceCalls": 23,
+      "imageAssignments": 16,
+      "mockRequests": 16,
+      "mockMaxActive": 3,
+      "poolStats": {
+        "active": 2,
+        "peakActive": 2,
+        "pending": 4,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 12,
+        "thumbnailBytes": 1354752,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "clientPeak": 2,
+      "completed": 14,
+      "failed": 2,
+      "name": "new-visible-behind-slow",
+      "slowConfiguredMs": 1600.0,
+      "visiblePaintWaitMs": {
+        "e020": 99.8,
+        "e021": 106.7,
+        "e022": 161.8,
+        "e023": 186.4,
+        "e024": 223.5,
+        "e025": 248.5
+      }
+    },
+    {
+      "PNGRenderMs": 375.2,
+      "openToReadyMs": 435.0,
+      "pngPreviewDecodeMs": 27.2,
+      "afterPreviewDecodeToReadyMs": 9.1,
+      "thumbnailDrawMsSum": 12.4,
+      "resourceCalls": 13,
+      "imageAssignments": 8,
+      "mockRequests": 8,
+      "mockMaxActive": 2,
+      "poolStats": {
+        "active": 0,
+        "peakActive": 2,
+        "pending": 0,
+        "decodedCount": 8,
+        "decodedBytes": 2000000,
+        "thumbnailCount": 8,
+        "thumbnailBytes": 903168,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "clientPeak": 2,
+      "completed": 8,
+      "failed": 0,
+      "name": "warm-covers-behind-slow",
+      "slowConfiguredMs": 1600.0,
+      "visiblePaintWaitMs": {
+        "e000": 22.3,
+        "e001": 23.4,
+        "e002": 24.4,
+        "e003": 0,
+        "e004": 0,
+        "e005": 1503.1
+      }
+    },
+    {
+      "PNGRenderMs": 346.0,
+      "openToReadyMs": 447.6,
+      "pngPreviewDecodeMs": 13.5,
+      "afterPreviewDecodeToReadyMs": 9.8,
+      "thumbnailDrawMsSum": 12.2,
+      "resourceCalls": 23,
+      "imageAssignments": 17,
+      "mockRequests": 17,
+      "mockMaxActive": 4,
+      "poolStats": {
+        "active": 2,
+        "peakActive": 2,
+        "pending": 4,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 13,
+        "thumbnailBytes": 1467648,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "clientPeak": 2,
+      "completed": 14,
+      "failed": 3,
+      "name": "timeout-head-of-line",
+      "slowConfiguredMs": 8000.0,
+      "visiblePaintWaitMs": {
+        "e020": 115.8,
+        "e021": 138.2,
+        "e022": 176.6,
+        "e023": 212.8,
+        "e024": 237.9,
+        "e025": 271.6
+      }
+    }
+  ]
+}

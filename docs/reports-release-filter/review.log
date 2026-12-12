@@ -1,0 +1,73 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "language": "ja",
+      "now": "2026-12-06",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": true
+    },
+    {
+      "language": "ja",
+      "now": "2026-12-07",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "ja",
+      "now": "2026-12-11",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "ja",
+      "width": 393,
+      "explanation": "removed per final UI approval",
+      "stickyHeaderAtScrolls": [
+        180,
+        915,
+        0
+      ],
+      "closeAtBottom": true,
+      "insightsPreserved": true,
+      "existingModalUnchanged": true
+    },
+    {
+      "language": "en",
+      "now": "2026-12-06",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": true
+    },
+    {
+      "language": "en",
+      "now": "2026-12-07",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "en",
+      "now": "2026-12-11",
+      "period": "2026-11-30 / 2026-12-06",
+      "ongoingInUIAndPNG": false
+    },
+    {
+      "language": "en",
+      "width": 1280,
+      "explanation": "removed per final UI approval",
+      "stickyHeaderAtScrolls": [
+        180,
+        1097,
+        0
+      ],
+      "closeAtBottom": true,
+      "insightsPreserved": true,
+      "existingModalUnchanged": true
+    }
+  ],
+  "unchangedFromOriginalPR": {
+    "insights.js": "aa0e5e30f967de2108523979b67ff6dc9a8a3a1930975f4fb35ac19271695c9f"
+  },
+  "pageErrors": [],
+  "unexpectedExternalRequests": [],
+  "realDeviceAcceptance": false
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "groups": [
+    "three equal one-line entry/tabs in ja/en and 320/393/1280px; direct modes",
+    "year selection/future limit, 30+30+remaining, score retains/filter resets, mode/reopen resets, shared PNG identity/cancel/fallback in ja/en",
+    "paging counts 0/29/30/31/60/61; PNG rated counts 0..11, 3/3/4 geometry, score both ways, long Japanese/English, failed image, ties/unrated/zero",
+    "design-specific 1512px, numbers from existing ranks outside covers, summaries only OFF, no dates/progress, artist adjacency, aligned scores and rule bounds; five review PNGs"
+  ],
+  "performance": [],
+  "pageErrors": [],
+  "unexpectedRequests": [],
+  "realDeviceAcceptance": false
+}

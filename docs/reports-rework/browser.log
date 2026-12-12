@@ -1,0 +1,16 @@
+PASS ja: existing Insights exact DOM, independent bottom card, both direct entries, all rows vs top5, mode/settings/persistence
+PASS en: existing Insights exact DOM, independent bottom card, both direct entries, all rows vs top5, mode/settings/persistence
+PASS count0: natural PNG layout and score toggle
+PASS count1: natural PNG layout and score toggle
+PASS count2: natural PNG layout and score toggle
+PASS count3: natural PNG layout and score toggle
+PASS count4: natural PNG layout and score toggle
+PASS count5: natural PNG layout and score toggle
+PASS count6: natural PNG layout and score toggle
+PASS unrated: natural PNG layout and score toggle
+PASS long: natural PNG layout and score toggle
+PASS caa: natural PNG layout and score toggle
+PASS 240 records remain in score order, scrollable, visible thumbnail canvases bounded
+PASS spinner, stale result discard, fixed icons, six share outcomes preserve activation and File, long press fallback
+PASS formal-origin mocked analytics positive control: no report events added
+Groups passed: 15

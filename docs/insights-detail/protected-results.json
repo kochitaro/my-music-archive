@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "baseline": "881c053957c9e5c05b17c2a79ab3a8b5c3fed848",
+  "protectedSHA256": {
+    "reports.js": "3f1d5cfb9c23d88946f1dfe1f7c568b392b9f7067a2060f8b20109e082a467d2",
+    "reports-renderer.js": "febb259e783854d4b2432fb94572fa1eeddcc18ba093af5922d6b9c6bfc7125b",
+    "reports-model.js": "3a741d7ac30fa65e13041733330909dc56a7def0d2746b57bf61d65154829e60",
+    "reports.css": "9184cf8147942a41867ba6bfecb69151654cd5e5b6c1d6b4e4f5ff649fd43131",
+    "archive-store.js": "45f19eda2e5edd14f00773ccef907fa9ef075f5f828f447f6a351a9eac182a53",
+    "photo-store.js": "056540967b08458cf412f17eecfdeaf9311be9830bd3f8505e416d9f8e662e26",
+    "photo-lifecycle.js": "5a9ef407b6eec5e162647a0fe67ffb247de0be927446efb1413c783b68af687b",
+    "recovery-export.js": "47f9070d4df0bd635a500242eb740480097f33c534118d00d99967afe742aebd",
+    "analytics.js": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351",
+    "search.js": "3fa67349af1cf005e8baec6cd32510d0fab42fb9286615834e020e439ee5bfdc",
+    "archive-toolbar.js": "7d0fd3b66227d14b4972e0baee71a14f61a4ea42c5b78115e872b4438223f3f5",
+    "mobile-navigation.js": "00892a079d0a3fe2a73d432225c7c2462229de5fc326a1fca282e62af97d3aab",
+    "terms.html": "52da3b840a50b13001ff59caba36aef63d83ba016a7369ae42c8eb1e2bd3bc0e",
+    "privacy.html": "ad4031d65ae565b2f7e985941e046ec56beab9243288a4ff64218a3629a0726d",
+    "legal.js": "2ee1e416b7c9c29fa94500a9abdb855957a586cac1dc61943baaf62ba9612263",
+    "legal.css": "71334a1fcf0168862f354e0693105b2daf3539c4a7dd38235227212bfc04fffe",
+    "brand.css": "86f8e98edc71ede772875c911a73934fe4f8941c6307e0860e42609070647706",
+    "B-4.svg": "c89671eb21f1956b98860fb0dafa453c0f3b6fcbcaa5ecb93a3ced452f46d7e3",
+    "josefin-sans.woff2": "8dc6f07227fe5b2270410e95571062222a37bb5a732f32568b071cea532550a1",
+    "scripts/build-static.cjs": "de4b13d77f33611bc390a8ebe6e6a00d0e82d7fad1a7c3d3d69a07df05cedc37"
+  },
+  "existingCRUDAndReportAdapterUnchanged": true,
+  "reportRuntimeAndPoolUnchanged": true,
+  "existingStatisticsAndRankingUnchanged": true
+}
