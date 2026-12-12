@@ -1,12 +1,12 @@
-"""Yearly PNG header only: baseline pixels/geometry, current/past years, UI and share mocks."""
+"""Yearly/AOTY header spacing: baseline pixels, actual line/glyph bounds and unchanged UI."""
 import asyncio,base64,io,json,mimetypes,subprocess
 from datetime import datetime,timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image,ImageChops
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-yearly-header';OUT.mkdir(exist_ok=True)
-BASE='a33b640c7df0d67edeb0e982a1fc9f246bfb9b8a';ORIGIN='https://yearly-header.invalid'
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-header-spacing';OUT.mkdir(exist_ok=True)
+BASE='5eff32b310e19618e451fe821f8ce921c84802f3';ORIGIN='https://yearly-header.invalid'
 source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latestHeaderReport={model,snapshot,file:result.file,trace:result.trace};url=nextURL;prepared=result.file;')
 results=[];errors=[];external=[]
 def pixels(value):return Image.open(io.BytesIO(base64.b64decode(value['png']))).convert('RGB')
@@ -26,7 +26,15 @@ async def main():
    return c,p
   async def ready(p):await p.wait_for_function("document.querySelector('.report-share')&&!document.querySelector('.report-share').disabled")
   c,p=await setup();await p.evaluate('window.currentHeaderRenderer=MLAReportsRenderer');await p.add_script_tag(content=subprocess.check_output(['git','show',BASE+':reports-renderer.js'],cwd=ROOT).decode());await p.evaluate('window.baselineHeaderRenderer=MLAReportsRenderer;window.MLAReportsRenderer=currentHeaderRenderer')
-  await p.evaluate("""()=>window.captureHeader=async(renderer,model,score)=>{const resources=renderer.createResources(),drawn=[],fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){if(this.canvas.width===1080){const m=this.measureText(text);drawn.push({text:String(text),x,y,font:this.font,width:m.width,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent})}return fill.call(this,text,x,y,...rest)};let result;try{result=await renderer.render({model,score,resources})}finally{CanvasRenderingContext2D.prototype.fillText=fill;resources.dispose()}const png=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(result.file)});return {png,trace:result.trace,drawn}}""")
+  await p.evaluate("""()=>window.captureHeader=async(renderer,model,score)=>{
+   const resources=renderer.createResources(),drawn=[],rules=[],proto=CanvasRenderingContext2D.prototype,names=['fillText','beginPath','moveTo','lineTo','stroke'],saved=Object.fromEntries(names.map(n=>[n,proto[n]])),paths=new WeakMap();
+   proto.fillText=function(text,x,y,...rest){if(this.canvas.width===1080){const m=this.measureText(text);drawn.push({text:String(text),x,y,font:this.font,width:m.width,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent})}return saved.fillText.call(this,text,x,y,...rest)};
+   proto.beginPath=function(...args){paths.set(this,[]);return saved.beginPath.apply(this,args)};
+   for(const name of ['moveTo','lineTo'])proto[name]=function(x,y){paths.get(this)?.push({x,y});return saved[name].call(this,x,y)};
+   proto.stroke=function(...args){const path=paths.get(this);if(this.canvas.width===1080&&path?.length===2&&path[0].y===path[1].y)rules.push({y:path[0].y,x1:path[0].x,x2:path[1].x,width:this.lineWidth,color:this.strokeStyle});return saved.stroke.apply(this,args)};
+   let result;try{result=await renderer.render({model,score,resources})}finally{for(const name of names)proto[name]=saved[name];resources.dispose()}
+   const png=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(result.file)});return {png,trace:result.trace,drawn,rules}
+  }""")
   # Compare every Weekly/Monthly filter/score combination against the exact requested base.
   for mode in ['weekly','monthly']:
    for filtered in [False,True]:
@@ -37,7 +45,13 @@ async def main():
     for score in [False,True]:
      pair=await p.evaluate("""async({year,n,filtered,score})=>{const range=MLAReportsModel.period('yearly',year+'-12-01','2026-12-12'),model=MLAReportsModel.summarize(headerRows(year).slice(0,n),range,{releaseOnly:filtered});return [await captureHeader(baselineHeaderRenderer,model,score),await captureHeader(currentHeaderRenderer,model,score)]}""",{'year':year,'n':n,'filtered':filtered,'score':score})
      old,new=pair;oldpng,newpng=pixels(old),pixels(new);assert newpng.size==(1080,1512);same(oldpng.crop((0,1420,1080,1512)),newpng.crop((0,1420,1080,1512)))
-     if not filtered:same(oldpng.crop((0,240,1080,1512)),newpng.crop((0,240,1080,1512)))
+     if filtered:
+      same(oldpng.crop((0,150,1080,1512)),newpng.crop((0,150,1080,1512)));bbox=ImageChops.difference(oldpng,newpng).getbbox();assert bbox and bbox[1]>=126 and bbox[3]<=130,bbox
+      assert new['rules'][0]=={'y':128,'x1':48,'x2':1032,'width':1.5,'color':'#414d5d'}
+     else:
+      yearOld=next(t for t in old['drawn'] if t['text']==str(year));yearNew=next(t for t in new['drawn'] if t['text']==str(year));metricOld=[t for t in old['drawn'] if t['font']=='54px sans-serif'];metricNew=[t for t in new['drawn'] if t['font']=='54px sans-serif'];headOld=next(t for t in old['drawn'] if t['text']=='Top Albums');headNew=next(t for t in new['drawn'] if t['text']=='Top Albums')
+      gapsOld=[old['rules'][0]['y']-yearOld['bottom'],min(t['top'] for t in metricOld)-old['rules'][0]['y'],headOld['top']-max(t['bottom'] for t in metricOld)];gapsNew=[new['rules'][0]['y']-yearNew['bottom'],min(t['top'] for t in metricNew)-new['rules'][0]['y'],headNew['top']-max(t['bottom'] for t in metricNew)];assert [b-a for a,b in zip(gapsOld,gapsNew)]==[10,10,10]
+      assert {k:new['rules'][0][k] for k in ['x1','x2','width','color']}=={k:old['rules'][0][k] for k in ['x1','x2','width','color']}
      texts=[d['text'] for d in new['drawn']];assert not any('In Progress' in t or ' — ' in t for t in texts)
      if filtered:assert 'AOTY '+str(year) in texts and not any('Top Albums' in t or 'Releases Only' in t for t in texts) and not any(t in texts for t in ['Albums','Artists','Yearly Listening Report'])
      else:assert all(t in texts for t in ['Yearly Listening Report',str(year),'Albums','Artists','Top Albums']) and not any('AOTY' in t for t in texts)
@@ -48,14 +62,19 @@ async def main():
       dy=after['y']-before['y']
       for key in ['titleY','titleEnd','artistY','artistEnd','rankY']:assert after[key]-before[key]==dy,key
       if score:assert after['scoreY']-before['scoreY']==dy
-      if n==10 and after['group']==2:assert dy==0
+      assert dy==(0 if filtered or n<=6 else [10,5,0][after['group']]),(n,filtered,after['group'],dy)
+     for line in new['trace']['rowRules']:
+      afterGroup=line['afterGroup']+1;rankGlyphs=[t for t in new['drawn'] if t['text'] in [str(c['rank']) for c in new['trace']['cards'] if c['group']==afterGroup] and t['font']=='24px sans-serif'];assert min(t['top'] for t in rankGlyphs)-line['y']>=7
+      beforeCards=[c for c in new['trace']['cards'] if c['group']==line['afterGroup']]
+      if score:assert line['y']-max(c['scoreY']+c['starSize'] for c in beforeCards)>=8
      if n:
       firstRank=next(t for t in new['drawn'] if t['text']=='1' and t['font']=='32px sans-serif');lastHeader=title if filtered else next(t for t in new['drawn'] if t['text']=='Top Albums');assert firstRank['top']>lastHeader['bottom']+10
+      if filtered:assert new['rules'][0]['y']-title['bottom']>=24 and firstRank['top']-new['rules'][0]['y']>=10
      assert all(t['x']>=0 and t['x']+t['width']<=1081 for t in new['drawn'])
      if n==10 and filtered:assert new['trace']['cards'][9]['titleRows']==['マリアード・ベイ','ビー']
      if year==2026 and n==10:
-      name=('aoty-2026' if filtered else 'yearly-listening-report-2026')+('' if score else '-no-scores')+'.png';(OUT/name).write_bytes(base64.b64decode(new['png']))
-     results.append({'case':'Yearly header baseline comparison','year':year,'rated':n,'filtered':filtered,'score':score,'drawn':new['drawn'],'cards':new['trace']['cards']})
+      name=('aoty' if filtered else 'yearly')+('' if score else '-no-scores');(OUT/(name+'-before.png')).write_bytes(base64.b64decode(old['png']));(OUT/(name+'-after.png')).write_bytes(base64.b64decode(new['png']))
+     results.append({'case':'Yearly header baseline comparison','year':year,'rated':n,'filtered':filtered,'score':score,'before':{'drawn':old['drawn'],'cards':old['trace']['cards'],'rules':old['rules']},'after':{'drawn':new['drawn'],'cards':new['trace']['cards'],'rules':new['rules']}})
   await c.close()
   # The unchanged report UI still shows its original metrics/heading, with current prepared PNG sharing.
   for lang,width in [('ja',393),('en',1280)]:
@@ -75,6 +94,6 @@ async def main():
  protected={}
  for name in ['reports.js','reports.css','reports-model.js','archive-store.js','analytics.js','terms.html','privacy.html']:
   data=(ROOT/name).read_bytes();assert data==subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT),name;protected[name]='byte identical'
- assert (ROOT/'index.html').read_bytes().replace(b'reports-renderer.js?v=20261212-reports-10',b'reports-renderer.js?v=20261212-reports-09')==subprocess.check_output(['git','show',BASE+':index.html'],cwd=ROOT)
+ assert (ROOT/'index.html').read_bytes().replace(b'reports-renderer.js?v=20261212-reports-11',b'reports-renderer.js?v=20261212-reports-10')==subprocess.check_output(['git','show',BASE+':index.html'],cwd=ROOT)
  (OUT/'header-results.json').write_text(json.dumps({'status':'passed','baseline':BASE,'cases':results,'protected':protected,'pageErrors':errors,'externalRequests':external,'realDeviceAcceptance':False},ensure_ascii=False,indent=2)+'\n');print('PASS: 8 Weekly/Monthly pixel comparisons; 20 Yearly baseline comparisons; ja/en UI and sharing; unchanged controller and data paths')
 asyncio.run(main())
