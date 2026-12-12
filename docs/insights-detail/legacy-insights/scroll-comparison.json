@@ -1,0 +1,16 @@
+[
+  {
+    "phase": "baseline",
+    "headerBefore": 83,
+    "headerAfter": 83,
+    "headingRetained": true,
+    "artistRetained": true
+  },
+  {
+    "phase": "current",
+    "headerBefore": 83,
+    "headerAfter": 83,
+    "headingRetained": true,
+    "artistRetained": true
+  }
+]

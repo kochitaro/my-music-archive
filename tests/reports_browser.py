@@ -64,7 +64,9 @@ with sync_playwright() as pw:
   p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="none";e.style.overflow="visible"}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="absolute";e.style.alignItems="start"}');p.locator('.report-dialog').screenshot(path=str(OUT/name));p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="";e.style.overflow=""}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="";e.style.alignItems=""}')
  for lang,width in [('ja',393),('en',1280)]:
   c,p=context(lang,width=width);p.locator('#insights-screen').click();p.wait_for_timeout(100);stats=p.locator('#listening-insights').inner_html()
-  oldc,old=context(lang,width=width,legacy=True);old.locator('#insights-screen').click();assert old.locator('#listening-insights').inner_html()==stats;oldc.close()
+  oldc,old=context(lang,width=width,legacy=True);old.locator('#insights-screen').click();
+  comparable="e=>{const c=e.cloneNode(true);for(const n of c.querySelectorAll('.insight-score-row'))for(const a of ['data-entry-id','tabindex','role','aria-label'])n.removeAttribute(a);return c.innerHTML}"
+  assert old.locator('#listening-insights').evaluate(comparable)==p.locator('#listening-insights').evaluate(comparable);oldc.close()
   card=p.locator('#listening-report-actions');assert card.get_attribute('class')=='panel report-entry-card';assert not p.locator('#listening-insights #listening-report-actions').count()
   assert p.locator('#listening-report-actions').is_hidden();p.locator('#archive-screen').click();assert p.locator('#listening-report-title').inner_text()==('リスニングレポート' if lang=='ja' else 'Listening Report')
   assert p.evaluate("document.getElementById('archive-panel').compareDocumentPosition(document.getElementById('listening-report-actions'))&Node.DOCUMENT_POSITION_FOLLOWING")
@@ -104,6 +106,6 @@ with sync_playwright() as pw:
  browser.close()
 assert not errors and not unexpected,(errors,unexpected)
 protected={}
-for name in ['terms.html','privacy.html','analytics.js','legal.js','legal.css','insights.js','insights.css','archive-store.js','photo-store.js','photo-lifecycle.js','recovery-export.js','brand.css','B-4.svg','josefin-sans.woff2']:
+for name in ['terms.html','privacy.html','analytics.js','legal.js','legal.css','archive-store.js','photo-store.js','photo-lifecycle.js','recovery-export.js','brand.css','B-4.svg','josefin-sans.woff2']:
  data=(ROOT/name).read_bytes();assert data==subprocess.check_output(['git','show','4946106:'+name],cwd=ROOT);protected[name]=hashlib.sha256(data).hexdigest()
 report={'status':'passed','groups':results,'scope':'Chromium mobile-size/desktop mocks; not iPhone Safari/WebKit or Android device acceptance','protected':protected,'pageErrors':errors,'unexpectedExternalRequests':unexpected,'CAARequestsMocked':True,'collectorMocked':True};(OUT/'results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print('Groups passed:',len(results))

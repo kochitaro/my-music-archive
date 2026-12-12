@@ -1,0 +1,90 @@
+[
+  {
+    "months": 287,
+    "records": 918,
+    "renderCallMs": 9,
+    "initialFrameMs": 47,
+    "years": 24,
+    "width": 390,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 32.0,
+    "scrollTwoFramesMaxMs": 40
+  },
+  {
+    "months": 359,
+    "records": 1145,
+    "renderCallMs": 8,
+    "initialFrameMs": 47,
+    "years": 30,
+    "width": 390,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 32.0,
+    "scrollTwoFramesMaxMs": 42
+  },
+  {
+    "months": 479,
+    "records": 1527,
+    "renderCallMs": 12,
+    "initialFrameMs": 55,
+    "years": 40,
+    "width": 390,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 32.0,
+    "scrollTwoFramesMaxMs": 44
+  },
+  {
+    "months": 659,
+    "records": 2105,
+    "renderCallMs": 11,
+    "initialFrameMs": 65,
+    "years": 55,
+    "width": 390,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 32.0,
+    "scrollTwoFramesMaxMs": 38
+  },
+  {
+    "months": 659,
+    "records": 2105,
+    "renderCallMs": 10,
+    "initialFrameMs": 58,
+    "years": 55,
+    "width": 320,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 33.0,
+    "scrollTwoFramesMaxMs": 45
+  },
+  {
+    "months": 659,
+    "records": 2105,
+    "renderCallMs": 9,
+    "initialFrameMs": 55,
+    "years": 55,
+    "width": 375,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 32.0,
+    "scrollTwoFramesMaxMs": 38
+  },
+  {
+    "months": 659,
+    "records": 2105,
+    "renderCallMs": 12,
+    "initialFrameMs": 71,
+    "years": 55,
+    "width": 393,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 33.0,
+    "scrollTwoFramesMaxMs": 65
+  },
+  {
+    "months": 659,
+    "records": 2105,
+    "renderCallMs": 15,
+    "initialFrameMs": 62,
+    "years": 55,
+    "width": 430,
+    "maxRenderedBars": 17,
+    "scrollTwoFramesMedianMs": 32.0,
+    "scrollTwoFramesMaxMs": 52
+  }
+]

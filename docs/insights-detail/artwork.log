@@ -1,0 +1,1 @@
+[{"response": "success", "coverRequests": 1, "repeatedVisits": 5, "additionalRequests": 0, "observerResidue": 0, "PNGCalls": 0, "placeholderPreserved": false}, {"response": "fail", "coverRequests": 1, "repeatedVisits": 5, "additionalRequests": 0, "observerResidue": 0, "PNGCalls": 0, "placeholderPreserved": true}]
