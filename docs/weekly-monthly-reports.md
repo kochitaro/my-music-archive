@@ -167,3 +167,7 @@ Yearlyの年→線→数値→見出しの3つの余白を各10px拡大。上端
 ## 19. 共通集計ブロック・AOTY上位3作品の均等化
 
 W/MとYearly OFFの数字＋ラベルを各半領域の中央に揃え、集計の下線・中央縦線を共通描画で追加。YearlyのTop Albumsは6px下げ、ジャケット位置は維持した。AOTY上段を296pxで均等化し、4位以下の既存寸法・少数例外は維持。[描画座標・余白配分・前後4比較・限定検証](reports-summary-design/REPORT.md)を現行仕様とし、merge/本番反映をせず実機確認を待つ。
+
+## 20. Monthly/Weekly詳細連携・Yearly上段均等化
+
+共通のentryId/既存詳細adapter/復帰・再集計・PNG比較をW/Mへ適用。AOTYだけ集計値を省く例外を維持し、W/Mはfilter ONでも件数変化をPNGへ反映する。Yearly上段を264pxで均等化し、下段・共通集計・footerを維持。少数は上段264、従来の段数・中央配置計算・4位以下寸法を維持する解釈。[共通化/再生成条件・少数解釈・実寸・画像・限定検証](reports-period-details/REPORT.md)を現行とし、merge/本番反映をせず実機確認を待つ。

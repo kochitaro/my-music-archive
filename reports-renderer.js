@@ -138,7 +138,7 @@ async function render({model,score=true,resources,signal,external=true}){
   const rowCount=top.length>6?3:top.length>3?2:1,filtered=model.releaseOnly,headerShift=filtered?0:10;let artTop=filtered?176:302;
   for(let group=0;group<rowCount;group++){
    const begin=[0,3,6][group],count=Math.min([3,3,4][group],top.length-begin);
-   const sizes=group===0?(filtered?Array(count).fill(296):solo?[470]:rowCount===1?[332,304,304]:rowCount===2?[320,296,296]:[280,256,256]):Array(count).fill(group===1?(rowCount===2?(filtered?280:256):(filtered?240:216)):(filtered?212:192));
+   const sizes=group===0?Array(count).fill(filtered?296:264):Array(count).fill(group===1?(rowCount===2?(filtered?280:256):(filtered?240:216)):(filtered?212:192));
    const maxSize=Math.max(...sizes.slice(0,count)),size=sizes[0],gap=group===0?(count>1?(984-sizes.slice(0,count).reduce((a,b)=>a+b,0))/(count-1):0):(984-size*(group===1?3:4))/(group===1?2:3),cards=[];
    for(let index=0;index<count;index++){
     const i=begin+index,r=top[i].record,size=sizes[index],px=group===0?48+sizes.slice(0,index).reduce((a,b)=>a+b,0)+index*gap:(1080-count*size-(count-1)*gap)/2+index*(size+gap),py=artTop+maxSize-size;
@@ -151,7 +151,7 @@ async function render({model,score=true,resources,signal,external=true}){
    if(group<rowCount-1){trace.rowRules.push({afterGroup:group,y:infoBottom+(filtered?8:4)});artTop=infoBottom+40}
    else{
     // Redistribute row whitespace without moving the bottom row or footer.
-    const slack=Math.max(0,1398+headerShift-infoBottom),offset=rowCount<3?slack/2-headerShift:0,extra=rowCount===3?Math.min(filtered?58:32,slack/2)-headerShift/2:0;
+    const slack=Math.max(0,1398+headerShift-infoBottom),offset=rowCount<3?slack/2-headerShift:0,extra=rowCount===3?Math.min(filtered?58:40,slack/2)-headerShift/2:0;
     for(const card of aoty){const dy=offset+extra*card.group;for(const key of ['y','titleY','titleEnd','artistY','artistEnd','rankY'])card[key]+=dy;if(card.scoreY!==null)card.scoreY+=dy}
     for(const separator of trace.rowRules)separator.y+=offset+extra*separator.afterGroup;
    }
@@ -185,5 +185,5 @@ async function render({model,score=true,resources,signal,external=true}){
  return {blob,file:new File([blob],`mla-${mode.toLowerCase()}-${model.range.start}.png`,{type:'image/png'}),trace};
  }finally{c.width=c.height=1}
 }
-globalThis.MLAReportsRenderer={VERSION:8,render,createResources,STAR_PATH};
+globalThis.MLAReportsRenderer={VERSION:9,render,createResources,STAR_PATH};
 })();

@@ -1,7 +1,7 @@
 /* Report modal: one read-only model, separate reading view and prepared PNG. */
 (()=>{'use strict';
 let active=null,sessionPreferences=null;
-const VERSION=8;
+const VERSION=9;
 function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date()}){
  if(active){active.focus();return}
  const M=globalThis.MLAReportsModel,R=globalThis.MLAReportsRenderer;
@@ -79,13 +79,13 @@ function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date(
   function appendRows(limit){
    const added=[],fragment=document.createDocumentFragment();
    for(const row of model.rows.slice(albumList.childElementCount,limit)){
-    const r=row.record,item=el('li','report-album'),cover=el('div','report-cover'),meta=el('div','report-album-meta');item.dataset.entryId=r.entryId;if(row.rank!==null)item.dataset.rank=String(row.rank);if(model.range.mode==='yearly'&&typeof openRecord==='function'){item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',t((r.title||'アルバム')+'の詳細を開く','Open details: '+(r.title||'album')))}
+    const r=row.record,item=el('li','report-album'),cover=el('div','report-cover'),meta=el('div','report-album-meta');item.dataset.entryId=r.entryId;if(row.rank!==null)item.dataset.rank=String(row.rank);if(typeof openRecord==='function'){item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',t((r.title||'アルバム')+'の詳細を開く','Open details: '+(r.title||'album')))}
     cover.setAttribute('role','img');cover.setAttribute('aria-label',r.title||t('ジャケット','Album artwork'));cover.textContent='♫';added.push({cover,record:r});
     meta.append(el('h4','report-album-title',r.title||t('タイトル未設定','Untitled')),el('p','report-album-artist',r.artist||t('アーティスト不明','Unknown Artist')));if(snapshot.score)meta.append(rating(row.score));item.append(cover,meta);fragment.append(item);
    }
    albumList.append(fragment);showMore.hidden=model.range.mode!=='yearly'||albumList.childElementCount>=model.rows.length;return added;
   }
-  if(model.range.mode==='yearly'&&typeof openRecord==='function'){
+  if(typeof openRecord==='function'){
    let gesture=null;
    albumList.onpointerdown=event=>{if(event.isPrimary&&event.button===0)gesture={id:event.target.closest('.report-album')?.dataset.entryId,x:event.clientX,y:event.clientY,moved:false}};
    albumList.onpointermove=event=>{if(gesture&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>10)gesture.moved=true};albumList.onpointercancel=()=>{if(gesture)gesture.moved=true};
@@ -99,7 +99,7 @@ function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date(
  }
  const artworkKey=record=>record.photo||(record.id?'https://coverartarchive.org/release-group/'+encodeURIComponent(record.id)+'/front-250':'');
  function sameRows(a,b,showScore=true,includeRank=false){return a.length===b.length&&a.every((row,i)=>{const next=b[i],r=row.record,n=next.record;return r.entryId===n.entryId&&r.title===n.title&&r.artist===n.artist&&artworkKey(r)===artworkKey(n)&&(!showScore||row.score===next.score)&&(!includeRank||row.rank===next.rank)})}
- function samePNG(a,b){return a&&a.topTitle===b.topTitle&&a.releaseYear===b.releaseYear&&a.releaseOnly===b.releaseOnly&&(b.releaseOnly||a.total===b.total&&a.artists===b.artists)&&sameRows(a.top,b.top,preferences.score)}
+ function samePNG(a,b){return a&&a.topTitle===b.topTitle&&a.releaseYear===b.releaseYear&&a.releaseOnly===b.releaseOnly&&(b.range.mode==='yearly'&&b.releaseOnly||a.total===b.total&&a.artists===b.artists)&&sameRows(a.top,b.top,preferences.score)}
  function captureReturn(id){
   const top=heading.getBoundingClientRect().bottom,bottom=dialog.getBoundingClientRect().bottom;
   const visible=[...reading.querySelectorAll('.report-album')].map(item=>({id:item.dataset.entryId,offset:item.getBoundingClientRect().top-top,bottom:item.getBoundingClientRect().bottom})).filter(item=>item.bottom>top&&item.offset<bottom-top);
@@ -128,7 +128,7 @@ function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date(
   coverPause?.(false);restoreReturn(state);shareButton.disabled=!prepared;
  }
  async function openDetail(id){
-  if(closed||detailPending||sharing||!prepared||range.mode!=='yearly'||typeof openRecord!=='function')return;
+  if(closed||detailPending||sharing||!prepared||typeof openRecord!=='function')return;
   const state=captureReturn(id),visibility=modal.style.visibility;detailPending=true;detailAbort=new AbortController();shareButton.disabled=true;let result,error;
   try{
    // Create a detail lease before pausing list leases, so a shared request survives.
@@ -170,7 +170,7 @@ function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date(
   finally{sharing=false;if(!closed){for(const control of controls)control.disabled=false;showLabels();shareButton.disabled=!prepared}}
  };
  function close(){if(closed||detailPending)return;closed=true;invalidate();resources.dispose();modal.remove();document.removeEventListener('keydown',keyboard);window.removeEventListener('storage',storage);languageControl?.removeEventListener('change',languageChanged);if(shell)shell.inert=wasInert;Object.assign(document.body.style,bodyStyle);window.scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'});previousFocus?.focus({preventScroll:true});active=null}
- function keyboard(event){if(detailPending)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close()}if(event.key==='Tab'){const list=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],summary')].filter(n=>!n.hidden&&!n.closest('[hidden]')),first=list[0],last=list.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}}
+ function keyboard(event){if(detailPending)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close()}if(event.key==='Tab'){const list=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],summary,[tabindex="0"]')].filter(n=>!n.hidden&&!n.closest('[hidden]')),first=list[0],last=list.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}}
  function storage(event){if(event.key!==null&&event.key!==M.SETTINGS_KEY)return;if(sharing||detailPending)return;sessionPreferences=null;preferences=readPreferences();preferenceFailure=false;showLabels();schedule()}
  function languageChanged(){if(sharing||detailPending)return;showLabels();schedule()}
  const languageControl=document.getElementById('ui-language');languageControl?.addEventListener('change',languageChanged);window.addEventListener('storage',storage);document.addEventListener('keydown',keyboard);

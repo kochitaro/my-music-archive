@@ -65,7 +65,7 @@ async def main():
      assert max(c['scoreY']+c['starSize']+5 if c['scoreY'] is not None else c['artistEnd']+8 for c in before)<rule['y']
      assert min(c['rankY']-c['rankSize'] for c in after)>rule['y']
     if len(trace['cards'])==10:
-     assert [c['size'] for c in trace['cards']]==([296,296,296,240,240,240,212,212,212,212] if model['releaseOnly'] else [280,256,256,216,216,216,192,192,192,192])
+     assert [c['size'] for c in trace['cards']]==([296,296,296,240,240,240,212,212,212,212] if model['releaseOnly'] else [264,264,264,216,216,216,192,192,192,192])
    assert await p.locator('.report-dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
    assert await p.evaluate("async()=>{const a=new Uint8Array(await latest.file.arrayBuffer()),b=new Uint8Array(await(await fetch(document.querySelector('.report-preview').src)).arrayBuffer());return a.length===b.length&&a.every((x,i)=>x===b[i])}")
    return model
@@ -118,7 +118,7 @@ async def main():
     if not await p.locator('#report-score').is_checked():await p.locator('#report-score').check();await ready(p)
     m=await check(p);cards=await p.evaluate('latest.trace.cards');assert len(cards)==min(n,10)
     if n==10:
-     assert [c['group'] for c in cards]==[0,0,0,1,1,1,2,2,2,2];assert cards[0]['x']<cards[1]['x']<cards[2]['x'];assert (cards[0]['size']==cards[1]['size'] if m['releaseOnly'] else cards[0]['size']>cards[1]['size']) and cards[1]['size']==cards[2]['size']>cards[3]['size']==cards[4]['size']==cards[5]['size']>cards[6]['size']==cards[7]['size']==cards[8]['size']==cards[9]['size']
+     assert [c['group'] for c in cards]==[0,0,0,1,1,1,2,2,2,2];assert cards[0]['x']<cards[1]['x']<cards[2]['x'];assert cards[0]['size']==cards[1]['size'] and cards[1]['size']==cards[2]['size']>cards[3]['size']==cards[4]['size']==cards[5]['size']>cards[6]['size']==cards[7]['size']==cards[8]['size']==cards[9]['size']
      await png(p,'aoty-ten.png')
     if n in [0,1,2,4,6,8]:await png(p,'aoty-count'+str(n)+'.png')
     await p.locator('#report-score').uncheck();await ready(p);assert all(c['scoreY'] is None for c in await p.evaluate('latest.trace.cards'));await check(p);await p.locator('.report-close').click()
