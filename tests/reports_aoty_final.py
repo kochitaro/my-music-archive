@@ -1,9 +1,9 @@
 """AOTY-only ordinal, Japanese wrapping and margins; previous renderer comparison."""
-import asyncio,base64,json,mimetypes,subprocess
+import asyncio,base64,json,mimetypes,subprocess,os
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-detail-final'
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('MLA_REPORT_EVIDENCE_DIR',str(ROOT/'docs/reports-detail-final')))
 BASE='dc18f9fc9e078e48b9b6236ca49297f77b342983'
 async def main():
  results=[]
@@ -35,8 +35,11 @@ async def main():
     old,new=value['observations'];cards=new['trace']['cards'];assert value['modelRanks']==[1]*10
     assert [c['rank'] for c in cards]==list(range(1,11)) and [c['entryId'] for c in cards]==value['ids']
     assert [c['size'] for c in cards]==[c['size'] for c in old['trace']['cards']]
-    assert next(t['top'] for t in new['drawn'] if t['text']=='1')>next(t['bottom'] for t in new['drawn'] if t['text'].startswith('Top Albums'))+10
-    assert next(t['top'] for t in new['drawn'] if t['text'].startswith('Top Albums'))>next(t['bottom'] for t in new['drawn'] if t['text'].startswith('AOTY'))+20
+    texts=[t['text'] for t in new['drawn']]
+    assert any(t.startswith('Top Albums') for t in texts)==(not filtered)
+    heading=next(t for t in new['drawn'] if t['text']==('AOTY 2026' if filtered else 'Top Albums'))
+    assert next(t['top'] for t in new['drawn'] if t['text']=='1')>heading['bottom']+10
+    if not filtered:assert 'Yearly Listening Report' in texts and '2026' in texts and not any(t.startswith('AOTY') for t in texts)
     for c in cards:
      for rows in [c['titleRows'],c['artistRows']]:
       assert all(not r.startswith(tuple('ー、。，．・？！）」』】')) for r in rows),rows
