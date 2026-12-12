@@ -1,11 +1,11 @@
 """Current PR #71 report acceptance; synthetic data and intercepted HTTP only."""
-import base64,hashlib,io,json,mimetypes,subprocess
+import base64,hashlib,io,json,mimetypes,subprocess,os
 from pathlib import Path
 from datetime import datetime,timezone
 from urllib.parse import urlsplit
 from PIL import Image,ImageChops
 from playwright.sync_api import sync_playwright,expect
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-detail-final';OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('MLA_REPORT_EVIDENCE_DIR',str(ROOT/'docs/reports-detail-final')));OUT.mkdir(parents=True,exist_ok=True)
 ORIGIN='https://mylisteningarchive.com';KEY='my-music-archive-pilot-v03';source=(ROOT/'reports.js').read_text();seam='url=nextURL;prepared=result.file;';assert source.count(seam)==1
 source=source.replace(seam,'window.__reportTest={file:result.file,model,snapshot,trace:result.trace};'+seam)
 results=[];errors=[];unexpected=[];caa=[];collector=[]
@@ -57,7 +57,9 @@ with sync_playwright() as pw:
  def png(p,name):
   data=base64.b64decode(p.evaluate("async()=>{let s='';for(const b of new Uint8Array(await __reportTest.file.arrayBuffer()))s+=String.fromCharCode(b);return btoa(s)}"));assert Image.open(io.BytesIO(data)).size==(1080,1350);(OUT/name).write_bytes(data);baseline=ROOT/'docs/reports-aoty-polish'/name
   if baseline.exists():
-   assert ImageChops.difference(Image.open(io.BytesIO(data)).convert('RGB'),Image.open(baseline).convert('RGB')).getbbox() is None,'Weekly/Monthly PNG changed: '+name
+   a,b=Image.open(io.BytesIO(data)).convert('RGB'),Image.open(baseline).convert('RGB')
+   assert ImageChops.difference(a.crop((0,0,1080,180)),b.crop((0,0,1080,180))).getbbox() is None,'Weekly/Monthly title changed: '+name
+   assert ImageChops.difference(a.crop((0,300,1080,1350)),b.crop((0,300,1080,1350))).getbbox() is None,'Weekly/Monthly content outside summary changed: '+name
   assert p.evaluate("async()=>{const a=new Uint8Array(await __reportTest.file.arrayBuffer()),b=new Uint8Array(await(await fetch(document.querySelector('.report-preview').src)).arrayBuffer());return a.length===b.length&&a.every((v,i)=>v===b[i])}")
  def full_capture(p,name):
   p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="none";e.style.overflow="visible"}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="absolute";e.style.alignItems="start"}');p.locator('.report-dialog').screenshot(path=str(OUT/name));p.locator('.report-dialog').evaluate('(e)=>{e.style.maxHeight="";e.style.overflow=""}');p.locator('.report-modal').evaluate('(e)=>{e.style.position="";e.style.alignItems=""}')

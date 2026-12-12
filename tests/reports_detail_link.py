@@ -1,11 +1,11 @@
 """Yearly -> existing details/edit -> Yearly; synthetic IDB data and intercepted HTTP only."""
-import asyncio,base64,io,json,mimetypes,time
+import asyncio,base64,io,json,mimetypes,time,os
 from datetime import datetime,timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image
 from playwright.async_api import async_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/reports-detail-final';OUT.mkdir(exist_ok=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('MLA_REPORT_EVIDENCE_DIR',str(ROOT/'docs/reports-detail-final')));OUT.mkdir(exist_ok=True)
 ORIGIN='https://report-details.invalid';KEY='my-music-archive-pilot-v03'
 source=(ROOT/'reports.js').read_text().replace('url=nextURL;prepared=result.file;','window.latestReport={model,snapshot,file:result.file,trace:result.trace};url=nextURL;prepared=result.file;').replace('renderedModel=model;','window.readingModel=model;renderedModel=model;')
 image=io.BytesIO();Image.new('RGB',(250,250),'#97c4ce').save(image,format='PNG');COVER=image.getvalue()
