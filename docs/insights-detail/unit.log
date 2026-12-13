@@ -1,0 +1,45 @@
+✔ listening independent totals and no mutation (13.479579ms)
+✔ collection independent totals and no mutation (0.547794ms)
+✔ live independent totals and no mutation (0.277583ms)
+✔ classifications trim, fold case and deduplicate each record (1.843699ms)
+✔ live artists count shows, never infer from title (0.477855ms)
+✔ stable top 30, short and empty rankings (2.947531ms)
+✔ pie preserves sums and top fifteen across boundaries (0.492874ms)
+✔ strict date precision and leap boundaries (0.224855ms)
+✔ time includes year-only yearly, no invented January; periods and boundaries (0.637942ms)
+✔ future and empty dates never become current; year pagination (0.489109ms)
+✔ release year and decade boundaries; unknown excluded (0.682765ms)
+✔ listening decade cases: numeric descending, unchanged sums and immutable inputs (0.852175ms)
+✔ collection decade cases: numeric descending, unchanged sums and immutable inputs (2.049727ms)
+✔ area counts remain independent (0.424529ms)
+✔ timeline excludes prehistory but retains gaps and empty states (0.851049ms)
+✔ score ranking zero, unknown dates, ties, duplicate records and available years (0.718463ms)
+✔ layout defaults, independent areas, unknown/duplicate IDs and future additions (0.945421ms)
+✔ monthly paging reaches record start; gaps and scale inputs remain intact (0.731173ms)
+✔ live continuous months start at first dated month and retain gaps through now (0.832086ms)
+✔ period colors are stable identities, adjacent periods differ, palette cycles (0.507007ms)
+✔ existing Live layout gains score at end; reset defaults place score second (0.267944ms)
+✔ Live all-period score ranking preserves duplicates, zero, stable ties and unknown dates (0.328881ms)
+✔ Collection score source and filters use independent purchase records (0.356261ms)
+✔ saved Collection layout retains all eight items and appends score; reset places it second (0.248172ms)
+✔ strict complete dates, real calendar, early years and leap years (5.50412ms)
+✔ Monday-Sunday, year transition, month ends, DST-independent days (0.588551ms)
+✔ past/current periods, future rejection, direct month and navigation (1.008341ms)
+✔ all records, stable existing ranking, unrated last, zero rated and duplicate records (1.499695ms)
+✔ Weekly and Monthly PNGs have at most five rated records, viewing is unlimited (2.583527ms)
+✔ zero to five, unrated only, insufficient scored entries and missing complete dates (0.546987ms)
+✔ score preference survives removal of legacy Top Labels setting without archive migration (0.317163ms)
+✔ optional release filter uses stored partial release date and preserves ranking/count definitions (9.384056ms)
+✔ release year comes from Monday/month start, including both year boundaries (0.500048ms)
+✔ release preference is optional v1 field; old score choice and key are preserved (0.343135ms)
+✔ local calendar period and release year do not depend on timezone parsing (333.98942ms)
+✔ yearly periods cover complete calendar years, leap day, navigation and future exclusion (0.487732ms)
+✔ yearly ranking is global and top10, complete dates only, filter before all statistics (13.961775ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 603.142214

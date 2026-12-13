@@ -1,0 +1,264 @@
+{
+  "status": "passed",
+  "baseline": "03e0e264cde6e2012241f0d8e68142467541b9f6",
+  "mockImageDelayMs": 25,
+  "rasterByteIncrease": 699840,
+  "rasterRatio": 1.12,
+  "rows": [
+    {
+      "name": "before",
+      "kind": "network250",
+      "filtered": false,
+      "coldMs": 383,
+      "warmMs": 15.899999999441206,
+      "PNGBytes": 127255,
+      "imageSize": [
+        1080,
+        1350
+      ],
+      "pixelBytes": 5832000,
+      "coldCache": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 10,
+        "thumbnailBytes": 1128960,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "disposed": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "JSHeapBefore": 2444460,
+      "JSHeapAfter": 2243020,
+      "coverRequests": 10
+    },
+    {
+      "name": "after",
+      "kind": "network250",
+      "filtered": false,
+      "coldMs": 337.40000000037253,
+      "warmMs": 16.299999999813735,
+      "PNGBytes": 123605,
+      "imageSize": [
+        1080,
+        1512
+      ],
+      "pixelBytes": 6531840,
+      "coldCache": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 10,
+        "thumbnailBytes": 1128960,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "disposed": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "JSHeapBefore": 2243020,
+      "JSHeapAfter": 2556852,
+      "coverRequests": 10
+    },
+    {
+      "name": "before",
+      "kind": "network250",
+      "filtered": true,
+      "coldMs": 337.6000000005588,
+      "warmMs": 19,
+      "PNGBytes": 136179,
+      "imageSize": [
+        1080,
+        1350
+      ],
+      "pixelBytes": 5832000,
+      "coldCache": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 10,
+        "thumbnailBytes": 1128960,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "disposed": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "JSHeapBefore": 2556852,
+      "JSHeapAfter": 2776440,
+      "coverRequests": 10
+    },
+    {
+      "name": "after",
+      "kind": "network250",
+      "filtered": true,
+      "coldMs": 338,
+      "warmMs": 25.600000000558794,
+      "PNGBytes": 141467,
+      "imageSize": [
+        1080,
+        1512
+      ],
+      "pixelBytes": 6531840,
+      "coldCache": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 10,
+        "decodedBytes": 2500000,
+        "thumbnailCount": 10,
+        "thumbnailBytes": 1128960,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "disposed": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "JSHeapBefore": 2776440,
+      "JSHeapAfter": 2424120,
+      "coverRequests": 10
+    },
+    {
+      "name": "before",
+      "kind": "saved1600",
+      "filtered": true,
+      "coldMs": 38.59999999962747,
+      "warmMs": 17,
+      "PNGBytes": 136178,
+      "imageSize": [
+        1080,
+        1350
+      ],
+      "pixelBytes": 5832000,
+      "coldCache": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 1,
+        "decodedBytes": 10240000,
+        "thumbnailCount": 1,
+        "thumbnailBytes": 112896,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "disposed": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "JSHeapBefore": 2424120,
+      "JSHeapAfter": 2607352,
+      "coverRequests": 0
+    },
+    {
+      "name": "after",
+      "kind": "saved1600",
+      "filtered": true,
+      "coldMs": 40.39999999944121,
+      "warmMs": 20.300000000745058,
+      "PNGBytes": 141466,
+      "imageSize": [
+        1080,
+        1512
+      ],
+      "pixelBytes": 6531840,
+      "coldCache": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 1,
+        "decodedBytes": 10240000,
+        "thumbnailCount": 1,
+        "thumbnailBytes": 112896,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "disposed": {
+        "active": 0,
+        "peakActive": 1,
+        "pending": 0,
+        "decodedCount": 0,
+        "decodedBytes": 0,
+        "thumbnailCount": 0,
+        "thumbnailBytes": 0,
+        "concurrencyLimit": 2,
+        "decodedLimit": 10,
+        "decodedByteLimit": 16777216,
+        "thumbnailLimit": 24
+      },
+      "JSHeapBefore": 2607352,
+      "JSHeapAfter": 2799000,
+      "coverRequests": 0
+    }
+  ],
+  "pageErrors": [],
+  "realDeviceAcceptance": false,
+  "memoryScope": "RGBA estimate plus JS heap snapshots; not peak/process/canvas/GPU memory"
+}

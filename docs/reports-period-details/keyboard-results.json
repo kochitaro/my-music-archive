@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "period": "yearly",
+      "language": "ja",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    },
+    {
+      "period": "yearly",
+      "language": "en",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    },
+    {
+      "period": "monthly",
+      "language": "ja",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": true
+    },
+    {
+      "period": "monthly",
+      "language": "en",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    },
+    {
+      "period": "weekly",
+      "language": "ja",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    },
+    {
+      "period": "weekly",
+      "language": "en",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    },
+    {
+      "period": "cross-weekly",
+      "language": "ja",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    },
+    {
+      "period": "cross-weekly",
+      "language": "en",
+      "case": "Tab enters/wraps rows; Enter/Escape returns without regeneration; Archive existing edit/save remains usable",
+      "modeSwitchRoutesVerified": false
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedRequests": [],
+  "realDeviceAcceptance": false
+}

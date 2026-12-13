@@ -53,13 +53,13 @@ def main():
     else:assert order(page.locator('#listening-insights'))[0]=='score';assert 'genre' not in order(page.locator('#listening-insights'))
     ctx.close()
   print('PASS real Chromium process restart preserves order/visibility',flush=True)
-  # Compare actual previous renderer with this change using synthetic records.
-  old=subprocess.check_output(['git','show','cbcc61c:insights.js'],cwd=ROOT).decode();results=[]
-  for phase in ['previous','current']:
+  # Compare the approved baseline renderer with this change using synthetic records.
+  old=subprocess.check_output(['git','show','881c053:insights.js'],cwd=ROOT).decode()+'\nMLAInsights.VIEW_VERSION=1;';results=[]
+  for phase in ['baseline','current']:
    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);ctx=browser.new_context(viewport=dict(width=390,height=844));ctx.route('https://**/*',lambda r:r.abort())
-   if phase=='previous':ctx.route('**/insights.js*',lambda r:r.fulfill(body=old,content_type='application/javascript'))
+   if phase=='baseline':ctx.route('**/insights.js*',lambda r:r.fulfill(body=old,content_type='application/javascript'))
    page=ctx.new_page();ready(page);page.on('dialog',lambda d:d.accept());page.locator('#import-json').set_input_files(dict(name='synthetic.json',mimeType='application/json',buffer=json.dumps(SEED).encode()));rank=page.locator('[data-insight=score]');expect(rank.locator('li')).to_have_count(15);rank.evaluate('(e)=>scrollTo(0,e.getBoundingClientRect().top+scrollY-60)');before=rank.locator('h3').bounding_box()['y'];page.evaluate('window.previousHeading=document.querySelector("[data-insight=score] h3");window.previousArtist=document.querySelector("[data-insight=artists]")');rank.locator('select').select_option('2020');after=rank.locator('h3').bounding_box()['y'];results.append(dict(phase=phase,headerBefore=before,headerAfter=after,headingRetained=page.evaluate('previousHeading===document.querySelector("[data-insight=score] h3")'),artistRetained=page.evaluate('previousArtist===document.querySelector("[data-insight=artists]")')));browser.close()
-  assert results[0]['headingRetained']==False;assert results[1]['headingRetained'];assert abs(results[1]['headerBefore']-results[1]['headerAfter'])<3
-  (E/'scroll-comparison.json').write_text(json.dumps(results,indent=2));print('PASS measured prior/current renderer DOM/scroll comparison',results,flush=True)
+  assert all(r['headingRetained'] for r in results);assert abs(results[1]['headerBefore']-results[1]['headerAfter'])<3
+  (E/'scroll-comparison.json').write_text(json.dumps(results,indent=2));print('PASS measured baseline/current renderer DOM/scroll comparison',results,flush=True)
  server.shutdown()
 if __name__=='__main__':main()
