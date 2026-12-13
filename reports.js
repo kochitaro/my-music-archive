@@ -11,7 +11,7 @@ function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date(
  const svg=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);return n};
  function icon(path){const n=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'});n.append(svg('path',{d:path}));return n}
  function readPreferences(){if(sessionPreferences)return M.settings(sessionPreferences);try{return M.settings(JSON.parse(localStorage.getItem(M.SETTINGS_KEY)))}catch{return M.settings(null)}}
- let coverCleanup=null,coverPause=null,yearlyVisible=30,readingKey=null,renderedModel=null,detailPending=false,detailAbort=null,pendingRestore=null;
+ let coverCleanup=null,coverPause=null,yearlyVisible=30,readingKey=null,renderedModel=null,detailPending=false,detailAbort=null,pendingRestore=null,backdropPointer=null;
  let preferences=readPreferences(),anchor=M.today(now()),range=M.period(mode,anchor,anchor),epoch=0,timer=0,abort=null,prepared=null,url=null,sharing=false,closed=false,resources=R.createResources(),preferenceFailure=!!sessionPreferences;
  const previousFocus=document.activeElement,scroll={x:scrollX,y:scrollY},shell=document.querySelector('main.shell'),wasInert=shell?.inert;
  const bodyStyle={position:document.body.style.position,top:document.body.style.top,width:document.body.style.width};
@@ -169,12 +169,24 @@ function open({mode='weekly',getRecords,getLanguage,openRecord,now=()=>new Date(
   catch(error){if(!closed){if(error.name==='AbortError')setStatus();else{setStatus(t('共有できませんでした。再度操作するか画像を長押しして保存してください。','Sharing failed. Retry, or touch and hold the image to save it.'));preview.scrollIntoView({block:'center'})}}}
   finally{sharing=false;if(!closed){for(const control of controls)control.disabled=false;showLabels();shareButton.disabled=!prepared}}
  };
- function close(){if(closed||detailPending)return;closed=true;invalidate();resources.dispose();modal.remove();document.removeEventListener('keydown',keyboard);window.removeEventListener('storage',storage);languageControl?.removeEventListener('change',languageChanged);if(shell)shell.inert=wasInert;Object.assign(document.body.style,bodyStyle);window.scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'});previousFocus?.focus({preventScroll:true});active=null}
+ function close(){if(closed||detailPending)return;backdropPointer=null;closed=true;invalidate();resources.dispose();modal.remove();document.removeEventListener('keydown',keyboard);window.removeEventListener('storage',storage);languageControl?.removeEventListener('change',languageChanged);if(shell)shell.inert=wasInert;Object.assign(document.body.style,bodyStyle);window.scrollTo({left:scroll.x,top:scroll.y,behavior:'instant'});previousFocus?.focus({preventScroll:true});active=null}
  function keyboard(event){if(detailPending)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();close()}if(event.key==='Tab'){const list=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled),a[href],summary,[tabindex="0"]')].filter(n=>!n.hidden&&!n.closest('[hidden]')),first=list[0],last=list.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}}
  function storage(event){if(event.key!==null&&event.key!==M.SETTINGS_KEY)return;if(sharing||detailPending)return;sessionPreferences=null;preferences=readPreferences();preferenceFailure=false;showLabels();schedule()}
  function languageChanged(){if(sharing||detailPending)return;showLabels();schedule()}
  const languageControl=document.getElementById('ui-language');languageControl?.addEventListener('change',languageChanged);window.addEventListener('storage',storage);document.addEventListener('keydown',keyboard);
- closeButton.onclick=close;modal.onclick=event=>{if(event.target===modal)close()};
+ // Committing a period can move the dialog between pointerup and click. A
+ // retargeted click must keep the original intent, not dismiss an inside tap.
+ const pointerArea=target=>target===modal?'backdrop':target.closest?.('.report-close')===closeButton?'close':'inside';
+ modal.onpointerdown=event=>{backdropPointer=event.isPrimary&&event.button===0?{id:event.pointerId,start:pointerArea(event.target),end:null,x:event.clientX,y:event.clientY,moved:false}:null};
+ const trackBackdropMove=event=>{if(backdropPointer?.id===event.pointerId&&Math.hypot(event.clientX-backdropPointer.x,event.clientY-backdropPointer.y)>10)backdropPointer.moved=true};
+ modal.onpointermove=trackBackdropMove;
+ modal.onpointerup=event=>{if(backdropPointer?.id===event.pointerId){trackBackdropMove(event);backdropPointer.end=pointerArea(event.target)}else backdropPointer=null};
+ modal.onpointercancel=()=>{backdropPointer=null};
+ closeButton.onclick=close;
+ modal.onclick=event=>{
+  const gesture=backdropPointer;backdropPointer=null;
+  if(event.target===modal&&gesture&&!gesture.moved&&(gesture.start==='close'||gesture.start==='backdrop'&&gesture.end==='backdrop'))close();
+ };
  document.body.append(modal);if(shell)shell.inert=true;Object.assign(document.body.style,{position:'fixed',top:-scroll.y+'px',width:'100%'});active=dialog;showLabels();closeButton.focus({preventScroll:true});generate();
 }
 globalThis.MLAReports={VERSION,open};
