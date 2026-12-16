@@ -1,0 +1,164 @@
+{
+  "browser": "system Chromium",
+  "base": "http://127.0.0.1:33089",
+  "baseline": "http://127.0.0.1:38777",
+  "results": [
+    "initial closed; keyboard summary; closed descendants cannot focus",
+    "12 rapid switches = 12 existing events; same selection no-op; native radio keyboard; translation and persisted language; reload closes backup",
+    "real JSON import/export exact including photos and unknown fields; CSV six rows; cancel and invalid JSON preserve IDB; reload exact",
+    "disclosure and language changes preserve archive/photos (settings updates remain existing behavior)",
+    "post-publication restore failure and resumed restore expose notice and recovery; language keeps manually closed state",
+    "editor reload protection and storage-read failure expose recovery controls",
+    "protected reload normal path; top button auto show / idle hide / explicit reveal / destination focus",
+    "24 layout conditions: 320/393/1280 × JP/EN × 100/200% × closed/open; no horizontal overflow, centered logo/screens, footer clear of toolbar",
+    "reduced motion disables added transitions/animations; keyboard focus indicator visible",
+    "zero browser page errors; all external HTTPS requests blocked; baseline screenshots from exact HEAD"
+  ],
+  "layouts": [
+    [
+      320,
+      "ja",
+      1,
+      false
+    ],
+    [
+      320,
+      "ja",
+      1,
+      true
+    ],
+    [
+      320,
+      "ja",
+      2,
+      false
+    ],
+    [
+      320,
+      "ja",
+      2,
+      true
+    ],
+    [
+      320,
+      "en",
+      1,
+      false
+    ],
+    [
+      320,
+      "en",
+      1,
+      true
+    ],
+    [
+      320,
+      "en",
+      2,
+      false
+    ],
+    [
+      320,
+      "en",
+      2,
+      true
+    ],
+    [
+      393,
+      "ja",
+      1,
+      false
+    ],
+    [
+      393,
+      "ja",
+      1,
+      true
+    ],
+    [
+      393,
+      "ja",
+      2,
+      false
+    ],
+    [
+      393,
+      "ja",
+      2,
+      true
+    ],
+    [
+      393,
+      "en",
+      1,
+      false
+    ],
+    [
+      393,
+      "en",
+      1,
+      true
+    ],
+    [
+      393,
+      "en",
+      2,
+      false
+    ],
+    [
+      393,
+      "en",
+      2,
+      true
+    ],
+    [
+      1280,
+      "ja",
+      1,
+      false
+    ],
+    [
+      1280,
+      "ja",
+      1,
+      true
+    ],
+    [
+      1280,
+      "ja",
+      2,
+      false
+    ],
+    [
+      1280,
+      "ja",
+      2,
+      true
+    ],
+    [
+      1280,
+      "en",
+      1,
+      false
+    ],
+    [
+      1280,
+      "en",
+      1,
+      true
+    ],
+    [
+      1280,
+      "en",
+      2,
+      false
+    ],
+    [
+      1280,
+      "en",
+      2,
+      true
+    ]
+  ],
+  "pageErrors": []
+}

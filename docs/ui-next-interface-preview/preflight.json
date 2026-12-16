@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-16",
+  "base": "4780348773885dc260e85db84c1d157ee5f13b8c",
+  "developmentBranch": "ui/next-interface",
+  "deploymentBranch": "deploy/ui-next-interface",
+  "deploymentBranchInitiallyAbsent": true,
+  "sourceDistributedChanges": [
+    "index.html",
+    "mobile-navigation.js"
+  ],
+  "publicFileCount": 29,
+  "sourceDistExact": true,
+  "navigationVersion": "20261216-next-ui-01",
+  "existingEvidenceReused": true,
+  "fullRegressionRepeated": false,
+  "operatorConfirmedCloudflare": {
+    "project": "my-listening-archive",
+    "productionBranch": "deploy/holding-page",
+    "productionAutomaticDeployments": false,
+    "previewMode": "custom",
+    "previewIncludes": [
+      "deploy/preview",
+      "deploy/ui-next-interface"
+    ],
+    "previewExcludes": [],
+    "buildCommand": "node scripts/build-static.cjs",
+    "output": "dist",
+    "previewAccessEnabled": true
+  },
+  "configEvidence": "Operator reported saved settings; no independent Cloudflare API access in this environment",
+  "productionDeploymentBaseline": "77c89794-6e65-4ae1-aa6e-94d73d107358",
+  "protectedGitRefs": {
+    "main": "76a542ad14b84bf1d3bc52c61abda9021434ce9f",
+    "feat/listening-weekly-monthly-reports": "4780348773885dc260e85db84c1d157ee5f13b8c",
+    "deploy/preview": "c3bd2f48e8a6c43ed7a4031f4587e578aa1e25a9",
+    "deploy/holding-page": "3cfb40b0a4a52f652b0873b326fcc7cde88d8222",
+    "deploy/legacy-pages": "bb1a7e9c7717d0656894496ec8183a5205424410"
+  },
+  "existingPreview": "https://11f0300f.my-listening-archive.pages.dev/",
+  "noCloudflareConfigMutation": true,
+  "noTokenIssued": true
+}

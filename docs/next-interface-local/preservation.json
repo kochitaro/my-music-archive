@@ -1,0 +1,16 @@
+{
+  "base": "4780348773885dc260e85db84c1d157ee5f13b8c",
+  "branch": "ui/next-interface",
+  "modifiedTrackedFiles": [
+    "index.html",
+    "mobile-navigation.js"
+  ],
+  "originalCheckoutHead": "fdbefae6f92bdb71d3008047d1949523940e47ec",
+  "originalCheckoutStatus": "",
+  "sourceSHA256": {
+    "index.html": "a5d55c9c8eba659c333ce81cce3e3ae66559379c6313694d0d8d206489ff1eaf",
+    "mobile-navigation.js": "65abfdc558cf102001f90e03691dcdd7a43cb3a7ebdb9065faf3f7e5422614c6"
+  },
+  "committed": false,
+  "pushed": false
+}

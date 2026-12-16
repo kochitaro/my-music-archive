@@ -1,0 +1,13 @@
+PASS initial closed; keyboard summary; closed descendants cannot focus
+PASS 12 rapid switches = 12 existing events; same selection no-op; native radio keyboard; translation and persisted language; reload closes backup
+PASS real JSON import/export exact including photos and unknown fields; CSV six rows; cancel and invalid JSON preserve IDB; reload exact
+PASS disclosure and language changes preserve archive/photos (settings updates remain existing behavior)
+PASS post-publication restore failure and resumed restore expose notice and recovery; language keeps manually closed state
+PASS editor reload protection and storage-read failure expose recovery controls
+PASS protected reload normal path; top button auto show / idle hide / explicit reveal / destination focus
+PASS 24 layout conditions: 320/393/1280 × JP/EN × 100/200% × closed/open; no horizontal overflow, centered logo/screens, footer clear of toolbar
+Traceback (most recent call last):
+  File "/workspace/mla-next-interface/tests/next_interface.py", line 126, in <module>
+    p.locator('.language-segments input[value=ja]').focus();assert p.locator('.language-segments label').first.evaluate("e=>getComputedStyle(e).outlineStyle")=='solid'
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

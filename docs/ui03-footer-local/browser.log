@@ -1,0 +1,7 @@
+PASS only the existing language DOM node placement and its row alignment/margin changed; all JS and UI-01/02 preserved
+PASS 12 conditions: 320/393/1280px × JP/EN × 100/200% root text; full header geometry/margins exactly match 4780348; centered footer control; correct order and no overflow/toolbar overlap
+Traceback (most recent call last):
+  File "/workspace/mla-next-interface/tests/ui03_footer.py", line 65, in <module>
+    after=p.evaluate(STATE);assert before['archive']==after['archive'] and before['photos']==after['photos']
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
