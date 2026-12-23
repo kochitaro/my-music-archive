@@ -1,0 +1,147 @@
+[
+  {
+    "path": ".nojekyll",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "404.html",
+    "bytes": 1511,
+    "sha256": "261c3be479f1dd748d74d4e4db73b741b6700c5a89f8bd4f5e0d4968481712b6"
+  },
+  {
+    "path": "B-4.svg",
+    "bytes": 12834,
+    "sha256": "c89671eb21f1956b98860fb0dafa453c0f3b6fcbcaa5ecb93a3ced452f46d7e3"
+  },
+  {
+    "path": "JosefinSans-OFL.txt",
+    "bytes": 4449,
+    "sha256": "aee5a4081e8a52f80428b30f178b719d115f18dad3e1fa15a986163e1078a85b"
+  },
+  {
+    "path": "analytics.js",
+    "bytes": 2839,
+    "sha256": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351"
+  },
+  {
+    "path": "apple-touch-icon.png",
+    "bytes": 7445,
+    "sha256": "a845dfeaa386d2fbc4d50f10e33af661b45dc090d5a932dd0aba55d76abbeea7"
+  },
+  {
+    "path": "archive-store.js",
+    "bytes": 15752,
+    "sha256": "45f19eda2e5edd14f00773ccef907fa9ef075f5f828f447f6a351a9eac182a53"
+  },
+  {
+    "path": "archive-toolbar.css",
+    "bytes": 4547,
+    "sha256": "915bff3a823dcbdc53ef3e8fcd8715b01984a947ed1ade0c37b8c87a7495a382"
+  },
+  {
+    "path": "archive-toolbar.js",
+    "bytes": 7862,
+    "sha256": "7d0fd3b66227d14b4972e0baee71a14f61a4ea42c5b78115e872b4438223f3f5"
+  },
+  {
+    "path": "brand.css",
+    "bytes": 830,
+    "sha256": "86f8e98edc71ede772875c911a73934fe4f8941c6307e0860e42609070647706"
+  },
+  {
+    "path": "icon-192.png",
+    "bytes": 8009,
+    "sha256": "e3b48cd309c6b17c4f1d0cfb918e55aa433384ccb37d7156a6ca158afd863479"
+  },
+  {
+    "path": "index.html",
+    "bytes": 202409,
+    "sha256": "4106205e3fb6885b2f3e9c71de6988d9b7c6b6cdc671ecdd09ded87bc5707d12"
+  },
+  {
+    "path": "insights.css",
+    "bytes": 8903,
+    "sha256": "c014406d037a31d97d46d4fbbc70e2ecce0458a86a8b4041830ba71888461e76"
+  },
+  {
+    "path": "insights.js",
+    "bytes": 38001,
+    "sha256": "3ed0e107e0c3b4e395d187855afe7f202b238fc077abd1084c8ded08f5963225"
+  },
+  {
+    "path": "josefin-sans.woff2",
+    "bytes": 47740,
+    "sha256": "8dc6f07227fe5b2270410e95571062222a37bb5a732f32568b071cea532550a1"
+  },
+  {
+    "path": "legal.css",
+    "bytes": 1391,
+    "sha256": "71334a1fcf0168862f354e0693105b2daf3539c4a7dd38235227212bfc04fffe"
+  },
+  {
+    "path": "legal.js",
+    "bytes": 6483,
+    "sha256": "2ee1e416b7c9c29fa94500a9abdb855957a586cac1dc61943baaf62ba9612263"
+  },
+  {
+    "path": "mobile-navigation.js",
+    "bytes": 11219,
+    "sha256": "65abfdc558cf102001f90e03691dcdd7a43cb3a7ebdb9065faf3f7e5422614c6"
+  },
+  {
+    "path": "og-image.png",
+    "bytes": 44214,
+    "sha256": "ca17c03d9e01b389ed9d5f0f847d6dccc93849d3339b2e63ca0bf02a011d2223"
+  },
+  {
+    "path": "photo-lifecycle.js",
+    "bytes": 8183,
+    "sha256": "5a9ef407b6eec5e162647a0fe67ffb247de0be927446efb1413c783b68af687b"
+  },
+  {
+    "path": "photo-store.js",
+    "bytes": 4384,
+    "sha256": "056540967b08458cf412f17eecfdeaf9311be9830bd3f8505e416d9f8e662e26"
+  },
+  {
+    "path": "privacy.html",
+    "bytes": 32112,
+    "sha256": "ad4031d65ae565b2f7e985941e046ec56beab9243288a4ff64218a3629a0726d"
+  },
+  {
+    "path": "recovery-export.js",
+    "bytes": 1295,
+    "sha256": "47f9070d4df0bd635a500242eb740480097f33c534118d00d99967afe742aebd"
+  },
+  {
+    "path": "reports-model.js",
+    "bytes": 3608,
+    "sha256": "3a741d7ac30fa65e13041733330909dc56a7def0d2746b57bf61d65154829e60"
+  },
+  {
+    "path": "reports-renderer.js",
+    "bytes": 18207,
+    "sha256": "febb259e783854d4b2432fb94572fa1eeddcc18ba093af5922d6b9c6bfc7125b"
+  },
+  {
+    "path": "reports.css",
+    "bytes": 4345,
+    "sha256": "9184cf8147942a41867ba6bfecb69151654cd5e5b6c1d6b4e4f5ff649fd43131"
+  },
+  {
+    "path": "reports.js",
+    "bytes": 27561,
+    "sha256": "5d87108e0f8687e31353625a36ae0b1ad65442cf079a8e216a4e756039ba9283"
+  },
+  {
+    "path": "search.js",
+    "bytes": 15441,
+    "sha256": "3fa67349af1cf005e8baec6cd32510d0fab42fb9286615834e020e439ee5bfdc"
+  },
+  {
+    "path": "terms.html",
+    "bytes": 19699,
+    "sha256": "52da3b840a50b13001ff59caba36aef63d83ba016a7369ae42c8eb1e2bd3bc0e"
+  }
+]

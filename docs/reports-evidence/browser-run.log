@@ -1,0 +1,20 @@
+PASS ja: 8 PNG settings, shared ranking, persisted preferences, exact preview/File, no IDB/archive/flag writes
+PASS ja: Insights DOM/scroll preserved; Collection/Live retain metrics and no report buttons
+PASS ja: existing CSV contents and storage unchanged after report preferences
+PASS en: 8 PNG settings, shared ranking, persisted preferences, exact preview/File, no IDB/archive/flag writes
+PASS en: Insights DOM/scroll preserved; Collection/Live retain metrics and no report buttons
+PASS en: existing CSV contents and storage unchanged after report preferences
+PASS 6 share outcomes: transient activation, no false Photos success, retry remains possible
+PASS future blocked, direct past/week/month selection, empty PNG, initial current period reset
+PASS preference quota failure: session fallback and notice
+PASS invalid preference schema uses both-ON defaults
+PASS missing report assets fail locally; existing app remains available
+PASS CAA mock failure: placeholder PNG and no redundant fetch on setting change
+PASS formal-origin analytics positive control: reports add zero requests
+PASS unexpected Canvas taint regenerates without external images
+PASS rapid period change discards aborted old generation; close remains usable
+PASS missing report CSS retains constrained image and existing modal fallback
+PASS long: integrated renderer handles both periods
+PASS empty: integrated renderer handles both periods
+PASS unrated: integrated renderer handles both periods
+{"casesPassed": 19, "PNGs": 16, "pageErrors": [], "unexpectedExternalRequests": []}

@@ -11,11 +11,11 @@ class Handler(QuietHandler):
         requests.append(self.path)
         path=urlsplit(self.path)
         if path.path=='/prime':
-            body=b'<link rel="stylesheet" href="insights.css"><script src="insights.js"></script>'
+            body=b'<link rel="stylesheet" href="insights.css"><script src="insights.js"></script><link rel="stylesheet" href="insights.css?v=20261127-insights-04"><script src="insights.js?v=20261127-insights-04"></script>'
             kind='text/html'
-        elif not path.query and path.path=='/insights.js':
+        elif path.query in ['', 'v=20261127-insights-04'] and path.path=='/insights.js':
             body=b'window.staleInsightsAsset=true;';kind='text/javascript'
-        elif not path.query and path.path=='/insights.css':
+        elif path.query in ['', 'v=20261127-insights-04'] and path.path=='/insights.css':
             body=b'body{--stale-insights-asset:1}';kind='text/css'
         else:
             return super().do_GET()
@@ -38,14 +38,16 @@ def main():
         page.goto(base+'/')
         assert page.evaluate('typeof MLAInsights.render')=='function'
         assert page.evaluate('typeof staleInsightsAsset')=='undefined'
-        assert '/insights.js?v=20261127-insights-04' in requests
-        assert '/insights.css?v=20261127-insights-04' in requests
+        assert '/insights.js?v=20261212-insights-05' in requests
+        assert '/insights.css?v=20261212-insights-05' in requests
         page.locator('#insights-screen').click()
         root=page.locator('#listening-insights [data-insight=genre]')
         expect(root.locator('.insight-center strong')).to_have_text('1')
         expect(root.locator('.insight-value')).to_have_text('1100.0%')
         expect(root.locator('.insight-legend .insight-name')).to_have_text('Electronic')
         assert page.evaluate('(k)=>localStorage.getItem(k)',KEY)==raw
+        assert page.evaluate('MLAInsights.VIEW_VERSION')==1
+        alerts=[];page.on('dialog',lambda d:(alerts.append(d.message),d.accept()));page.evaluate('MLAInsights.VIEW_VERSION=0');page.locator('#insights-screen').click();assert len(alerts)==1 and page.locator('#view-modal.open').count()==0
         print('PASS stale unversioned assets primed; versioned JS/CSS loaded; numeric center/compact legend; saved data unchanged')
         browser.close()
     server.shutdown()

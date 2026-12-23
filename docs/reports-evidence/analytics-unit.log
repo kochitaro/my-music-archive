@@ -1,0 +1,30 @@
+✔ saved gate matches selected ON/OFF candidate, with an explicit OFF control (6.103334ms)
+✔ only canonical HTTPS origin and app root can send (8.579066ms)
+✔ strict payload and HTTP options; only the opt-out storage key may be read (1.564925ms)
+✔ unset and empty opt-out values preserve the full existing request (2.979647ms)
+✔ official numeric 1 and every nonempty stored string suppress all sends (6.745015ms)
+✔ localStorage getter and getItem exceptions skip analytics without escaping (2.316272ms)
+✔ operator removal restores the unchanged request in a fresh document (3.366529ms)
+✔ reloads remain excluded and flag disappearance resumes normal measurement (3.590387ms)
+✔ OFF, noncanonical origins and non-root paths do not access storage (1.811485ms)
+✔ sent documents do not reread storage or send again after flag changes (1.115592ms)
+✔ exclusion never writes, enumerates or reads other storage keys (0.792854ms)
+✔ only allowed UTM key/value pairs are rebuilt; encoded safe values canonicalize (16.328956ms)
+✔ duplicates are excluded, including differently encoded duplicate keys (1.856292ms)
+✔ oversize queries are discarded without suppressing the fixed pageview (0.887667ms)
+✔ referrers are fixed approved origins, with no path, query or fragment (4.888189ms)
+✔ unknown, malformed, non-HTTPS, credential-bearing and oversize referrers are empty (8.578776ms)
+✔ language is an approved category and screen is numeric only (5.957361ms)
+✔ duplicate script evaluation cannot double count the same document (1.449646ms)
+✔ network rejection, HTTP errors and synchronous failure never escape or retry (10.490552ms)
+✔ approved note article and UTM become fixed origin and canonical values only (1.83249ms)
+✔ note does not approve subdomains, spoofed origins, credentials, protocols or arbitrary ports (10.826165ms)
+✔ note query edge cases preserve value whitelist and OFF/Preview gates (7.748685ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.90766

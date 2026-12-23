@@ -1,0 +1,233 @@
+{
+  "status": "passed",
+  "scope": "UI/render integration only; all HTTP mocked; not device acceptance",
+  "groups": [
+    "ja weekly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "ja monthly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "en weekly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "en monthly: settings, same model/ranking/File, only PNG domain pixels removed",
+    "initial/change spinner; share blocked before ready; stale Weekly cannot replace Monthly",
+    "fixed accessible SVG icons; six share outcomes retain activation, exact File and long-press fallback",
+    "ja long: both modes, full names/empty, no horizontal overflow",
+    "en long: both modes, full names/empty, no horizontal overflow",
+    "ja empty: both modes, full names/empty, no horizontal overflow",
+    "en empty: both modes, full names/empty, no horizontal overflow",
+    "reading covers reuse renderer decode/cache; failed CAA uses same placeholder without extra fetch",
+    "generation error shows recoverable retry and never enables stale share",
+    "English loader and close during pending generation discard result"
+  ],
+  "settingsPNGPixelComparisons": [
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "ja",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "ja",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "weekly",
+      "lang": "en",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": true,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": true,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": false,
+      "labels": true,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    },
+    {
+      "mode": "monthly",
+      "lang": "en",
+      "score": false,
+      "labels": false,
+      "changedPixelsBounds": [
+        422,
+        1305,
+        658,
+        1328
+      ]
+    }
+  ],
+  "protectedUnchanged": {
+    "reports-model.js": "40ebe8f69e915eb4ce0e31b02c194a09e429b77daec8866f98406ac6d4281ad7",
+    "terms.html": "29adfe392400c01c843bf05aa6d6d50a61e753e02d823db3105ff9c8f5ed62a9",
+    "privacy.html": "ad4031d65ae565b2f7e985941e046ec56beab9243288a4ff64218a3629a0726d",
+    "analytics.js": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351",
+    "legal.js": "2ee1e416b7c9c29fa94500a9abdb855957a586cac1dc61943baaf62ba9612263",
+    "legal.css": "71334a1fcf0168862f354e0693105b2daf3539c4a7dd38235227212bfc04fffe",
+    "insights.js": "aa0e5e30f967de2108523979b67ff6dc9a8a3a1930975f4fb35ac19271695c9f",
+    "insights.css": "3171b90993b3cf592236d070cc1a20e0828fb1bf7319e7185ab3e4a9eadb4832",
+    "archive-store.js": "45f19eda2e5edd14f00773ccef907fa9ef075f5f828f447f6a351a9eac182a53",
+    "photo-store.js": "056540967b08458cf412f17eecfdeaf9311be9830bd3f8505e416d9f8e662e26",
+    "photo-lifecycle.js": "5a9ef407b6eec5e162647a0fe67ffb247de0be927446efb1413c783b68af687b",
+    "recovery-export.js": "47f9070d4df0bd635a500242eb740480097f33c534118d00d99967afe742aebd",
+    "brand.css": "86f8e98edc71ede772875c911a73934fe4f8941c6307e0860e42609070647706",
+    "B-4.svg": "c89671eb21f1956b98860fb0dafa453c0f3b6fcbcaa5ecb93a3ced452f46d7e3",
+    "josefin-sans.woff2": "8dc6f07227fe5b2270410e95571062222a37bb5a732f32568b071cea532550a1"
+  },
+  "pageErrors": [],
+  "unexpectedExternalRequests": [],
+  "mockCAARequests": 3
+}

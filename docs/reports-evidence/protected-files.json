@@ -1,0 +1,18 @@
+{
+  "insights.js": true,
+  "insights.css": true,
+  "analytics.js": true,
+  "legal.js": true,
+  "privacy.html": true,
+  "terms.html": true,
+  "archive-store.js": true,
+  "photo-store.js": true,
+  "photo-lifecycle.js": true,
+  "recovery-export.js": true,
+  "search.js": true,
+  "mobile-navigation.js": true,
+  "B-4.svg": true,
+  "brand.css": true,
+  "josefin-sans.woff2": true,
+  "JosefinSans-OFL.txt": true
+}

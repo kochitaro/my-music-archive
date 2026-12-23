@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CORE = ['index.html', 'analytics.js', 'insights.css', 'archive-toolbar.css', 'insights.js',
+CORE = ['reports-model.js', 'reports-renderer.js', 'reports.js', 'reports.css', 'index.html', 'analytics.js', 'insights.css', 'archive-toolbar.css', 'insights.js',
         'search.js', 'photo-store.js', 'archive-toolbar.js', 'mobile-navigation.js',
         'archive-store.js', 'recovery-export.js', 'photo-lifecycle.js', '404.html',
         'brand.css', 'B-4.svg', 'josefin-sans.woff2', 'JosefinSans-OFL.txt', 'og-image.png',

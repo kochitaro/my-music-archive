@@ -1,0 +1,15 @@
+✔ strict complete dates, real calendar, early years and leap years (2.133786ms)
+✔ Monday-Sunday, year transition, month ends, DST-independent days (0.554595ms)
+✔ past/current periods, future rejection, direct month and navigation (7.2884ms)
+✔ all records, stable existing ranking, unrated last, zero rated and duplicate records (4.828762ms)
+✔ Weekly and Monthly PNGs have at most five rated records, viewing is unlimited (7.793906ms)
+✔ zero to five, unrated only, insufficient scored entries and missing complete dates (2.410562ms)
+✔ score preference survives removal of legacy Top Labels setting without archive migration (0.330988ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34.9667

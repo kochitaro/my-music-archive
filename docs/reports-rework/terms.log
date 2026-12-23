@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "termsChangesOnlyArticles4_6And5_4": true,
+  "cases": [
+    {
+      "width": 390,
+      "language": "ja",
+      "article4Items": 6,
+      "pendingDates": true,
+      "switchAndBack": true,
+      "noOverflow": true,
+      "storageCalls": []
+    },
+    {
+      "width": 390,
+      "language": "en",
+      "article4Items": 6,
+      "pendingDates": true,
+      "switchAndBack": true,
+      "noOverflow": true,
+      "storageCalls": []
+    },
+    {
+      "width": 1280,
+      "language": "ja",
+      "article4Items": 6,
+      "pendingDates": true,
+      "switchAndBack": true,
+      "noOverflow": true,
+      "storageCalls": []
+    },
+    {
+      "width": 1280,
+      "language": "en",
+      "article4Items": 6,
+      "pendingDates": true,
+      "switchAndBack": true,
+      "noOverflow": true,
+      "storageCalls": []
+    }
+  ],
+  "unchangedFromPreviousPR": {
+    "privacy.html": "ad4031d65ae565b2f7e985941e046ec56beab9243288a4ff64218a3629a0726d",
+    "legal.js": "2ee1e416b7c9c29fa94500a9abdb855957a586cac1dc61943baaf62ba9612263",
+    "legal.css": "71334a1fcf0168862f354e0693105b2daf3539c4a7dd38235227212bfc04fffe",
+    "analytics.js": "bfb4895bf6d6a3eac0a7ee6a56be527d7a488691d2f502203060b8348001e351"
+  },
+  "externalRequests": [],
+  "pageErrors": [],
+  "releaseDateFinalization": "Before Production publication, set revised/effective dates in both languages to the approved actual publication schedule; rebuild and re-hash. Do not treat Preview date as effective date."
+}

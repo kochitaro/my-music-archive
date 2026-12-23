@@ -1,0 +1,10 @@
+/* Synthetic data and original abstract covers only. */
+function syntheticCover(i){const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');
+ const colors=['#445d55','#897866','#5d5872','#476a7c','#8d686e'];x.fillStyle=colors[i%5];x.fillRect(0,0,360,360);x.fillStyle=['#a8b5a6','#dbcfb5','#bcb0d2','#90b6c6','#b99aab'][i%5];
+ if(i%5===0){x.beginPath();x.arc(180,180,100,0,Math.PI*2);x.fill();x.fillStyle=colors[0];x.beginPath();x.arc(180,180,57,0,Math.PI*2);x.fill();x.strokeStyle='#d5dfd2';x.lineWidth=3;x.beginPath();x.moveTo(0,300);x.lineTo(360,60);x.stroke()}
+ if(i%5===1){x.beginPath();x.arc(255,104,45,0,Math.PI*2);x.fill();x.beginPath();x.moveTo(0,360);x.bezierCurveTo(100,10,160,180,220,290);x.bezierCurveTo(280,410,330,300,360,180);x.lineTo(360,360);x.fill()}
+ if(i%5===2){x.strokeStyle='#c9bbdc';x.lineWidth=4;for(let k=0;k<6;k++){x.beginPath();x.moveTo(0,30+k*55);x.bezierCurveTo(130,-40+k*65,180,30+k*65,360,120+k*35);x.stroke()}}
+ if(i%5===3){x.beginPath();x.moveTo(70,300);x.lineTo(70,70);x.lineTo(170,120);x.lineTo(170,300);x.fill();x.fillStyle='#b7ccd4';x.beginPath();x.moveTo(180,300);x.lineTo(180,190);x.lineTo(290,130);x.lineTo(290,300);x.fill()}
+ if(i%5===4){for(const [cx,cy] of [[140,140],[220,220]]){x.beginPath();x.arc(cx,cy,90,0,Math.PI*2);x.fill()}}
+ return c.toDataURL('image/png');}
+function fixtures(long=false){return Array.from({length:9},(_,i)=>({entryId:'synthetic-'+i,id:'',title:long?(i%2?'長い作品名：夜の街に響く音楽と忘れられない記憶のコレクション':'An exceptionally long album title for wrapping and readability'):['静かな軌道','砂の向こう','夜の線','青い都市','重なる記憶'][i%5],artist:long?'The Imaginary Ensemble with a Very Long Artist Name / 架空の演奏家たち':['架空の演奏家','Imaginary Ensemble'][i%2],date:i<7?'2026-12-0'+(i+1):i===7?'2026-12':'',rating:i===6?'':String(10-i),genre:['Jazz, Rock','Ambient, Jazz','Folk','Electronic','Classical','Soul','Pop'][i%7],label:long?'A Very Long Synthetic Independent Record Label for Readability '+(i%6):'Label '+(i%6+1),photo:syntheticCover(i)}))}

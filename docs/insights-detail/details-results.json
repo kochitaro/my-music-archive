@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "realDevice": false,
+  "cases": [
+    {
+      "lang": "ja",
+      "width": 393,
+      "duplicateIDs": [
+        "insight-20",
+        "insight-21"
+      ],
+      "expandedRowsPreserved": 45,
+      "scrollBefore": 3451,
+      "scrollAfter": 3514,
+      "memoAndViewAggregateDelta": 0,
+      "PNGCalls": 0,
+      "observerResidue": 0,
+      "unexpectedRequests": 0
+    },
+    {
+      "lang": "en",
+      "width": 1280,
+      "duplicateIDs": [
+        "insight-20",
+        "insight-21"
+      ],
+      "expandedRowsPreserved": 45,
+      "scrollBefore": 3369,
+      "scrollAfter": 3432,
+      "memoAndViewAggregateDelta": 0,
+      "PNGCalls": 0,
+      "observerResidue": 0,
+      "unexpectedRequests": 0
+    },
+    {
+      "case": "last year match excluded",
+      "mode": "date",
+      "selectedYear": "2026",
+      "rankingRows": 0
+    },
+    {
+      "case": "last year match excluded",
+      "mode": "release",
+      "selectedYear": "2026",
+      "rankingRows": 0
+    },
+    {
+      "case": "1200 records,10 visits",
+      "visibleRows": 45,
+      "visitMs": [
+        541.0,
+        460.5,
+        385.4,
+        263.7,
+        266.8,
+        193.8,
+        238.5,
+        223.3,
+        215.8,
+        380.8
+      ],
+      "additionalAggregations": 0,
+      "additionalRenders": 0,
+      "PNGCalls": 0,
+      "unexpectedRequests": 0
+    }
+  ]
+}

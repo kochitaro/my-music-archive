@@ -1,0 +1,162 @@
+{
+  "engine": "Headless Chromium; synthetic profiles and intercepted HTTP; NOT iPhone/Android acceptance",
+  "cases": [
+    "ja: 8 PNG settings, shared ranking, persisted preferences, exact preview/File, no IDB/archive/flag writes",
+    "ja: Insights DOM/scroll preserved; Collection/Live retain metrics and no report buttons",
+    "ja: existing CSV contents and storage unchanged after report preferences",
+    "en: 8 PNG settings, shared ranking, persisted preferences, exact preview/File, no IDB/archive/flag writes",
+    "en: Insights DOM/scroll preserved; Collection/Live retain metrics and no report buttons",
+    "en: existing CSV contents and storage unchanged after report preferences",
+    "6 share outcomes: transient activation, no false Photos success, retry remains possible",
+    "future blocked, direct past/week/month selection, empty PNG, initial current period reset",
+    "preference quota failure: session fallback and notice",
+    "invalid preference schema uses both-ON defaults",
+    "missing report assets fail locally; existing app remains available",
+    "CAA mock failure: placeholder PNG and no redundant fetch on setting change",
+    "formal-origin analytics positive control: reports add zero requests",
+    "unexpected Canvas taint regenerates without external images",
+    "rapid period change discards aborted old generation; close remains usable",
+    "missing report CSS retains constrained image and existing modal fallback",
+    "long: integrated renderer handles both periods",
+    "empty: integrated renderer handles both periods",
+    "unrated: integrated renderer handles both periods"
+  ],
+  "images": [
+    {
+      "file": "weekly-ja-score1-labels1.png",
+      "bytes": 210924,
+      "sha256": "a418c5df2e9f5d063ddacf1de281d281a0c579138acd0070cb15938ef5590e9c"
+    },
+    {
+      "file": "weekly-ja-score1-labels0.png",
+      "bytes": 201597,
+      "sha256": "c481355c810d02954e5c2d2d3ecaf72d0324ce435b01473959ab0710b05ea83e"
+    },
+    {
+      "file": "weekly-ja-score0-labels1.png",
+      "bytes": 205058,
+      "sha256": "30e6a35ad8cbed6c19abadd0dc13deefda8fa49c413466a77a797f03488b6f3e"
+    },
+    {
+      "file": "weekly-ja-score0-labels0.png",
+      "bytes": 195595,
+      "sha256": "ddb0b41900f544f84bc8236e9ffdea31a79b2205b212958a86112206cc5b21bb"
+    },
+    {
+      "file": "monthly-ja-score1-labels1.png",
+      "bytes": 210507,
+      "sha256": "0668e2033f8ab55e97f2b57515edfa7457e156902b74176d3ddf88c091ee2ff7"
+    },
+    {
+      "file": "monthly-ja-score1-labels0.png",
+      "bytes": 200757,
+      "sha256": "5f78ed5bacdfa0523ea9a60f167cd0151d1094be582d63decba41fb4e91e78e0"
+    },
+    {
+      "file": "monthly-ja-score0-labels1.png",
+      "bytes": 198820,
+      "sha256": "16a19a060af68152347cba049ed5065461ee493527323f67d1298ecb002da43b"
+    },
+    {
+      "file": "monthly-ja-score0-labels0.png",
+      "bytes": 189252,
+      "sha256": "1a8c923d9144c66e98068360813c0074f2bfe08854ab597d783eb47f03d6f7d1"
+    },
+    {
+      "file": "weekly-en-score1-labels1.png",
+      "bytes": 211029,
+      "sha256": "de008d80d15d7263478aceb03d6118e89624f220816b6c0b21f8d944c9553680"
+    },
+    {
+      "file": "weekly-en-score1-labels0.png",
+      "bytes": 201646,
+      "sha256": "77a1626641c3b0398cb44176f969a84f59ee81c7845710874cdc2b7a8b4ef33c"
+    },
+    {
+      "file": "weekly-en-score0-labels1.png",
+      "bytes": 205247,
+      "sha256": "b1302fb9bf637c707551103e5cb4eee06b06809b8e2323e276d2936416cbe076"
+    },
+    {
+      "file": "weekly-en-score0-labels0.png",
+      "bytes": 195772,
+      "sha256": "09f93b3c06848478ad98ce75c276a221c8139e648c15eb75abc3536ea8a01c85"
+    },
+    {
+      "file": "monthly-en-score1-labels1.png",
+      "bytes": 210662,
+      "sha256": "8f9a21d4bb3513b8deefc65eca1fc3a2d1207fe44efee5897fff2c09429ee63b"
+    },
+    {
+      "file": "monthly-en-score1-labels0.png",
+      "bytes": 200971,
+      "sha256": "7ec022c3111e62a4586e63e784d8b7c9da8b3975320070b7e1745d81469f3527"
+    },
+    {
+      "file": "monthly-en-score0-labels1.png",
+      "bytes": 198923,
+      "sha256": "5929a03e8d336d7d53aba77168ffa1c4543162e28f9deabf0d8895c10d33f5ab"
+    },
+    {
+      "file": "monthly-en-score0-labels0.png",
+      "bytes": 189412,
+      "sha256": "1eb88bd132480501b483a41402d1c00e8b53db8ef1bf93e023717238e331a756"
+    }
+  ],
+  "shareMocks": [
+    {
+      "scenario": "resolve",
+      "call": {
+        "active": true,
+        "type": "image/png",
+        "bytes": 210924
+      },
+      "status": "共有操作を終了しました。写真への保存結果は写真アプリで確認してください。"
+    },
+    {
+      "scenario": "AbortError",
+      "call": {
+        "active": true,
+        "type": "image/png",
+        "bytes": 210924
+      },
+      "status": "共有を中止したか、共有先を利用できません。画像は保持しています。"
+    },
+    {
+      "scenario": "NotAllowedError",
+      "call": {
+        "active": true,
+        "type": "image/png",
+        "bytes": 210924
+      },
+      "status": "共有できませんでした。画像は保持しています。再度操作するか長押し保存をお試しください。"
+    },
+    {
+      "scenario": "DataError",
+      "call": {
+        "active": true,
+        "type": "image/png",
+        "bytes": 210924
+      },
+      "status": "共有できませんでした。画像は保持しています。再度操作するか長押し保存をお試しください。"
+    },
+    {
+      "scenario": "InvalidStateError",
+      "call": {
+        "active": true,
+        "type": "image/png",
+        "bytes": 210924
+      },
+      "status": "共有できませんでした。画像は保持しています。再度操作するか長押し保存をお試しください。"
+    },
+    {
+      "scenario": "unsupported",
+      "call": null,
+      "status": "画像を長押しして保存をお試しください。PNGダウンロードは補助手段です。"
+    }
+  ],
+  "pageErrors": [],
+  "unexpectedExternalRequests": [],
+  "CAARequestsWereMocked": true,
+  "collectorWasMocked": true
+}

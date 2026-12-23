@@ -92,13 +92,14 @@ function chartScale(rows){
  const step=Math.max(1,[1,2,5,10].find(n=>n*power>=rough)*power);
  return {step,top:Math.ceil(max/step)*step};
 }
-const states=new Map();
+const states=new Map(),recordViews=new WeakSet(),deferredViews=new WeakSet(),barScales=new WeakMap();
 // Every accepted save/restore replaces db with validated data (index.html commitDB).
 // Weak keys release old snapshots and prevent stale counts after those replacements.
 const snapshots=new WeakMap();
 const colors=['#97C4CE','#C9AE8B','#ADA0BD','#8CAA98','#BD919C','#859BB7','#B6B18B','#BA9B83','#79AAA9','#BBA9B4','#9AA9BF','#A5BA88','#C49FAD','#8D9D8A','#ABA28C'];
 const otherColor='#414951';
-function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
+function render(container,records,area,ja,now=new Date(),ui={},onlyId=null,appendFrom=null){
+ if(recordViews.has(container)){deferredViews.add(container);return}
  let snapshot=snapshots.get(records);
  if(!snapshot||snapshot.area!==area){snapshot={area,stats:aggregate(records,area)};snapshots.set(records,snapshot)}
  const host=container,widthHint=container.clientWidth||300;
@@ -107,25 +108,25 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
  const stats=snapshot.stats,t=(jp,en)=>ja?jp:en;
  const el=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n};
  const state=(id,mode,limit)=>{const k=area+':'+id;if(!states.has(k))states.set(k,{mode,limit});return states.get(k)};
- const redraw=id=>{
+ const redraw=(id,append=false)=>{
   const old=host.querySelector('[data-insight="'+id+'"]');if(!old)return;
-  const top=old.getBoundingClientRect().top,focus=document.activeElement;
+  const top=old.getBoundingClientRect().top,focus=document.activeElement,position={x:scrollX,y:scrollY};
   const focusIndex=[...old.querySelectorAll('button,select')].indexOf(focus);
   // Keep enough document height during a shrinking update to avoid browser scroll clamping.
   const previousMin=host.style.minHeight;host.style.minHeight=host.offsetHeight+'px';
-  render(host,records,area,ja,now,ui,id);
+  render(host,records,area,ja,now,ui,id,append?old.querySelector(':scope > ol')?.childElementCount??0:null);
   const next=host.querySelector('[data-insight="'+id+'"]');
   if(focusIndex>=0)next.querySelectorAll('button,select')[focusIndex]?.focus({preventScroll:true});
-  const anchor=Math.max(16,top),targetY=Math.max(0,window.scrollY+next.getBoundingClientRect().top-anchor);window.scrollTo({top:targetY,behavior:'instant'});
+  const anchor=Math.max(16,top),targetY=append?position.y:Math.max(0,window.scrollY+next.getBoundingClientRect().top-anchor);window.scrollTo({left:position.x,top:targetY,behavior:'instant'});
   const needed=Math.max(0,window.scrollY+innerHeight-(document.documentElement.scrollHeight-host.offsetHeight));
   host.style.minHeight=needed?needed+'px':previousMin;
   window.scrollTo({top:targetY,behavior:'instant'});
  };
  const button=(title,fn)=>{const b=el('button','btn alt',title);b.type='button';b.onclick=fn;return b};
  const block=(id,title)=>{const n=el('section','insight-block');n.dataset.insight=id;n.append(el('h3','',title));container.append(n);return n};
- const switches=(node,s,options,initial)=>{const group=el('div','insight-switch');group.setAttribute('role','group');group.setAttribute('aria-label',node.querySelector('h3').textContent);for(const [value,title] of options){const b=button(title,()=>{s.mode=value;s.limit=typeof initial==='function'?initial(value):initial;redraw(node.dataset.insight)});b.setAttribute('aria-pressed',String(s.mode===value));group.append(b)}node.append(group)};
+ const switches=(node,s,options,initial)=>{const group=el('div','insight-switch');group.setAttribute('role','group');group.setAttribute('aria-label',node.querySelector('h3').textContent);for(const [value,title] of options){const b=button(title,()=>{s.mode=value;if(node.dataset.insight==='score')s.retainedYear='';s.limit=typeof initial==='function'?initial(value):initial;redraw(node.dataset.insight)});b.setAttribute('aria-pressed',String(s.mode===value));group.append(b)}node.append(group)};
  const empty=node=>node.append(el('p','insight-note',t('集計できる登録データがありません。','No registered data to summarize.')));
- const bars=(node,rows,rank=false,horizontal=false,scale=null)=>{if(!rows.length){empty(node);return}const max=scale||Math.max(1,...rows.map(x=>x.count));const list=el('ol','insight-bars'+(horizontal?' insight-horizontal':'')+(horizontal&&rows.some(r=>r.name.length>4)?' insight-wide-label':''));for(const [i,row] of rows.entries()){const li=el('li','insight-bar');li.append(el('span','insight-name',(rank?(i+1)+'. ':'')+row.name),el('span','insight-count',String(row.count)));const track=el('div','insight-track'),fill=el('div','insight-fill');fill.style.width=(row.count/max*100)+'%';track.append(fill);li.append(track);list.append(li)}node.append(list)};
+ const bars=(node,rows,rank=false,horizontal=false,scale=null)=>{if(!rows.length){empty(node);return}const max=scale||Math.max(1,...rows.map(x=>x.count));const list=el('ol','insight-bars'+(horizontal?' insight-horizontal':'')+(horizontal&&rows.some(r=>r.name.length>4)?' insight-wide-label':''));barScales.set(list,max);for(const [i,row] of rows.entries()){if(appendFrom!==null&&i<appendFrom)continue;const li=el('li','insight-bar');li.append(el('span','insight-name',(rank?(i+1)+'. ':'')+row.name),el('span','insight-count',String(row.count)));const track=el('div','insight-track'),fill=el('div','insight-fill');fill.style.width=(row.count/max*100)+'%';track.append(fill);li.append(track);list.append(li)}node.append(list)};
  const svgNode=(tag,attrs={},value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(value!==undefined)n.textContent=value;return n};
  const columns=(node,source,kind='year',interactive=null)=>{
   if(!source.length){empty(node);return}
@@ -196,7 +197,7 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
   requestAnimationFrame(()=>{if(!chart.isConnected)return;resize();observer=new ResizeObserver(resize);observer.observe(viewport)});
   chartCleanups.set(chart,()=>{observer?.disconnect();if(frame)cancelAnimationFrame(frame)});
  };
- const paging=(node,s,total,step,more=s.limit<total)=>{const controls=el('div','insight-actions');if(more)controls.append(button(t('さらに表示','Show more'),()=>{s.limit+=step;redraw(node.dataset.insight)}));if(s.limit>step)controls.append(button(t('折りたたむ','Collapse'),()=>{s.limit=step;redraw(node.dataset.insight)}));node.append(controls)};
+ const paging=(node,s,total,step,more=s.limit<total)=>{const controls=el('div','insight-actions');if(more)controls.append(button(t('さらに表示','Show more'),()=>{s.limit+=step;redraw(node.dataset.insight,true)}));if(s.limit>step)controls.append(button(t('折りたたむ','Collapse'),()=>{s.limit=step;redraw(node.dataset.insight)}));node.append(controls)};
  let settingsButton;
  if(!onlyId){
  disposeCharts(container);container.replaceChildren();const heading=el('div','insight-heading');heading.append(el('h2','',({listening:t('リスニング','Listening'),collection:t('購入','Collection'),live:t('ライブ','Live')})[area]+t('の統計',' Insights')));container.append(heading);
@@ -248,14 +249,15 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
   const node=block('score',t('スコアランキング','Score Ranking')),s=state('score',area==='live'?'date':'release',15);
   if(area!=='live')switches(node,s,[['date',area==='collection'?t('購入年','Purchase Year'):t('鑑賞年','Listening Year')],['release',t('リリース年','Release Year')]],15);
   let ranking=scoreRanking(records,s.mode,area==='live'?'':s.year||'',ui.score||recordScore);
-  if(area!=='live'&&s.year&&!ranking.years.includes(Number(s.year))){s.year='';ranking=scoreRanking(records,s.mode,'',ui.score||recordScore)}
+  if(area!=='live'&&s.year&&s.retainedYear!==s.year&&!ranking.years.includes(Number(s.year))){s.year='';ranking=scoreRanking(records,s.mode,'',ui.score||recordScore)}
   if(area!=='live'){const label=el('label','insight-year-label'),select=el('select','field insight-year');select.setAttribute('aria-label',t('対象年','Year'));
-  for(const year of ['',...ranking.years]){const option=el('option','',year||t('すべての年','All Years'));option.value=year;select.append(option)}
-  select.value=s.year||'';select.onchange=e=>{s.year=e.target.value;s.limit=15;redraw(node.dataset.insight)};label.append(select);node.append(label);}
+  for(const year of ['',...ranking.years,...(s.year&&s.retainedYear===s.year&&!ranking.years.includes(Number(s.year))?[s.year]:[])]){const option=el('option','',year||t('すべての年','All Years'));option.value=year;select.append(option)}
+  select.value=s.year||'';select.onchange=e=>{s.year=e.target.value;s.retainedYear='';s.limit=15;redraw(node.dataset.insight)};label.append(select);node.append(label);}
   if(!ranking.rows.length)node.append(el('p','insight-note',t('対象となるスコア設定済みの記録はありません。','No scored records for this selection.')));
   else{
-   const list=el('ol','insight-scores');for(const {record,rank,score} of ranking.rows.slice(0,s.limit)){
+   const list=el('ol','insight-scores');for(const {record,rank,score} of ranking.rows.slice(appendFrom??0,s.limit)){
     const li=el('li','insight-score-row'),info=el('div','insight-score-info');
+    if(typeof ui.openRecord==='function'&&typeof record.entryId==='string'&&record.entryId){li.dataset.entryId=record.entryId;li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-label',t((record.title||'アルバム')+'の詳細を開く','Open details: '+(record.title||'album')))}
     if(area==='live'){
      const artists=(Array.isArray(record.artists)?record.artists:[]).map(clean).filter(Boolean).join(' / ');
      info.append(el('div','insight-score-title',clean(record.title)||artists||t('公演名未設定','Untitled show')));
@@ -263,10 +265,52 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
      if(clean(record.date))info.append(el('div','insight-score-date',record.date));
     }else info.append(el('div','insight-score-title',record.title||t('タイトル未設定','Untitled')),el('div','insight-score-artist',record.artist||t('アーティスト不明','Unknown Artist')));
     li.append(el('span','insight-rank',String(rank)),ui.art?ui.art(area==='live'?{...record,id:''}:record):el('div','art placeholder','♫'),info,ui.rating?ui.rating(record):el('span','',score.toFixed(1)));list.append(li);
-   }node.append(list);paging(node,s,ranking.rows.length,15);
+   }
+   if(typeof ui.openRecord==='function'){
+    let gesture=null;
+    list.onpointerdown=e=>{if(e.isPrimary&&e.button===0)gesture={id:e.target.closest('.insight-score-row')?.dataset.entryId,x:e.clientX,y:e.clientY,moved:false}};
+    list.onpointermove=e=>{if(gesture&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>10)gesture.moved=true};list.onpointercancel=()=>{if(gesture)gesture.moved=true};
+    list.onclick=e=>{const row=e.target.closest('.insight-score-row');if(!row?.dataset.entryId)return;const drag=e.detail!==0&&gesture&&(gesture.moved||gesture.id!==row.dataset.entryId);gesture=null;if(!drag)openScoreRecord(row)};
+    list.onkeydown=e=>{const row=e.target.closest('.insight-score-row');if(row?.dataset.entryId&&['Enter',' '].includes(e.key)){e.preventDefault();e.stopPropagation();openScoreRecord(row)}};
+   }
+   node.append(list);paging(node,s,ranking.rows.length,15);
   }
  }
 
+ // The caller owns record lookup/save; Insights owns its view and scroll state.
+ async function openScoreRecord(row){
+  if(recordViews.has(host))return;recordViews.add(host);
+  const id=row.dataset.entryId,position={x:scrollX,y:scrollY},shell=document.querySelector('main.shell'),inert=shell?.inert;
+  const body={position:document.body.style.position,top:document.body.style.top,width:document.body.style.width};
+  const visible=[...host.querySelectorAll('.insight-score-row')].map(n=>({id:n.dataset.entryId,top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom})).filter(n=>n.bottom>0&&n.top<innerHeight);
+  const anchors=[...visible.filter(n=>n.id!==id),...visible.filter(n=>n.id===id)];
+  const art=row.querySelector('.art');let restoreArtwork=null;
+  const createArtwork=()=>{
+   if(!art)return;const slot=el('div','art placeholder','♫');art.replaceWith(slot);let failed=false,released=false;
+   const failure=()=>{failed=true};art.addEventListener('error',failure);
+   restoreArtwork=()=>{if(released)return;released=true;art.removeEventListener('error',failure);if(slot.isConnected)slot.replaceWith(failed?el('div','art placeholder','♫'):art)};
+   return {element:art,dispose:restoreArtwork};
+  };
+  if(shell)shell.inert=true;Object.assign(document.body.style,{position:'fixed',top:-position.y+'px',width:'100%'});
+  let failure=null;
+  try{
+   const result=await ui.openRecord(id,{createArtwork});
+   if(result?.changed||deferredViews.has(host)){
+    // Keep an explicit year selection even when its final matching record leaves.
+    const scoreState=state('score',area==='live'?'date':'release',15);scoreState.retainedYear=scoreState.year||'';
+    recordViews.delete(host);render(host,result?.records||records,area,ja,now,ui);
+   }
+  }catch(error){failure=error}
+  finally{
+   restoreArtwork?.();recordViews.delete(host);deferredViews.delete(host);
+   if(shell)shell.inert=inert;Object.assign(document.body.style,body);window.scrollTo({left:position.x,top:position.y,behavior:'instant'});
+   const rows=[...host.querySelectorAll('.insight-score-row')];let anchor=null;
+   for(const saved of anchors){const next=rows.find(n=>n.dataset.entryId===saved.id);if(next){window.scrollTo({left:position.x,top:Math.max(0,scrollY+next.getBoundingClientRect().top-saved.top),behavior:'instant'});anchor=next;break}}
+   const chosen=rows.find(n=>n.dataset.entryId===id),rect=chosen?.getBoundingClientRect();
+   (chosen&&rect.bottom>0&&rect.top<innerHeight?chosen:anchor||host.querySelector('[data-insight="score"] select,[data-insight="score"] button'))?.focus({preventScroll:true});
+  }
+  if(failure)alert(t('作品の詳細を開けませんでした。記録の状態を確認し、必要ならページを再読み込みしてください。','Record details could not be opened. Check the record state and reload if needed.'));
+ }
  const titleFor=id=>({artists:t('アーティスト','Artists'),score:t('スコアランキング','Score Ranking'),...names,time:area==='live'?t('公演時期','Show dates'):area==='collection'?t('購入時期','Purchase dates'):t('鑑賞時期','Listening dates'),release:t('リリース年','Release years')})[id];
  function openSettings(){
   if(layoutDialog)return;
@@ -288,6 +332,20 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
   modal.onclick=e=>{if(e.target===modal)close()};modal.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}if(e.key==='Tab'){const controls=[...modal.querySelectorAll('button:not(:disabled),input')],first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}};
  }
  if(onlyId){
+  if(appendFrom!==null){
+   const old=host.querySelector('[data-insight="'+onlyId+'"]'),next=container.querySelector('[data-insight="'+onlyId+'"]');
+   const list=old.querySelector(':scope > ol'),added=next.querySelector(':scope > ol');
+   if(list&&added){
+    const scale=barScales.get(added);
+    if(scale!==undefined&&scale!==barScales.get(list)){
+     for(const row of list.children)row.querySelector('.insight-fill').style.width=(Number(row.querySelector('.insight-count').textContent)/scale*100)+'%';
+     barScales.set(list,scale);
+    }
+    list.append(...added.childNodes);
+   }
+   old.querySelector(':scope > .insight-actions')?.replaceWith(next.querySelector(':scope > .insight-actions'));
+   return;
+  }
   const old=host.querySelector('[data-insight="'+onlyId+'"]'),next=container.querySelector('[data-insight="'+onlyId+'"]');
   // Retain section and heading nodes so browser scroll anchors remain connected.
   const oldTitle=old.querySelector('h3');next.querySelector('h3').replaceWith(oldTitle);
@@ -302,6 +360,6 @@ function render(container,records,area,ja,now=new Date(),ui={},onlyId=null){
  if(!visible)container.append(el('p','insight-note',t('表示する統計項目がありません。表示設定から選択できます。','No statistics selected. Choose items in Display Settings.')));
 
 }
-const api={counts,dateParts,aggregate,pie,timeline,releaseRows,scoreRanking,recordScore,colors,otherColor,sectionIds,normalizeLayout,liveMonthRows,columnColor,chartScale,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.MLAInsights=api;
+const api={VIEW_VERSION:1,counts,dateParts,aggregate,pie,timeline,releaseRows,scoreRanking,recordScore,colors,otherColor,sectionIds,normalizeLayout,liveMonthRows,columnColor,chartScale,render};if(typeof module==='object'&&module.exports)module.exports=api;else root.MLAInsights=api;
 })(globalThis);
 

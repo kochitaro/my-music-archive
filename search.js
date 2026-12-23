@@ -1,6 +1,8 @@
 /* MusicBrainz search shared by MMA and Search Lab. Only traffic timing is shared. */
 (()=>{'use strict';
 const BASE='https://musicbrainz.org/ws/2/',CACHE_MS=300000,CACHE_LIMIT=180;
+// Identification client revision; Chromium may retain its browser User-Agent.
+const MUSICBRAINZ_USER_AGENT='MyListeningArchive/1.0 (https://mylisteningarchive.com/; mylisteningarchive@gmail.com)';
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const norm=s=>(s||'').normalize('NFKC').toLocaleLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
 const hira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
@@ -136,7 +138,7 @@ async function fetchAttempt(address,entry,attempt,notify){
     timer=setTimeout(()=>controller.abort(),20000);
     watcher=setInterval(()=>{try{check()}catch(e){controller.abort()}},100);
     try{
-     const job=fetch(address,{headers:{Accept:'application/json'},signal:controller.signal});
+     const job=fetch(address,{headers:{Accept:'application/json','User-Agent':MUSICBRAINZ_USER_AGENT},signal:controller.signal});
      // Round conservatively after invocation, so storage overhead cannot shorten spacing.
      s.lastStartAt=now()+1;
      try{writeTraffic(s)}catch(e){controller.abort();job.catch(()=>{});throw e}

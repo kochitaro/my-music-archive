@@ -1,0 +1,1 @@
+PASS 6 release-filter groups [{"language": "ja", "off": {"Albums": 12, "Artists": 10, "PNG": 5}, "on": {"Albums": 8, "Artists": 6, "PNG": 5}}, {"language": "en", "off": {"Albums": 12, "Artists": 10, "PNG": 5}, "on": {"Albums": 8, "Artists": 6, "PNG": 5}}]

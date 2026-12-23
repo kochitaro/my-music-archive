@@ -1,0 +1,9 @@
+PASS initial closed; keyboard summary; closed descendants cannot focus
+PASS 12 rapid switches = 12 existing events; same selection no-op; native radio keyboard; translation and persisted language; reload closes backup
+PASS real JSON import/export exact including photos and unknown fields; CSV six rows; cancel and invalid JSON preserve IDB; reload exact
+PASS disclosure and language changes preserve archive/photos (settings updates remain existing behavior)
+Traceback (most recent call last):
+  File "/workspace/mla-next-interface/tests/next_interface.py", line 80, in <module>
+    assert p.locator('#save-notice').is_visible();assert p.locator('#backup-panel').evaluate('e=>e.open');assert p.locator('#export-before-restore').is_visible(),p.evaluate("({panel:document.querySelector('#backup-panel').open,recovery:document.querySelector('#restore-recovery').outerHTML,notice:document.querySelector('#save-notice').innerText})")
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'panel': True, 'recovery': '<details class="storage-guide" id="restore-recovery"><summary id="restore-recovery-title">Recover pre-restore records</summary><p id="restore-recovery-info">Recover the records and photos from before your last restore until you confirm another JSON restore. Settings and record edits do not remove this copy. Clearing this browser’s data removes it. Keep an external JSON backup too.</p><button class="btn alt" id="export-before-restore" type="button">Export pre-restore JSON</button></details>', 'notice': 'Couldn’t Save Changes\n\nRestore stopped. This operation did not change your records. Keep the original JSON and check the reason shown.\n\nClose\nStart Again'}

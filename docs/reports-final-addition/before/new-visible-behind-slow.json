@@ -1,0 +1,1359 @@
+{
+  "summary": {
+    "PNGRenderMs": 362.0,
+    "openToReadyMs": 409.4,
+    "pngPreviewDecodeMs": 10.9,
+    "afterPreviewDecodeToReadyMs": 10.3,
+    "thumbnailDrawMsSum": 2.0,
+    "resourceCalls": 15,
+    "imageAssignments": 15,
+    "mockRequests": 15,
+    "mockMaxActive": 1,
+    "poolStats": null,
+    "clientPeak": 1,
+    "completed": 14,
+    "failed": 1,
+    "name": "new-visible-behind-slow",
+    "slowConfiguredMs": 1600.0,
+    "visiblePaintWaitMs": {
+      "e020": 1676.4,
+      "e021": 1735.1,
+      "e022": 1793.2,
+      "e023": 1853.4,
+      "e024": 1910.3,
+      "e025": 1968.2
+    }
+  },
+  "events": [
+    {
+      "type": "open",
+      "t": 1796992930249.1
+    },
+    {
+      "type": "readingInsert",
+      "t": 1796992930264.8,
+      "ms": 0.10009765625
+    },
+    {
+      "type": "renderStart",
+      "t": 1796992930274.7
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992930329.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-000/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992930329.5,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-000/front-250"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992930383.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-000/front-250",
+      "ok": true
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992930386.9,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-001/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992930386.9,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-001/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992930387.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-000/front-250"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992930444.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-001/front-250",
+      "ok": true
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992930445.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-002/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992930445.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-002/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992930446,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-001/front-250"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992930500.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-002/front-250",
+      "ok": true
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992930500.7,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-003/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992930500.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-003/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992930501,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-002/front-250"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992930554.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-003/front-250",
+      "ok": true
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992930555.2,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-004/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992930555.2,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-004/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992930555.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-003/front-250"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992930609.4,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-004/front-250",
+      "ok": true
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992930612.5,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-004/front-250"
+    },
+    {
+      "type": "renderEnd",
+      "t": 1796992930636.7
+    },
+    {
+      "type": "pngDecodeStart",
+      "t": 1796992930637.3
+    },
+    {
+      "type": "pngDecodeEnd",
+      "t": 1796992930648.2
+    },
+    {
+      "type": "readingInsert",
+      "t": 1796992930657.8,
+      "ms": 0.300048828125
+    },
+    {
+      "type": "reportReady",
+      "t": 1796992930658.5
+    },
+    {
+      "type": "startSlow",
+      "t": 1796992930706.7
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.1,
+      "id": "e000",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e001",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e002",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e003",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e004",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e005",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e006",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e007",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e008",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e009",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e010",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e011",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e012",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e013",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e014",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e015",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e016",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e017",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e018",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e019",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e020",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e021",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e022",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e023",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e024",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e025",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e026",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e027",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e028",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e029",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e030",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e031",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e032",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e033",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e034",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e035",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e036",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e037",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e038",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e039",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e040",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e041",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e042",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e043",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e044",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e045",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e046",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e047",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e048",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e049",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e050",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e051",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e052",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e053",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e054",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.2,
+      "id": "e055",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e056",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e057",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e058",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e059",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e060",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e061",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e062",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e063",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e064",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e065",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e066",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.3,
+      "id": "e067",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e068",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e069",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e070",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e071",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e072",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e073",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e074",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e075",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e076",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e077",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e078",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930708.4,
+      "id": "e079",
+      "inside": false
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992930708.8,
+      "ms": 0.10009765625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992930708.8,
+      "id": "e000"
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992930709,
+      "ms": 0
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992930709,
+      "id": "e001"
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992930709.2,
+      "ms": 0.099853515625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992930709.2,
+      "id": "e002"
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992930709.4,
+      "ms": 0.199951171875
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992930709.4,
+      "id": "e003"
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992930709.5,
+      "ms": 0.10009765625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992930709.5,
+      "id": "e004"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992930715,
+      "id": "e000"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992930715,
+      "id": "e001"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992930715,
+      "id": "e002"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992930715,
+      "id": "e003"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992930715,
+      "id": "e004"
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e000",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e001",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e002",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e005",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e006",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e007",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e008",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e009",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e010",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e011",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930734.6,
+      "id": "e012",
+      "inside": true
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992930735.2,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-005/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992930735.2,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-005/front-250"
+    },
+    {
+      "type": "scrollTarget",
+      "t": 1796992930846.4
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e003",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e004",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e005",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e006",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e007",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e008",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e009",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e010",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e011",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e012",
+      "inside": false
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e018",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e019",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e020",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e021",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e022",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e023",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e024",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e025",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e026",
+      "inside": true
+    },
+    {
+      "type": "intersection",
+      "t": 1796992930859.8,
+      "id": "e027",
+      "inside": true
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932348.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-005/front-250",
+      "ok": true
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932348.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-018/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932348.7,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-018/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932349,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-005/front-250"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932404.1,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-018/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932404.5,
+      "ms": 0.199951171875
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932404.6,
+      "id": "e018"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932404.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-019/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932404.7,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-019/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932409.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-018/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932410.2,
+      "id": "e018"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932463.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-019/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932463.8,
+      "ms": 0.10009765625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932463.9,
+      "id": "e019"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932463.9,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-020/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932464,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-020/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932468.9,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-019/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932473.4,
+      "id": "e019"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932522.4,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-020/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932522.7,
+      "ms": 0.099853515625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932522.8,
+      "id": "e020"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932522.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-021/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932522.9,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-021/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932526.5,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-020/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932529.2,
+      "id": "e020"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932581.1,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-021/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932581.4,
+      "ms": 0.199951171875
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932581.5,
+      "id": "e021"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932581.5,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-022/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932581.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-022/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932585.4,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-021/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932590.1,
+      "id": "e021"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932639.4,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-022/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932639.5,
+      "ms": 0.10009765625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932639.6,
+      "id": "e022"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932639.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-023/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932639.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-023/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932643.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-022/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932644.6,
+      "id": "e022"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932699.5,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-023/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932699.7,
+      "ms": 0.099853515625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932699.8,
+      "id": "e023"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932699.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-024/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932699.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-024/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932703.2,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-023/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932706.7,
+      "id": "e023"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932756.3,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-024/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932756.6,
+      "ms": 0.10009765625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932756.7,
+      "id": "e024"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932756.7,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-025/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932756.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-025/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932760.2,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-024/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932762.3,
+      "id": "e024"
+    },
+    {
+      "type": "resourceEnd",
+      "t": 1796992932813.8,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-025/front-250",
+      "ok": true
+    },
+    {
+      "type": "thumbDraw",
+      "t": 1796992932814.4,
+      "ms": 0.599853515625
+    },
+    {
+      "type": "canvasInsert",
+      "t": 1796992932814.6,
+      "id": "e025"
+    },
+    {
+      "type": "resourceStart",
+      "t": 1796992932814.6,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-026/front-250"
+    },
+    {
+      "type": "imageStart",
+      "t": 1796992932814.7,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-026/front-250"
+    },
+    {
+      "type": "imageLoad",
+      "t": 1796992932818,
+      "src": "https://coverartarchive.org/release-group/synthetic-cover-025/front-250"
+    },
+    {
+      "type": "frameAfterInsert",
+      "t": 1796992932823.5,
+      "id": "e025"
+    }
+  ],
+  "network": [
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-000/front-250",
+      "id": "synthetic-cover-000",
+      "start": 1796992930331.2456,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992930383.6272
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-001/front-250",
+      "id": "synthetic-cover-001",
+      "start": 1796992930391.5215,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992930443.4614
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-002/front-250",
+      "id": "synthetic-cover-002",
+      "start": 1796992930447.4094,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992930499.2422
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-003/front-250",
+      "id": "synthetic-cover-003",
+      "start": 1796992930502.753,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992930554.5488
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-004/front-250",
+      "id": "synthetic-cover-004",
+      "start": 1796992930557.463,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992930609.3794
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-005/front-250",
+      "id": "synthetic-cover-005",
+      "start": 1796992930743.2974,
+      "configuredDelayMs": 1600.0,
+      "active": 1,
+      "end": 1796992932347.91
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-018/front-250",
+      "id": "synthetic-cover-018",
+      "start": 1796992932351.37,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932403.587
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-019/front-250",
+      "id": "synthetic-cover-019",
+      "start": 1796992932410.4092,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932462.6982
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-020/front-250",
+      "id": "synthetic-cover-020",
+      "start": 1796992932470.1746,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932521.8076
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-021/front-250",
+      "id": "synthetic-cover-021",
+      "start": 1796992932528.4504,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932581.1543
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-022/front-250",
+      "id": "synthetic-cover-022",
+      "start": 1796992932587.0784,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932639.142
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-023/front-250",
+      "id": "synthetic-cover-023",
+      "start": 1796992932644.5305,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932698.2688
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-024/front-250",
+      "id": "synthetic-cover-024",
+      "start": 1796992932704.3965,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932755.993
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-025/front-250",
+      "id": "synthetic-cover-025",
+      "start": 1796992932761.5315,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932813.2874
+    },
+    {
+      "url": "https://coverartarchive.org/release-group/synthetic-cover-026/front-250",
+      "id": "synthetic-cover-026",
+      "start": 1796992932819.4302,
+      "configuredDelayMs": 50.0,
+      "active": 1,
+      "end": 1796992932871.1204
+    }
+  ],
+  "unexpected": []
+}

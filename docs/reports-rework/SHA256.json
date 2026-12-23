@@ -1,0 +1,178 @@
+{
+  "REPORT.md": {
+    "bytes": 9929,
+    "sha256": "f46f45b632fe5f115cd52bc263d2d7145b4338bd98d5c60a248aa48cc0643f25"
+  },
+  "browser.log": {
+    "bytes": 1042,
+    "sha256": "fb5b9db724ac4f094ed57f636e63f8520fb084ea45b2d9ae647cd7df16c30a8c"
+  },
+  "caa.png": {
+    "bytes": 144235,
+    "sha256": "f63d588434161b7035a71cbf95769e7001c693b2a306333b49f2e0309d2370bc"
+  },
+  "cache-results.json": {
+    "bytes": 269,
+    "sha256": "46784c09153a0867fe7405a55d7d68525a4914e0ffedd4fa6a97ea46802c4bce"
+  },
+  "cache.log": {
+    "bytes": 254,
+    "sha256": "cbb546e89318cced67d445ef49f686dbc50167449b9be662ec7dc2690815d7ac"
+  },
+  "count0.png": {
+    "bytes": 83470,
+    "sha256": "f98870c9aa962a5f6136259e806fdffb639cf228d59446aa5439312147403040"
+  },
+  "count1.png": {
+    "bytes": 119907,
+    "sha256": "90dc8cf053ec85718a780c442308eb8e05c0ecf9f65dff8584546496d185950f"
+  },
+  "count2.png": {
+    "bytes": 129782,
+    "sha256": "206c0296158a138a4bb5772ee2157002486ae0953df80d8eadcab60a4ba65021"
+  },
+  "count3.png": {
+    "bytes": 160551,
+    "sha256": "57bf290da553a097b74b97e323e5d7577a0dea762bb9d6619afb3336fc58ea88"
+  },
+  "count4.png": {
+    "bytes": 163970,
+    "sha256": "a6599744bd5cc109fc324b5706212a007d125ed9fd0e55c2c8e827e9e669e98b"
+  },
+  "count5.png": {
+    "bytes": 173459,
+    "sha256": "69e8429b5bc9331e48644c39b85b297e7bc0f9987f747de3a6105fe49f020a54"
+  },
+  "count6.png": {
+    "bytes": 173976,
+    "sha256": "7f1bbb232d069361661d69994ef578948ce6929f1a69a74679d1e7be06b172f6"
+  },
+  "cover-scroll.json": {
+    "bytes": 261,
+    "sha256": "d575642858e1e9d6ca139e823cd5fba04010fa8f971728a3332a827ec6d91c87"
+  },
+  "cover-scroll.log": {
+    "bytes": 219,
+    "sha256": "7e7829619929e82f75ecb8c839219bb896ea9443fac4f67d5b109e39d657f54a"
+  },
+  "generating.png": {
+    "bytes": 35530,
+    "sha256": "49652fd5576cceff78e5abf8ea3519c21ce6b3ee12547ca546a1f1bff91075e8"
+  },
+  "insights-bottom.png": {
+    "bytes": 49986,
+    "sha256": "f9ee2569f1b6a69c7a7d20bac463938540051be739102e22b1e26af1a106e92c"
+  },
+  "insights-top.png": {
+    "bytes": 46174,
+    "sha256": "b1f839243aa8e0b72f76fc8df26ad9c458ac15bce45b3a93d915dcf59bbc34d0"
+  },
+  "insights.log": {
+    "bytes": 2048,
+    "sha256": "204fc8b4f36e56f3cfe8a6ec6c34ec2cebf645e49c43efc9d0c755d8ac1a664e"
+  },
+  "long.png": {
+    "bytes": 207575,
+    "sha256": "410cadb396c2600483a26484d2fc50b7b451c7894e93f03b3e843ebd41db395e"
+  },
+  "many-bottom.png": {
+    "bytes": 28859,
+    "sha256": "5c1a9203e514a58d06bdca4e213efb2d988d2e0158b7324cd0d119bfe3ae61c2"
+  },
+  "model.log": {
+    "bytes": 762,
+    "sha256": "76a4ae1f98563e774e103ede42c1d9b762b0c3c240791939f3b1d7d8dc6482c0"
+  },
+  "monthly-en-score-off.png": {
+    "bytes": 162966,
+    "sha256": "d1a3c0132faa98a0363c39810a3473db5eb4c00cacf62606daa97530661c37a2"
+  },
+  "monthly-en.png": {
+    "bytes": 171577,
+    "sha256": "5820302d190b0881d7acd7a571dc239b791ddd7e1bd3513c5d0419c301346038"
+  },
+  "monthly-ja-score-off.png": {
+    "bytes": 162531,
+    "sha256": "656b8bb94a394affd63f2ab195da4095dbff0ab96c432a8a5668e1fcd0cb0e09"
+  },
+  "monthly-reading-en.png": {
+    "bytes": 98737,
+    "sha256": "5a9acea3aa4d6d58ad12b42baff0afb95ea4471cee2bfb1492f7159d5004fc04"
+  },
+  "monthly-reading-full.png": {
+    "bytes": 86848,
+    "sha256": "fc79f0c9ae55754df7b0298104c38838e984d4691470849b72c766ba532fab95"
+  },
+  "monthly-reading.png": {
+    "bytes": 54516,
+    "sha256": "f0b3030df0d7cdaa95f4c6544e86402b1b93b3790e2d809fa779a7f346889b1c"
+  },
+  "monthly.png": {
+    "bytes": 170998,
+    "sha256": "3c0410da40b53805b77411c3ed0dde6dcda5ce4769ecfe1489f43b4a58fa9a78"
+  },
+  "results.json": {
+    "bytes": 2486,
+    "sha256": "b4b21bedb708041e9ba1975394ef95fbc85e91145fd0efea394c834b40deeb7f"
+  },
+  "review-results.json": {
+    "bytes": 1670,
+    "sha256": "434e094cff527da0ca4482099c642c99070e55c0d3e837d34f4e4ac728d084a7"
+  },
+  "review-sticky-en.png": {
+    "bytes": 115934,
+    "sha256": "ca36aca2ccab2a2a6693061eb939737a99cc861b35f946763e726dd337576624"
+  },
+  "review-sticky-ja.png": {
+    "bytes": 56353,
+    "sha256": "599745525cb0e5b70646826d93f7a47a7c7e8779771f1f8edb57c32bac87b141"
+  },
+  "review.log": {
+    "bytes": 1670,
+    "sha256": "434e094cff527da0ca4482099c642c99070e55c0d3e837d34f4e4ac728d084a7"
+  },
+  "static-build.log": {
+    "bytes": 104,
+    "sha256": "b5b42ab166cb7cc66d5675e6b1b1f845039de17abf1f7849a3e077faa7a05dac"
+  },
+  "terms-review-results.json": {
+    "bytes": 1499,
+    "sha256": "05d52ddd26636ed50dbd224406becddd2cc561955081a9a92dfbb119da1976a7"
+  },
+  "terms.log": {
+    "bytes": 1499,
+    "sha256": "05d52ddd26636ed50dbd224406becddd2cc561955081a9a92dfbb119da1976a7"
+  },
+  "unrated.png": {
+    "bytes": 84797,
+    "sha256": "c50ca57b57f0db875f5448043442b6a59d6229bbdacf514631eaf74020c18f92"
+  },
+  "weekly-en-score-off.png": {
+    "bytes": 165503,
+    "sha256": "9caa1a5ad1c9a3f28281e36a555fb3478786633b367607a25220c6211f57e5d2"
+  },
+  "weekly-en.png": {
+    "bytes": 174448,
+    "sha256": "ab6f9d687a2304c3244cd99859a28e63ff64e5bc1ea5d18e9e2bf95d8e0c51db"
+  },
+  "weekly-ja-score-off.png": {
+    "bytes": 165107,
+    "sha256": "a62653040fb23b271884ed4648392166e7e7fcaeef39b470a2ac1cc981aea519"
+  },
+  "weekly-reading-en.png": {
+    "bytes": 99272,
+    "sha256": "0610898b30fee71460d3616d39bb64c3a7b6f33f1e4b602739f6114011c7be85"
+  },
+  "weekly-reading-full.png": {
+    "bytes": 80326,
+    "sha256": "3a38ef4dbddecef94fda6ffb851c2ada6be1979798f9a7970d006ddcfe24a103"
+  },
+  "weekly-reading.png": {
+    "bytes": 55482,
+    "sha256": "9d3a9896e14b79e9b7352a786b5091fb67ca29f3017f7849fc2dc456b7b2e925"
+  },
+  "weekly.png": {
+    "bytes": 173976,
+    "sha256": "7f1bbb232d069361661d69994ef578948ce6929f1a69a74679d1e7be06b172f6"
+  }
+}

@@ -1,0 +1,9 @@
+PASS initial closed; keyboard summary; closed descendants cannot focus
+PASS 12 rapid switches = 12 existing events; same selection no-op; native radio keyboard; translation and persisted language; reload closes backup
+PASS real JSON import/export exact including photos and unknown fields; CSV six rows; cancel and invalid JSON preserve IDB; reload exact
+PASS disclosure and language changes preserve archive/photos (settings updates remain existing behavior)
+Traceback (most recent call last):
+  File "/workspace/mla-next-interface/tests/next_interface.py", line 80, in <module>
+    assert p.locator('#save-notice').is_visible();assert p.locator('#backup-panel').evaluate('e=>e.open');assert p.locator('#export-before-restore').is_visible()
+                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
