@@ -82,8 +82,8 @@ const server=http.createServer(handler),cors=http.createServer(handler);
    await p.evaluate(({fault,KEY})=>{if(fault==='corrupt')localStorage.setItem(KEY,'{');else localStorage.setItem(KEY,JSON.stringify({version:1,lastStartAt:0,cooldownUntil:Date.now()+15000}))},{fault,KEY});
    await p.locator('[data-search-mode=title]').click();await p.locator('#query').fill('synthetic');await p.locator('#search-btn').click();
    await p.waitForFunction(fault=>document.querySelector('#status').textContent.includes(fault==='corrupt'?'coordination data':'Searching'),fault);
-   await p.locator('#ui-language').selectOption('ja');assert.match(await p.locator('#status').innerText(),fault==='corrupt'?/通信制御データ/:/検索中…/);
-   await p.locator('#ui-language').selectOption('en');assert.match(await p.locator('#status').innerText(),fault==='corrupt'?/coordination data/:/Searching…/);
+   await p.locator('.language-segments input[value=ja]').check();assert.match(await p.locator('#status').innerText(),fault==='corrupt'?/通信制御データ/:/検索中…/);
+   await p.locator('.language-segments input[value=en]').check();assert.match(await p.locator('#status').innerText(),fault==='corrupt'?/coordination data/:/Searching…/);
    await p.locator('#manual-add-trigger').click();await p.locator('#manual-title').fill('Synthetic during '+fault);await p.locator('#manual-artist').fill('Synthetic artist');
    const photo=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=8;c.getContext('2d').fillRect(0,0,8,8);return c.toDataURL().split(',')[1]});
    await p.locator('#album-photo').setInputFiles({name:'synthetic.png',mimeType:'image/png',buffer:Buffer.from(photo,'base64')});await p.locator('#save').click();await p.waitForFunction(()=>!document.querySelector('#modal').classList.contains('open'));
@@ -91,6 +91,7 @@ const server=http.createServer(handler),cors=http.createServer(handler);
    assert.equal((await snapshot()).listening[0].artist,'Synthetic artist');
    await p.waitForFunction(()=>[...document.querySelectorAll('#library img')].some(i=>i.complete&&i.naturalWidth>0));
    await p.locator('#insights-screen').click();assert(await p.locator('#insights-content').isVisible());await p.locator('#archive-screen').click();
+   await p.locator('#backup-panel>summary').click(); // UI-01: expand existing backup controls.
    const download=p.waitForEvent('download');await p.locator('#export-json').click();const exported=JSON.parse(fs.readFileSync(await (await download).path(),'utf8'));assert.equal(exported.version,3);assert(exported.listening[0].photo.startsWith('data:image/'));
    await p.locator('#library button').filter({hasText:'Synthetic during '+fault}).click();await p.locator('#view-edit').click();await p.locator('#memo').fill('Edited while search unavailable');await p.locator('#save').click();await p.waitForFunction(()=>!document.querySelector('#modal').classList.contains('open'));assert.equal((await snapshot()).listening[0].memo,'Edited while search unavailable');
    await p.locator('#library button').filter({hasText:'Synthetic during '+fault}).click();await p.locator('#view-edit').click();await p.locator('#delete').click();await p.locator('#delete-accept').click();await p.waitForFunction(()=>!document.querySelector('#modal').classList.contains('open'));assert.equal((await snapshot()).listening.length,0);

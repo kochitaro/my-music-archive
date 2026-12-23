@@ -72,3 +72,22 @@ test('unavailable reads stop search and body-read final errors retain cooldown',
  const unavailable=harness(()=>reply());unavailable.context.localStorage.getItem=()=>{throw Error('denied')};await assert.rejects(unavailable.api.request('a'),e=>e.searchCode==='storage');assert.equal(unavailable.calls.length,0);
  const body=harness(()=>reply(200,null,async()=>{throw Error('truncated body')}));await assert.rejects(body.api.request('a'));assert.equal(body.calls.length,4);assert.equal(body.state().cooldownUntil,1018000);
 });
+
+// EXT-01: one common header, without a UA-specific fallback/retry path.
+test('MusicBrainz identification preserves Accept, abort signal and deduplication',async()=>{
+ const sent=[];const h=harness((u,n,o)=>{sent.push(o);return reply()});
+ await Promise.all([h.api.request('identity'),h.api.request('identity')]);
+ await h.api.request('identity');
+ assert.equal(sent.length,1);
+ assert.equal(sent[0].headers['User-Agent'],'MyListeningArchive/1.0 (https://mylisteningarchive.com/; mylisteningarchive@gmail.com)');
+ assert.equal(sent[0].headers.Accept,'application/json');
+ assert(sent[0].signal instanceof AbortSignal);
+});
+test('network failure keeps the existing four attempts and cooldown, with no UA fallback resend',async()=>{
+ const headers=[];const h=harness((u,n,o)=>{headers.push(o.headers);throw new TypeError('simulated network failure')});
+ await assert.rejects(h.api.request('offline'));
+ assert.deepEqual(h.calls.map(c=>c.at),[1000000,1002000,1006000,1012000]);
+ assert.equal(headers.length,4);
+ for(const value of headers)assert.equal(value['User-Agent'],'MyListeningArchive/1.0 (https://mylisteningarchive.com/; mylisteningarchive@gmail.com)');
+ assert.equal(h.state().cooldownUntil,1018000);
+});
