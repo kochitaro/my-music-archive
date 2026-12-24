@@ -28,9 +28,9 @@ for(const [name,header,delay] of [['seconds','20',20000],['decimal','2.0001',200
  const h=harness((u,n)=>reply(n===1?503:200,header));await h.api.request('a');assert.equal(h.calls[1].at-h.calls[0].at,delay);
 });
 for(const header of ['31','9'.repeat(400)])test('long/overflow delay ends search and persists suppression: '+header.slice(0,8),async()=>{
- const h=harness(()=>reply(429,header));await assert.rejects(h.api.request('a'),e=>e.searchCode==='cooldown');assert.equal(h.calls.length,1);
+ const h=harness(()=>reply(429,header));await assert.rejects(h.api.request('a'),e=>e.searchCode===(header==='31'?'cooldown':'blocked'));assert.equal(h.calls.length,1);
  const state=h.state();assert.equal(state.cooldownUntil,header==='31'?1031000:null);
- await assert.rejects(h.api.request('b'),e=>e.searchCode==='cooldown');assert.equal(h.calls.length,1);assert.deepEqual(h.state(),state);
+ await assert.rejects(h.api.request('b'),e=>e.searchCode===(header==='31'?'cooldown':'blocked'));assert.equal(h.calls.length,1);assert.deepEqual(h.state(),state);
 });
 test('corrupt state, removed state, denied writes and missing locks fail closed',async()=>{
  for(const raw of ['{','{}','null','{"version":2,"lastStartAt":0,"cooldownUntil":0}']){
@@ -40,8 +40,12 @@ test('corrupt state, removed state, denied writes and missing locks fail closed'
  const missing=harness(()=>reply());delete missing.context.navigator.locks;await assert.rejects(missing.api.request('a'),e=>e.searchCode==='unsupported');assert.equal(missing.calls.length,0);
  const removed=harness(()=>reply());await removed.api.request('a');removed.storage.delete(KEY);await assert.rejects(removed.api.request('b'),e=>e.searchCode==='storage');assert.equal(removed.calls.length,1);
 });
-test('a wall-clock jump stops traffic instead of expiring cooldown early',async()=>{
- for(const offset of [-60000,60000]){const h=harness(()=>reply());await h.api.request('a');h.jump(offset);await assert.rejects(h.api.request('b'),e=>e.searchCode==='clock');assert.equal(h.calls.length,1)}
+test('a wall-clock jump never expires cooldown early; known forward jumps recover conservatively',async()=>{
+ const backward=harness(()=>reply());await backward.api.request('a');backward.jump(-60000);
+ await assert.rejects(backward.api.request('b'),e=>e.searchCode==='clock');assert.equal(backward.calls.length,1);
+ const forward=harness(()=>reply());await forward.api.request('a');forward.jump(60000);
+ await forward.api.request('b');assert.equal(forward.calls.length,2);
+ assert(forward.calls[1].at-forward.calls[0].at>=1250);assert.notEqual(forward.state().cooldownUntil,null);
 });
 test('body parsing does not hold traffic lock',async()=>{
  const h=harness((u,n,o,held)=>reply(200,null,async()=>{assert.equal(held(),false);return {ok:true}}));await h.api.request('a');
@@ -71,4 +75,23 @@ test('failure to publish a response cooldown stops this document before another 
 test('unavailable reads stop search and body-read final errors retain cooldown',async()=>{
  const unavailable=harness(()=>reply());unavailable.context.localStorage.getItem=()=>{throw Error('denied')};await assert.rejects(unavailable.api.request('a'),e=>e.searchCode==='storage');assert.equal(unavailable.calls.length,0);
  const body=harness(()=>reply(200,null,async()=>{throw Error('truncated body')}));await assert.rejects(body.api.request('a'));assert.equal(body.calls.length,4);assert.equal(body.state().cooldownUntil,1018000);
+});
+
+// EXT-01: one common header, without a UA-specific fallback/retry path.
+test('MusicBrainz identification preserves Accept, abort signal and deduplication',async()=>{
+ const sent=[];const h=harness((u,n,o)=>{sent.push(o);return reply()});
+ await Promise.all([h.api.request('identity'),h.api.request('identity')]);
+ await h.api.request('identity');
+ assert.equal(sent.length,1);
+ assert.equal(sent[0].headers['User-Agent'],'MyListeningArchive/1.0 (https://mylisteningarchive.com/; mylisteningarchive@gmail.com)');
+ assert.equal(sent[0].headers.Accept,'application/json');
+ assert(sent[0].signal instanceof AbortSignal);
+});
+test('network failure keeps the existing four attempts and cooldown, with no UA fallback resend',async()=>{
+ const headers=[];const h=harness((u,n,o)=>{headers.push(o.headers);throw new TypeError('simulated network failure')});
+ await assert.rejects(h.api.request('offline'));
+ assert.deepEqual(h.calls.map(c=>c.at),[1000000,1002000,1006000,1012000]);
+ assert.equal(headers.length,4);
+ for(const value of headers)assert.equal(value['User-Agent'],'MyListeningArchive/1.0 (https://mylisteningarchive.com/; mylisteningarchive@gmail.com)');
+ assert.equal(h.state().cooldownUntil,1018000);
 });

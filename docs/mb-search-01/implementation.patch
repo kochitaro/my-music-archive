@@ -1,0 +1,367 @@
+diff --git a/index.html b/index.html
+index 5b34187..d0468cc 100644
+--- a/index.html
++++ b/index.html
+@@ -328,7 +328,7 @@ html:lang(ja) #search-panel #search-modes .tab.active{text-underline-offset:5px}
+ <nav aria-label="Archives" class="tabbar" id="sections"><button class="tab active" data-section="listening">Listening</button><button class="tab" data-section="collection">Collection</button><button class="tab" data-section="live">Live</button></nav>
+ <div id="screen-switch" class="screen-segments" role="group" aria-label="Screen"><button id="archive-screen" class="tab active" type="button" aria-pressed="true" aria-controls="archive-content">Archive</button><button id="insights-screen" class="tab" type="button" aria-pressed="false" aria-controls="insights-content">Insights</button></div>
+ <div id="archive-content">
+-<section class="panel" id="search-panel" aria-label="Album search"><form class="row" id="search-form"><div id="search-modes" role="group" aria-label="Search mode"><button class="tab active" type="button" data-search-mode="artist" aria-pressed="true">Artist</button><button class="tab" type="button" data-search-mode="title" aria-pressed="false">Album Title</button></div><input autocomplete="off" class="field grow" id="query" minlength="2" aria-label="Artist name" required=""/><button class="btn" id="search-btn">Search</button></form><div class="search-actions"><button class="manual-add-link" id="manual-add-trigger" type="button">＋ Add Manually</button></div><div class="status" id="status" role="status"></div><div class="row between"><span class="small muted" id="result-count"></span><button class="btn ghost hidden" id="clear-search" type="button">Clear Results ×</button></div><div class="search-candidates hidden" id="artist-candidates"></div><div class="results" id="results"></div><div style="margin:10px 0;text-align:center"><button class="btn ghost hidden" id="more-results" type="button">Load 30 more</button></div></section>
++<section class="panel" id="search-panel" aria-label="Album search"><form class="row" id="search-form"><div id="search-modes" role="group" aria-label="Search mode"><button class="tab active" type="button" data-search-mode="artist" aria-pressed="true">Artist</button><button class="tab" type="button" data-search-mode="title" aria-pressed="false">Album Title</button></div><input autocomplete="off" class="field grow" id="query" minlength="2" aria-label="Artist name" required=""/><button class="btn" id="search-btn">Search</button></form><div class="search-actions"><button class="manual-add-link" id="manual-add-trigger" type="button">＋ Add Manually</button></div><div class="status" id="status" role="status"></div><div class="row between wrap"><span class="small muted" id="result-count"></span><button class="btn ghost" id="cancel-search" type="button" hidden>Cancel search</button><button class="btn ghost hidden" id="clear-search" type="button">Clear Results ×</button></div><div class="search-candidates hidden" id="artist-candidates"></div><div class="results" id="results"></div><div style="margin:10px 0;text-align:center"><button class="btn ghost hidden" id="more-results" type="button">Load 30 more</button></div></section>
+ <section class="panel" id="archive-panel" aria-labelledby="library-title"><div class="archive-heading sr-only"><h2><span id="library-title">Listening Archive</span> <span class="muted small" id="count" hidden>0</span></h2><div class="archive-controls"><div aria-labelledby="library-title" class="view-segments" role="group"><button class="tab active" id="grid-tab" type="button" aria-label="Grid" title="Grid" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button><button class="tab" id="list-tab" type="button" aria-label="List" title="List" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div></div></div><div class="archive-actions"><button class="manual-add-link hidden" id="add-live-trigger" type="button">＋ Add Live</button></div><div class="filter-control"><button aria-controls="sort-wrap" aria-expanded="false" class="btn ghost" id="filters-toggle" type="button">⚙ Sort &amp; Filter <span id="filters-icon">＋</span></button></div><div class="filter-fields hidden" id="filters-wrap"><select class="field w200" id="sort"><option value="release-desc">Release: Newest</option><option value="release-asc">Release: Oldest</option><option value="date-desc">Listened: Newest</option><option value="date-asc">Listened: Oldest</option><option value="rating-desc">Score: High to Low</option><option value="rating-asc">Score: Low to High</option><option value="artist-asc">Artist: A–Z</option></select><select class="field w200" id="group"><option value="year">Group: Release Year</option><option value="week">Group: Release Week</option><option value="month">Group: Release Month</option><option value="day">Group: Release Day</option><option value="none">No Grouping</option></select><select class="field w200" id="artist-filter"><option value="">All Artists</option></select><select class="field w200" id="genre-filter"><option value="">All Genres</option></select><select class="field w200" id="label-filter"><option value="">All Labels</option></select><select class="field w200" id="tag-filter"><option value="">All Tags</option></select><select class="field w200" id="year-filter"></select><select class="field w200" id="release-year-filter"></select><select class="field w200 hidden" id="store-filter"><option value="">All Stores</option></select><select class="field w200 hidden" id="venue-filter"></select></div><div id="library"><button id="display-options" type="button" aria-label="Display Options" aria-haspopup="dialog" aria-controls="display-modal"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16M8 3v6M16 9v6M10 15v6"/></svg></button></div></section>
+ <section id="listening-report-actions" class="panel report-entry-card" aria-labelledby="listening-report-title"><h2 id="listening-report-title">Listening Report</h2><div class="report-entry"><button id="weekly-report" class="btn alt" type="button" aria-haspopup="dialog">Weekly</button><button id="monthly-report" class="btn alt" type="button" aria-haspopup="dialog">Monthly</button><button id="yearly-report" class="btn alt" type="button" aria-haspopup="dialog">Yearly</button></div></section>
+ </div>
+@@ -436,7 +436,7 @@ html:lang(ja) #search-panel #search-modes .tab.active{text-underline-offset:5px}
+ <div aria-label="Edit record" aria-modal="true" class="modal" id="modal" role="dialog"><div class="dialog"><div class="row between"><strong id="edit-title">Edit Record</strong><button class="btn alt" id="close">Close</button></div><div id="modal-header" style="margin:12px 0"></div><div id="album-fields"><div class="gridfields"><div class="group" id="artist-row"><label for="manual-artist">Artist</label><input class="field" id="manual-artist"/></div><div class="group"><label for="manual-title">Album Title</label><input autocomplete="off" class="field" id="manual-title"/></div><div class="group"><label for="date" id="date-label">Date Listened (optional)</label><input class="field hidden" id="date" type="date"/></div><div class="group"><label for="release-edit-year">Release Date (optional)</label><input id="release-edit" type="hidden"/></div><div class="group collection-only"><label for="store">Store (optional)</label><input class="field" id="store"/></div><div class="group collection-only"><label for="format">Format (optional)</label><select class="field" id="format"><option value="">Not Set</option><option>LP</option><option>7-inch</option><option>12-inch</option><option>CD</option><option>Cassette</option><option>Digital</option><option>Other</option></select></div><div class="group collection-only"><label for="price">Price (optional)</label><input class="field" id="price" min="0" placeholder="Amount, no currency conversion" step="0.01" type="number"/></div><div class="group collection-only" id="condition-row"><label for="condition">Condition (optional)</label><select class="field" id="condition"><option value="">Not Set</option><option value="New">New</option><option value="Used">Used</option></select></div><div class="group"><label for="label">Labels (optional · comma-separated)</label><input class="field" id="label"/></div></div><div class="group" style="margin-top:12px"><label for="genre">Genres (optional · comma-separated)</label><input autocomplete="off" class="field" id="genre"/></div><div class="group" style="margin-top:12px"><label for="tags">Tags (optional · comma-separated)</label><input class="field" id="tags" placeholder="Country, mood, occasion, etc."/></div><div class="group" style="margin-top:12px"><label for="rating">Score 0.0–5.0 (optional)</label><input class="field" id="rating" max="10" min="0" placeholder="—" step="0.1" type="hidden"/><div class="rating-widget" data-target="rating"><div class="row between"><strong class="rating-value" aria-live="polite">—</strong><button class="btn ghost rating-clear" type="button">Unrated</button></div><div class="star-rating" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="5" aria-label="Score out of 5"></div></div></div><div class="group" style="margin:12px 0"><label for="memo">Notes (optional)</label><textarea class="field" id="memo"></textarea></div><div class="group" id="artwork-row" style="margin-top:12px"><button class="btn ghost artwork-reveal hidden" id="artwork-reveal" type="button">Change artwork</button><div id="artwork-controls"><label for="album-photo">Artwork (optional · one image)</label><input accept="image/*" class="field" id="album-photo" type="file"/><img alt="Album artwork" class="photo hidden" id="existing-album-photo"/><button class="btn ghost hidden" id="remove-album-photo" type="button">Remove Artwork</button><span class="muted small">Photos are resized for device storage. Export JSON backups regularly.</span></div></div></div><div class="hidden" id="live-edit-fields"><div class="gridfields"><div class="group"><label for="e-live-date">Date</label><input class="field hidden" id="e-live-date" type="date"/></div><div class="group"><label for="e-live-title">Show Name</label><input class="field" id="e-live-title"/></div><div class="group"><label for="e-live-venue">Venue</label><input class="field" id="e-live-venue"/></div><div class="group"><label for="e-live-rating">Score</label><input class="field" id="e-live-rating" max="10" min="0" step="0.1" type="hidden"/><div class="rating-widget" data-target="e-live-rating"><div class="row between"><strong class="rating-value" aria-live="polite">—</strong><button class="btn ghost rating-clear" type="button">Unrated</button></div><div class="star-rating" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="5" aria-label="Score out of 5"></div></div></div></div><div class="group" style="margin-top:12px"><label for="e-live-photo">Photo (optional · one image)</label><input accept="image/*" class="field" id="e-live-photo" type="file"/><img alt="Live photo" class="photo hidden" id="existing-photo"/><button class="btn ghost hidden" id="remove-photo" type="button">Remove Photo</button></div></div><div class="row between" id="edit-actions"><button class="btn ghost" id="delete">Delete</button><button class="btn" id="save">Save Changes</button></div></div></div>
+ <div aria-modal="true" class="modal" id="live-create-modal" role="dialog" aria-labelledby="live-create-title"><div class="dialog"><div class="row between"><strong id="live-create-title">Add Live Show</strong><button class="btn alt" id="close-live-create" type="button">Close</button></div><section class="" id="live-form-panel"><form id="live-form"><div class="gridfields"><div class="group"><label for="live-date">Date</label><input class="field hidden" id="live-date" type="date"/></div><div class="group"><label for="live-title">Show Name</label><input class="field" id="live-title" placeholder="Show Name" required=""/></div><div class="group"><label for="live-venue">Venue</label><input class="field" id="live-venue" placeholder="Venue"/></div><div class="group"><label for="live-rating">Score</label><input class="field" id="live-rating" max="10" min="0" step="0.1" type="hidden"/><div class="rating-widget" data-target="live-rating"><div class="row between"><strong class="rating-value" aria-live="polite">—</strong><button class="btn ghost rating-clear" type="button">Unrated</button></div><div class="star-rating" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="5" aria-label="Score out of 5"></div></div></div></div><div class="group" style="margin:12px 0"><label for="live-notes">Notes (optional)</label><textarea class="field" id="live-notes"></textarea></div><div class="group" style="margin:12px 0"><label for="live-photo">Photo (optional · one image)</label><input accept="image/*" class="field" id="live-photo" type="file"/><span class="muted small">Photos are resized for device storage. Export JSON backups regularly.</span></div><button class="btn">Add Live Show</button></form></section></div></div><div aria-modal="true" class="modal" id="view-modal" role="dialog"><div class="dialog"><div class="row between"><strong id="view-heading">Details</strong><button class="btn alt" id="view-close" type="button">Close</button></div><div id="view-content"></div><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" id="view-edit" type="button">Edit</button></div></div></div>
+ <div class="modal" id="live-discard-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="live-discard-title" aria-describedby="live-discard-info" style="z-index:1000"><div class="dialog" style="max-width:360px"><h2 id="live-discard-title"></h2><p id="live-discard-info"></p><div class="row" style="justify-content:flex-end"><button class="btn alt" id="live-discard-cancel" type="button"></button><button class="btn" id="live-discard-accept" type="button"></button></div></div></div>
+-<div aria-labelledby="delete-prompt" aria-modal="true" class="modal" id="delete-confirm-modal" role="dialog"><div class="dialog" style="max-width:360px"><p id="delete-prompt" style="margin:2px 0 22px"></p><div class="row" style="justify-content:flex-end"><button class="btn alt" id="delete-cancel" type="button"></button><button class="btn" id="delete-accept" type="button"></button></div></div></div><div class="modal" id="display-modal" role="dialog" aria-modal="true" aria-labelledby="display-title"><div class="dialog"><div class="row between"><strong id="display-title"></strong><button class="btn alt" id="display-close" type="button"></button></div><p class="muted small" id="display-fixed"></p><p id="display-count" role="status"></p><ul id="display-choices"></ul><button class="btn ghost" id="display-reset" type="button"></button><p id="display-save-status" role="status"></p></div></div><script src="insights.js?v=20261212-insights-05"></script><script src="reports-model.js?v=20261211-reports-07"></script><script src="reports-renderer.js?v=20261212-reports-13"></script><script src="reports.js?v=20261213-alt-ui-01"></script><script src="search.js?v=20261223-ext01-01"></script><script src="photo-store.js"></script>
++<div aria-labelledby="delete-prompt" aria-modal="true" class="modal" id="delete-confirm-modal" role="dialog"><div class="dialog" style="max-width:360px"><p id="delete-prompt" style="margin:2px 0 22px"></p><div class="row" style="justify-content:flex-end"><button class="btn alt" id="delete-cancel" type="button"></button><button class="btn" id="delete-accept" type="button"></button></div></div></div><div class="modal" id="display-modal" role="dialog" aria-modal="true" aria-labelledby="display-title"><div class="dialog"><div class="row between"><strong id="display-title"></strong><button class="btn alt" id="display-close" type="button"></button></div><p class="muted small" id="display-fixed"></p><p id="display-count" role="status"></p><ul id="display-choices"></ul><button class="btn ghost" id="display-reset" type="button"></button><p id="display-save-status" role="status"></p></div></div><script src="insights.js?v=20261212-insights-05"></script><script src="reports-model.js?v=20261211-reports-07"></script><script src="reports-renderer.js?v=20261212-reports-13"></script><script src="reports.js?v=20261213-alt-ui-01"></script><script src="search.js?v=20261224-mb-search-01"></script><script src="photo-store.js"></script>
+ <button class="mobile-nav-button" id="back-to-top" type="button" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 14 6-6 6 6M12 8v12"/></svg></button><div id="pull-refresh" hidden aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5M20 7v5"/></svg></div><span id="pull-status" class="sr-only" role="status"></span><script src="archive-toolbar.js"></script><script src="mobile-navigation.js?v=20261216-next-ui-01"></script><script src="archive-store.js"></script><script src="recovery-export.js"></script><script src="photo-lifecycle.js"></script><script>
+ globalThis.MLAReady=(async()=>{'use strict';
+ const archiveReload=performance.getEntriesByType('navigation')[0]?.type==='reload';if(archiveReload&&'scrollRestoration'in history)history.scrollRestoration='manual';
+@@ -694,26 +694,36 @@ $('ui-language').addEventListener('change',showStorageState);
+ function artist(r){return MMASearch.credit(r)||'Unknown Artist'}
+ function art(r){if(r.photo){const i=text('img','art');i.src=r.photo;i.alt='Live photo';return i}if(!r.id)return text('div','art placeholder','♫');const i=text('img','art caa-art');i.src='https://coverartarchive.org/release-group/'+encodeURIComponent(r.id)+'/front-250';i.alt='Album artwork';i.loading='lazy';i.onerror=()=>i.replaceWith(text('div','art placeholder','♫'));return i}
+ // Search state never owns a saved record. Request IDs also invalidate retry notices and metadata lookups.
+-let searchRequest=0,addRequest=0,searchQuery='',searchState=null,searchVisible=0,searchLoading=false,searchMode='artist';
++let searchRequest=0,addRequest=0,searchQuery='',searchState=null,searchVisible=0,searchLoading=false,searchMode='artist',searchAbort=null;
+ function status(v){$('status').textContent=v}
+ const searchNotices={
+  unsupported:['Safe search coordination is unavailable. MusicBrainz search is paused.','安全な通信制御を利用できないため、MusicBrainz検索を停止しています。'],
+  storage:['Search coordination data is unavailable. MusicBrainz search is paused.','通信制御データを利用できないため、MusicBrainz検索を停止しています。'],
+- clock:['The device clock changed. MusicBrainz search is paused.','端末時計の変更を検出したため、MusicBrainz検索を停止しています。'],
++ clock:['Safe search timing could not be confirmed. Search remains paused; keep your site data.','安全な通信時刻を確認できないため検索を停止しています。サイトデータは削除しないでください。'],
+  cooldown:['MusicBrainz search is cooling down. Please try again later.','MusicBrainz検索は待機中です。時間をおいて再検索してください。'],
+- waiting:['Search waited for 30 seconds. Please try again later.','検索の待機が30秒に達しました。時間をおいて再検索してください。'],
++ blocked:['Safe recovery is unavailable. Search remains paused; keep your site data.','安全な自動復帰ができないため検索を停止しています。サイトデータは削除しないでください。'],
++ waiting:['Search coordination is taking too long. Please wait before trying again.','通信調整に時間がかかっています。しばらく時間をおいてお試しください。'],
+  background:['Search was interrupted in the background. Please search again.','バックグラウンド移行により検索を中止しました。再検索してください。'],
+- cancelled:['Search was cancelled. Please search again.','検索を中止しました。再検索してください。'],
++ cancelled:['Search cancelled.','検索を中止しました。'],
++ queued:['Waiting for search access…','検索の順番を待っています…'],
++ response:['Waiting for MusicBrainz…','通信応答を待っています…'],
++ limited:['Waiting for the MusicBrainz request limit…','通信制限の解除を待っています…'],
++ recovery:['Restoring safe search timing…','安全な通信時刻を確認しています…'],
++ network:['Search failed because of a connection problem. Please wait before trying again.','通信できなかったため検索に失敗しました。時間をおいてお試しください。'],
++ timeout:['Search failed because the response timed out. Please wait before trying again.','応答が時間内に届かなかったため検索に失敗しました。時間をおいてお試しください。'],
++ http:['MusicBrainz could not complete the search. Please wait before trying again.','MusicBrainzが検索を完了できませんでした。時間をおいてお試しください。'],
+  wait:['Searching…','検索中…'],
+  checking:['Checking artist metadata…','アーティスト情報を確認中…']
+ };
+ function searchNotice(code){const pair=searchNotices[code];return pair?pair[isJapanese()?1:0]:(isJapanese()?'検索できませんでした。時間をおいて再度お試しください。':'Search failed. Please try again later.')}
+-function searchContext(seq,notice='wait'){return {isCurrent:()=>seq===searchRequest,onWait:()=>{if(seq===searchRequest)status(searchNotice(notice))}}}
++function searchContext(seq,notice='wait'){const update=code=>{if(seq===searchRequest)status(searchNotice(notice==='checking'?'checking':code))};return {isCurrent:()=>seq===searchRequest,onWait:n=>update(n.recovering?'recovery':'limited'),onRetry:()=>update('limited'),onState:code=>update(code)}}
+ $('ui-language').addEventListener('change',()=>{for(const pair of Object.values(searchNotices))if(pair.includes($('status').textContent)){status(pair[isJapanese()?1:0]);break}});
+ function resetSearchView(){lastResults=[];$('results').replaceChildren();$('result-count').textContent='';$('more-results').classList.add('hidden');$('artist-candidates').replaceChildren();$('artist-candidates').classList.add('hidden')}
+-function clearSearch(keepInput=false){++searchRequest;++addRequest;searchQuery='';searchState=null;searchVisible=0;searchLoading=false;resetSearchView();if(!keepInput)$('query').value='';$('clear-search').classList.add('hidden');$('search-btn').disabled=false;$('more-results').disabled=false;status('')}
++function clearSearch(keepInput=false){searchAbort?.abort();searchAbort=null;++searchRequest;++addRequest;searchQuery='';searchState=null;searchVisible=0;searchLoading=false;resetSearchView();if(!keepInput)$('query').value='';$('clear-search').classList.add('hidden');$('cancel-search').hidden=true;$('search-btn').disabled=false;$('more-results').disabled=false;status('')}
+ $('clear-search').onclick=()=>clearSearch();
++$('cancel-search').onclick=()=>{searchAbort?.abort();searchAbort=null;++searchRequest;++addRequest;searchLoading=false;$('cancel-search').hidden=true;$('more-results').disabled=false;status(searchNotice('cancelled'))};
+ function updateSearchMode(){
++ $('cancel-search').textContent=isJapanese()?'検索を中止':'Cancel search';
+  for(const button of $('search-modes').querySelectorAll('[data-search-mode]')){const selected=button.dataset.searchMode===searchMode;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))}
+  $('search-modes').setAttribute('aria-label',isJapanese()?'検索方式':'Search mode');
+  $('query').placeholder=searchMode==='artist'?(isJapanese()?'アーティストを検索':'Search artists'):(isJapanese()?'アルバムを検索':'Search albums');
+@@ -758,9 +768,11 @@ function renderResults(){
+ }
+ async function fetchSearch(more=false,chosenArtist=null){
+  if(more&&(searchLoading||!searchState))return;
+- const seq=more?searchRequest:++searchRequest,ctx=searchContext(seq),q=searchQuery;
++ searchAbort?.abort();const controller=new AbortController();searchAbort=controller;
++ const seq=more?searchRequest:++searchRequest,ctx={...searchContext(seq),signal:controller.signal},q=searchQuery;
+  if(!more){++addRequest;searchState=null;searchVisible=0;resetSearchView()}
+  searchLoading=true;$('more-results').disabled=true;$('clear-search').classList.remove('hidden');
++ $('cancel-search').hidden=false;
+  status(searchNotice('wait'));
+  try{
+   // Commit state only after a whole operation succeeds; a failed next page can be retried at the same offset.
+@@ -774,7 +786,7 @@ async function fetchSearch(more=false,chosenArtist=null){
+   searchState=next;searchVisible=Math.min(visible,next.items.length);renderResults();
+   status(lastResults.length?(isJapanese()?'作品を選んで追加してください。':'Select an album to add.'):(isJapanese()?'作品が見つかりませんでした。':(searchMode==='artist'?'No artists found. Try another spelling.':'No albums found. Try another spelling.')));
+  }catch(err){if(ctx.isCurrent())status(searchNotice(err.searchCode))}
+- finally{if(ctx.isCurrent()){searchLoading=false;$('more-results').disabled=false}}
++ finally{if(ctx.isCurrent()){searchLoading=false;searchAbort=null;$('cancel-search').hidden=true;$('more-results').disabled=false}}
+ }
+ $('search-form').onsubmit=e=>{e.preventDefault();const q=$('query').value.trim();if(q.length<2)return;searchQuery=q;fetchSearch()};
+ $('more-results').onclick=()=>fetchSearch(true);
+diff --git a/search.js b/search.js
+index 5d2f242..d380017 100644
+--- a/search.js
++++ b/search.js
+@@ -18,7 +18,7 @@ function sortTitles(items,q){
+ }
+ const unique=items=>{const seen=new Set();return items.filter(r=>r?.id&&!seen.has(r.id)&&seen.add(r.id))};
+ function credit(r){return (r['artist-credit']||[]).map(a=>typeof a==='string'?a:(a.name||a.artist?.name||'')+(a.joinphrase||'')).join('').trim()}
+-function current(ctx){if(ctx?.isCurrent&&!ctx.isCurrent())throw new Error('Search superseded')}
++function current(ctx){if(ctx?.signal?.aborted)throw Object.assign(new Error('Search cancelled'),{searchCode:'cancelled'});if(ctx?.isCurrent&&!ctx.isCurrent())throw new Error('Search superseded')}
+ function artistQuality(q,a){
+   const n=searchNorm(q),names=[a.name,a['sort-name'],...(a.aliases||[]).flatMap(x=>[x.name,x['sort-name']])].filter(Boolean).map(searchNorm);
+   if(names.some(v=>v===n))return 3;
+@@ -34,6 +34,15 @@ const retryable=code=>[429,502,503,504].includes(code);
+ const searchError=(code,message)=>Object.assign(new Error(message),{searchCode:code});
+ let queue=Promise.resolve(),epoch=0,storageFailed=false,clockFailed=false;
+ let wall=Date.now(),mono=performance.now();
++let knownTraffic=null;
++function rememberTraffic(s,raw){
++ if(clockFailed||s.cooldownUntil===null)return;
++ try{now()}catch{return}
++ if(s.lastStartAt>wall+250)return;
++ if(knownTraffic?.raw===raw)return;
++ const at=wall,remaining=Math.max(0,s.lastStartAt?s.lastStartAt+INTERVAL-at:0,s.cooldownUntil-at);
++ knownTraffic={raw,deadline:performance.now()+remaining};
++}
+ const activeControllers=new Set();
+ const interrupt=()=>{++epoch;for(const c of activeControllers)c.abort()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
+@@ -52,16 +61,16 @@ function readTraffic(){
+  if(storageFailed)throw searchError('storage','Search coordination storage unavailable');
+  try{
+   const raw=localStorage.getItem(TRAFFIC_KEY);
+-  if(raw===null){if(observedState)throw Error('Shared state removed');return {version:1,lastStartAt:0,cooldownUntil:0}}
++  if(raw===null){if(observedState)throw Error('Shared state removed');const s={version:1,lastStartAt:0,cooldownUntil:0};rememberTraffic(s,raw);return s}
+   const s=JSON.parse(raw);
+   if(!s||Object.keys(s).sort().join(',')!=='cooldownUntil,lastStartAt,version'||s.version!==1||
+    !Number.isSafeInteger(s.lastStartAt)||s.lastStartAt<0||
+    !(s.cooldownUntil===null||Number.isSafeInteger(s.cooldownUntil)&&s.cooldownUntil>=0))throw Error('Invalid shared state');
+-  observedState=true;return s;
++  observedState=true;rememberTraffic(s,raw);return s;
+  }catch(e){storageFailed=true;throw searchError('storage','Search coordination state unavailable')}
+ }
+ function writeTraffic(s){
+- try{const raw=JSON.stringify(s);localStorage.setItem(TRAFFIC_KEY,raw);if(localStorage.getItem(TRAFFIC_KEY)!==raw)throw Error('Shared write not verified');observedState=true}
++ try{const raw=JSON.stringify(s);localStorage.setItem(TRAFFIC_KEY,raw);if(localStorage.getItem(TRAFFIC_KEY)!==raw)throw Error('Shared write not verified');observedState=true;rememberTraffic(s,raw)}
+  catch(e){storageFailed=true;throw searchError('storage','Search coordination state could not be saved')}
+ }
+ // null means a valid server delay beyond safe representation: block, never cap it.
+@@ -94,7 +103,7 @@ function retryDelay(header,at){
+ }
+ async function withTraffic(action){
+  try{return await navigator.locks.request(TRAFFIC_LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{
+-  try{return await action(lock)}catch(e){
++  try{const result=await action(lock);if(lock&&clockFailed)throw searchError('clock','Clock changed while coordinating search');return result}catch(e){
+    // If possible, leave a persistent stop marker after clock/storage failure.
+    // A denied write is never followed by a request from this document.
+    if(lock&&['clock','storage'].includes(e.searchCode))try{
+@@ -105,10 +114,71 @@ async function withTraffic(action){
+   }
+  })}catch(e){if(e.searchCode)throw e;throw searchError('unsupported','Safe search coordination unavailable')}
+ }
+-const cache=new Map(),pending=new Map();
++// Recover only from an observed, unchanged finite obligation. Hold the SAME
++// traffic lock as old clients and conservatively extend their v1 deadline.
++// Unknown/null/changed state never becomes a guessed short cooldown.
++async function recoverClock(entry,notify){
++ try{now();return true}catch(e){if(e.searchCode!=='clock')throw e}
++ if(!knownTraffic||storageFailed||activeControllers.size)throw searchError('clock','Search timing cannot be safely recovered');
++ return navigator.locks.request(TRAFFIC_LOCK,{mode:'exclusive',ifAvailable:true},async lock=>{
++  if(!lock)return false;
++  if(entry.epoch!==epoch||document.hidden||!entry.hasCurrent())throw searchError('cancelled','Recovery cancelled');
++  let raw;try{raw=localStorage.getItem(TRAFFIC_KEY)}catch{storageFailed=true;throw searchError('storage','Recovery storage unavailable')}
++  if(raw!==knownTraffic.raw)throw searchError('clock','Shared timing changed; recovery paused');
++  const s=readTraffic(),remaining=Math.max(0,knownTraffic.deadline-performance.now());
++  if(s.cooldownUntil===null||remaining>WAIT_LIMIT)throw searchError('clock','Search timing requires continued suppression');
++  // A backward correction must not bypass a legacy wall deadline either.
++  const delay=Math.max(remaining,s.lastStartAt?s.lastStartAt+INTERVAL-Date.now():0,s.cooldownUntil-Date.now(),0);
++  if(delay>WAIT_LIMIT)throw searchError('clock','Search timing requires continued suppression');
++  s.cooldownUntil=Math.max(s.cooldownUntil,Math.ceil(Date.now()+delay+1));writeTraffic(s);
++  knownTraffic={raw:JSON.stringify(s),deadline:performance.now()+delay+1};
++  let w=Date.now(),m=performance.now();const until=m+delay+1;
++  while(performance.now()<until){
++   notify({delay:until-performance.now(),waiting:true,recovering:true});
++   await sleep(Math.min(100,until-performance.now()));
++   const nw=Date.now(),nm=performance.now();
++   if(Math.abs((nw-w)-(nm-m))>250){
++    s.cooldownUntil=null;writeTraffic(s);throw searchError('clock','Clock changed during safe recovery');
++   }
++   w=nw;m=nm;
++   if(entry.epoch!==epoch||document.hidden||!entry.hasCurrent())throw searchError('background','Recovery interrupted');
++  }
++  if(localStorage.getItem(TRAFFIC_KEY)!==JSON.stringify(s)){storageFailed=true;throw searchError('storage','Shared recovery state changed')}
++  // No fetch while this lock was held; the old deadline has not been shortened.
++  wall=Date.now();mono=performance.now();clockFailed=false;
++  knownTraffic=null;rememberTraffic(s,JSON.stringify(s));return true;
++ });
++}
++// Read-only baseline for a document that sleeps before its first search.
++// Invalid/unknown coordination still fails closed when a request is attempted.
++try{readTraffic()}catch{}
++const cache=new Map(),pending=new Map(),artistMemo=new Map();
++let cacheBytes=0,memoBytes=0;
++const CACHE_BYTES=4*1024*1024,MEMO_BYTES=1024*1024;
++const fresh=hit=>{const w=Date.now()-hit.at,m=performance.now()-hit.mono;return w>=0&&m>=0&&w<CACHE_MS&&m<CACHE_MS&&Math.abs(w-m)<=250};
++const sizeOf=data=>{try{return JSON.stringify(data).length*2}catch{return Infinity}};
++function cachePut(address,data){
++ const stamp={data,at:Date.now(),mono:performance.now(),bytes:sizeOf(data)},bytes=stamp.bytes;if(bytes>CACHE_BYTES)return stamp;
++ if(cache.has(address))cacheBytes-=cache.get(address).bytes;
++ cache.delete(address);cache.set(address,stamp);cacheBytes+=bytes;
++ while(cache.size>CACHE_LIMIT||cacheBytes>CACHE_BYTES){const key=cache.keys().next().value;cacheBytes-=cache.get(key).bytes;cache.delete(key)}
++ return stamp;
++}
++// Abort only the consumer. A sent job still settles headers/cooldown for every
++// document; a remaining current consumer can keep a deduplicated job alive.
++function subscribe(entry,ctx){
++ if(!ctx?.signal)return entry.job;
++ return new Promise((resolve,reject)=>{
++  const abort=()=>{entry.listeners.delete(ctx);reject(searchError('cancelled','Search cancelled'))};
++  if(ctx.signal.aborted){abort();return}
++  ctx.signal.addEventListener('abort',abort,{once:true});
++  entry.job.then(resolve,reject).finally(()=>ctx.signal.removeEventListener('abort',abort)).catch(()=>{});
++ });
++}
++function consume(entry,ctx){return subscribe(entry,ctx).then(data=>{if(ctx?._cacheAge)ctx._cacheAge.push(entry.stamp);return data})}
+ async function fetchAttempt(address,entry,attempt,notify){
+  const startedWaiting=performance.now(),controller=new AbortController();
+- let timer,watcher,response,networkError;
++ let timer,watcher,response,networkError,timedOut=false;
+  const check=()=>{
+   if(entry.epoch!==epoch||document.hidden)throw searchError('background','Search interrupted in background; search again');
+   if(!entry.hasCurrent())throw searchError('cancelled','Search superseded');
+@@ -118,6 +188,10 @@ async function fetchAttempt(address,entry,attempt,notify){
+  try{
+   if(!isSecureContext||!navigator.locks?.request)throw searchError('unsupported','Safe search coordination unavailable');
+   for(;;){
++   if(entry.epoch!==epoch||document.hidden)throw searchError('background','Search interrupted in background');
++   if(!entry.hasCurrent())throw searchError('cancelled','Search superseded');
++   if(performance.now()-startedWaiting>=WAIT_LIMIT)throw searchError('waiting','Search coordination wait exceeded 30 seconds');
++   if(!await recoverClock(entry,notify)){await sleep(100);continue}
+    check();
+    if(performance.now()-startedWaiting>=WAIT_LIMIT)throw searchError('waiting','Search coordination wait exceeded 30 seconds');
+    let wait=100;
+@@ -128,27 +202,31 @@ async function fetchAttempt(address,entry,attempt,notify){
+     check();if(performance.now()-startedWaiting>=WAIT_LIMIT)throw searchError('waiting','Search coordination wait exceeded 30 seconds');
+     const at=now(),s=readTraffic();
+     if(s.lastStartAt>at+250)throw searchError('clock','Shared request time is in the future');
+-    if(s.cooldownUntil===null)throw searchError('cooldown','Server cooldown exceeds supported time range');
++    if(s.cooldownUntil===null)throw searchError('blocked','Search coordination remains indefinitely paused');
+     const remaining=Math.max(s.lastStartAt? s.lastStartAt+INTERVAL-at:0,s.cooldownUntil-at,0);
+     if(remaining>WAIT_LIMIT-(performance.now()-startedWaiting))throw searchError('cooldown','Search paused until server cooldown expires');
+     if(remaining){wait=Math.min(remaining,100);notify({delay:remaining,waiting:true});return null}
+     // A verified synchronous write immediately precedes fetch. No future reservation.
+     s.lastStartAt=now();writeTraffic(s);check();
+     activeControllers.add(controller);
+-    timer=setTimeout(()=>controller.abort(),20000);
+-    watcher=setInterval(()=>{try{check()}catch(e){controller.abort()}},100);
++    timer=setTimeout(()=>{timedOut=true;controller.abort()},20000);
++    watcher=setInterval(()=>{try{if(entry.epoch!==epoch||document.hidden)throw Error('background');now()}catch(e){controller.abort()}},100);
+     try{
++     notify({state:'response'});
+      const job=fetch(address,{headers:{Accept:'application/json','User-Agent':MUSICBRAINZ_USER_AGENT},signal:controller.signal});
+      // Round conservatively after invocation, so storage overhead cannot shorten spacing.
+      s.lastStartAt=now()+1;
+      try{writeTraffic(s)}catch(e){controller.abort();job.catch(()=>{});throw e}
+      response=await job;
+     }catch(e){if(e.searchCode)throw e;networkError=e}
++    // Detect a jump even when it falls between the watcher's 100ms ticks,
++    // BEFORE interpreting HTTP-date or publishing any response cooldown.
++    try{now()}catch(e){s.cooldownUntil=null;writeTraffic(s);throw e}
+     // Persist before releasing, including on the fourth/final attempt and cancellation.
+     const code=response?.status;
+     if(clockFailed){s.cooldownUntil=null;writeTraffic(s);throw searchError('clock','Device clock changed; search paused')}
+     if(networkError||retryable(code)){
+-     const at=Date.now(),delay=retryDelay(response?.headers.get('Retry-After'),at);
++     const at=now(),delay=retryDelay(response?.headers.get('Retry-After'),at);
+      const backoff=2000*Math.min(attempt+1,3);
+      s.cooldownUntil=delay===null?null:Math.max(s.cooldownUntil,at+Math.max(backoff,delay));
+      writeTraffic(s);
+@@ -173,34 +251,36 @@ async function fetchAttempt(address,entry,attempt,notify){
+     }
+    }}
+    check();
+-   return {response,data,networkError};
++   return {response,data,networkError,timedOut};
+   }
+  }finally{stop()}
+ }
+ function request(address,ctx){
+  current(ctx);
+  const hit=cache.get(address);
+- if(hit&&Date.now()-hit.at<CACHE_MS)return Promise.resolve(hit.data);
+- if(hit)cache.delete(address);
+- if(pending.has(address)){const active=pending.get(address);active.listeners.add(ctx||{});return active.job}
++ if(ctx?.signal?.aborted)throw searchError('cancelled','Search cancelled');
++ if(hit&&fresh(hit)){cache.delete(address);cache.set(address,hit);ctx?._cacheAge?.push(hit);return Promise.resolve(hit.data)}
++ if(hit){cacheBytes-=hit.bytes;cache.delete(address)}
++ if(pending.has(address)){const active=pending.get(address);active.listeners.add(ctx||{});return consume(active,ctx)}
+  const entry={listeners:new Set([ctx||{}]),epoch,queuedAt:performance.now()};
+  entry.hasCurrent=()=>[...entry.listeners].some(c=>!c.isCurrent||c.isCurrent());
+- const notify=notice=>{for(const c of entry.listeners)if(!c.isCurrent||c.isCurrent()){if(notice.waiting)c.onWait?.(notice);else c.onRetry?.(notice)}};
++ const notify=notice=>{for(const c of entry.listeners)if(!c.isCurrent||c.isCurrent()){if(notice.state)c.onState?.(notice.state);else if(notice.waiting)c.onWait?.(notice);else c.onRetry?.(notice)}};
++ notify({state:'queued'});
+  entry.job=queue.catch(()=>{}).then(async()=>{
+   if(performance.now()-entry.queuedAt>=WAIT_LIMIT)throw searchError('waiting','Search queue wait exceeded 30 seconds');
+   for(let attempt=0;attempt<4;attempt++){
+-   const {response,data,networkError}=await fetchAttempt(address,entry,attempt,notify);
+-   if(!networkError&&response.ok){cache.set(address,{data,at:Date.now()});if(cache.size>CACHE_LIMIT)cache.delete(cache.keys().next().value);return data}
++   const {response,data,networkError,timedOut}=await fetchAttempt(address,entry,attempt,notify);
++   if(!networkError&&response.ok){entry.stamp=cachePut(address,data);return data}
+    const code=response?.status;
+-   if(attempt===3||(!networkError&&!retryable(code)))throw new Error(networkError?'Network error / timeout':`MusicBrainz HTTP ${code}`);
++   if(attempt===3||(!networkError&&!retryable(code)))throw searchError(networkError?(timedOut?'timeout':'network'):'http',networkError?'Network error / timeout':`MusicBrainz HTTP ${code}`);
+    notify({code:networkError?null:code,attempt:attempt+1,delay:2000*(attempt+1)});
+   }
+  });
+  queue=entry.job.catch(()=>{});pending.set(address,entry);
+  entry.job.finally(()=>pending.delete(address)).catch(()=>{});
+- return entry.job;
++ return consume(entry,ctx);
+ }
+-async function artistSearch(q,ctx){
++async function artistSearchRaw(q,ctx){
+   const term=norm(q),n=searchNorm(term);if(!n)return [];
+   const variants=[...new Set([term,hira(term),kata(term)])],fields=['artist','alias','sortname'];
+   const quality=a=>artistQuality(q,a);
+@@ -224,6 +304,22 @@ async function artistSearch(q,ctx){
+   // A server score alone cannot establish an artist match (e.g. a band containing a person's name).
+   return ordered(detailed);
+ }
++async function artistSearch(q,ctx){
++ current(ctx);
++ const key=norm(q),hit=artistMemo.get(key);
++ if(hit&&fresh(hit)&&performance.now()<hit.until){artistMemo.delete(key);artistMemo.set(key,hit);return hit.data}
++ if(hit){memoBytes-=hit.bytes;artistMemo.delete(key)}
++ const started=performance.now(),ages=[],result=await artistSearchRaw(q,{...ctx,_cacheAge:ages});current(ctx);
++ // Cap derived freshness by the oldest underlying response, never by completion.
++ const until=Math.min(started+CACHE_MS,...ages.filter(Boolean).map(h=>h.mono+CACHE_MS));
++ const oldest=ages.filter(Boolean).sort((a,b)=>a.mono-b.mono)[0]||{at:Date.now(),mono:performance.now()};
++ const bytes=sizeOf(result);
++ if(bytes<=MEMO_BYTES&&until>performance.now()){
++  artistMemo.set(key,{data:result,at:oldest.at,mono:oldest.mono,until,bytes});memoBytes+=bytes;
++  while(artistMemo.size>64||memoBytes>MEMO_BYTES){const k=artistMemo.keys().next().value;memoBytes-=artistMemo.get(k).bytes;artistMemo.delete(k)}
++ }
++ return result;
++}
+ async function browseArtist(id,ctx){
+   let all=[],offset=0;
+   for(;;){
+diff --git a/tests/search_transport.test.cjs b/tests/search_transport.test.cjs
+index 9d5455c..7845956 100644
+--- a/tests/search_transport.test.cjs
++++ b/tests/search_transport.test.cjs
+@@ -28,9 +28,9 @@ for(const [name,header,delay] of [['seconds','20',20000],['decimal','2.0001',200
+  const h=harness((u,n)=>reply(n===1?503:200,header));await h.api.request('a');assert.equal(h.calls[1].at-h.calls[0].at,delay);
+ });
+ for(const header of ['31','9'.repeat(400)])test('long/overflow delay ends search and persists suppression: '+header.slice(0,8),async()=>{
+- const h=harness(()=>reply(429,header));await assert.rejects(h.api.request('a'),e=>e.searchCode==='cooldown');assert.equal(h.calls.length,1);
++ const h=harness(()=>reply(429,header));await assert.rejects(h.api.request('a'),e=>e.searchCode===(header==='31'?'cooldown':'blocked'));assert.equal(h.calls.length,1);
+  const state=h.state();assert.equal(state.cooldownUntil,header==='31'?1031000:null);
+- await assert.rejects(h.api.request('b'),e=>e.searchCode==='cooldown');assert.equal(h.calls.length,1);assert.deepEqual(h.state(),state);
++ await assert.rejects(h.api.request('b'),e=>e.searchCode===(header==='31'?'cooldown':'blocked'));assert.equal(h.calls.length,1);assert.deepEqual(h.state(),state);
+ });
+ test('corrupt state, removed state, denied writes and missing locks fail closed',async()=>{
+  for(const raw of ['{','{}','null','{"version":2,"lastStartAt":0,"cooldownUntil":0}']){
+@@ -40,8 +40,12 @@ test('corrupt state, removed state, denied writes and missing locks fail closed'
+  const missing=harness(()=>reply());delete missing.context.navigator.locks;await assert.rejects(missing.api.request('a'),e=>e.searchCode==='unsupported');assert.equal(missing.calls.length,0);
+  const removed=harness(()=>reply());await removed.api.request('a');removed.storage.delete(KEY);await assert.rejects(removed.api.request('b'),e=>e.searchCode==='storage');assert.equal(removed.calls.length,1);
+ });
+-test('a wall-clock jump stops traffic instead of expiring cooldown early',async()=>{
+- for(const offset of [-60000,60000]){const h=harness(()=>reply());await h.api.request('a');h.jump(offset);await assert.rejects(h.api.request('b'),e=>e.searchCode==='clock');assert.equal(h.calls.length,1)}
++test('a wall-clock jump never expires cooldown early; known forward jumps recover conservatively',async()=>{
++ const backward=harness(()=>reply());await backward.api.request('a');backward.jump(-60000);
++ await assert.rejects(backward.api.request('b'),e=>e.searchCode==='clock');assert.equal(backward.calls.length,1);
++ const forward=harness(()=>reply());await forward.api.request('a');forward.jump(60000);
++ await forward.api.request('b');assert.equal(forward.calls.length,2);
++ assert(forward.calls[1].at-forward.calls[0].at>=1250);assert.notEqual(forward.state().cooldownUntil,null);
+ });
+ test('body parsing does not hold traffic lock',async()=>{
+  const h=harness((u,n,o,held)=>reply(200,null,async()=>{assert.equal(held(),false);return {ok:true}}));await h.api.request('a');

@@ -1,0 +1,37 @@
+{
+  "results": [
+    "settings-in-progress reload is blocked by original protection",
+    "pre-publication quota failure preserves all stores and exposes existing recovery copy",
+    "new mobile-navigation labels support cached old HTML; new HTML requests versioned navigation URL",
+    "reload, top-button, pull/swipe implementation byte-identical; 26 other distributed assets byte-identical"
+  ],
+  "unchangedAssets": [
+    "icon-192.png",
+    "reports.js",
+    "analytics.js",
+    "og-image.png",
+    "insights.js",
+    "archive-toolbar.js",
+    "privacy.html",
+    "brand.css",
+    "reports-model.js",
+    "photo-store.js",
+    "legal.js",
+    "insights.css",
+    "B-4.svg",
+    "404.html",
+    "terms.html",
+    "photo-lifecycle.js",
+    "archive-store.js",
+    "recovery-export.js",
+    "JosefinSans-OFL.txt",
+    "archive-toolbar.css",
+    "josefin-sans.woff2",
+    "legal.css",
+    "reports.css",
+    "reports-renderer.js",
+    "search.js",
+    "apple-touch-icon.png"
+  ],
+  "pageErrors": []
+}

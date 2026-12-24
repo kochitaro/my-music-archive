@@ -1,0 +1,5 @@
+PASS only the existing language DOM node placement and its row alignment/margin changed; all JS and UI-01/02 preserved
+PASS 12 conditions: 320/393/1280px × JP/EN × 100/200% root text; full header geometry/margins exactly match 4780348; centered footer control; correct order and no overflow/toolbar overlap
+PASS footer JP/EN tap and 8 continuous changes = 8 existing events; same selection no-op; translations and JP/EN persistence after reload; keyboard arrows/focus; archive/photos unchanged
+PASS existing reduced-motion behavior preserved
+PASS zero page errors; external HTTPS blocked; only isolated synthetic data used

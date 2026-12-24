@@ -1,0 +1,11 @@
+START busy check
+checked ja function
+found release
+BLOCKED update ['保存・復元・回収などの処理中です。完了してから更新してください。']
+RELEASED
+SAVED settings
+START import
+PASS settings-in-progress reload is blocked by original protection
+PASS pre-publication quota failure preserves all stores and exposes existing recovery copy
+PASS new mobile-navigation labels support cached old HTML; new HTML requests versioned navigation URL
+PASS reload, top-button, pull/swipe implementation byte-identical; 26 other distributed assets byte-identical

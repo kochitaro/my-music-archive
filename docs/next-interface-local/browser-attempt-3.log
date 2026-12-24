@@ -1,0 +1,32 @@
+PASS initial closed; keyboard summary; closed descendants cannot focus
+PASS 12 rapid switches = 12 existing events; same selection no-op; native radio keyboard; translation and persisted language; reload closes backup
+PASS real JSON import/export exact including photos and unknown fields; CSV six rows; cancel and invalid JSON preserve IDB; reload exact
+PASS disclosure and language changes preserve archive/photos (settings updates remain existing behavior)
+PASS post-publication restore failure and resumed restore expose notice and recovery; language keeps manually closed state
+PASS editor reload protection and storage-read failure expose recovery controls
+Traceback (most recent call last):
+  File "/workspace/mla-next-interface/tests/next_interface.py", line 92, in <module>
+    c,p,_,dialogs=fresh();p.locator('#reload-page').click();ready(p);assert not p.locator('#backup-panel').evaluate('e=>e.open')
+                                                            ^^^^^^^^
+  File "/workspace/mla-next-interface/tests/next_interface.py", line 39, in ready
+    def ready(p):p.evaluate('()=>MLAReady');p.wait_for_function('!probe.busy()');p.evaluate('probe.settings()')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 9385, in evaluate
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py", line 472, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 345, in evaluate
+    await self._channel.send(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.evaluate: ReferenceError: MLAReady is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:5)
+    at UtilityScript.evaluate (<anonymous>:318:18)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

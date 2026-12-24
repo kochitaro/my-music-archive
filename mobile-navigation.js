@@ -9,9 +9,9 @@ globalThis.MLAMobileNavigation = function ({busy, unsaved, getSection, setSectio
  function labels() {
   for (const [button, label] of [[refresh, japanese() ? 'ページを更新' : 'Reload page'], [top, japanese() ? 'ページ先頭へ戻る' : 'Back to top']]) {
    button.setAttribute('aria-label', label); button.title = label;
-   if (button===refresh) button.textContent=label;
+   if (button===refresh) (document.getElementById('reload-page-text')||button).textContent=label;
   }
-  showTop.textContent=japanese()?'先頭へ戻るボタンを表示':'Show back-to-top button';
+  (document.getElementById('show-top-button-text')||showTop).textContent=japanese()?'先頭ボタンを表示':'Show top button';
   document.getElementById('page-actions-label').textContent=japanese()?'ページ操作':'Page actions';
  }
  labels(); document.getElementById('ui-language').addEventListener('change', labels);
