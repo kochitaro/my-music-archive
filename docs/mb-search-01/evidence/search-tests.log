@@ -1,0 +1,526 @@
+TAP version 13
+# Subtest: cancel queued subscription immediately, never sends stale request
+ok 1 - cancel queued subscription immediately, never sends stale request
+  ---
+  duration_ms: 11.989654
+  type: 'test'
+  ...
+# Subtest: cancel inflight drains headers and keeps late Retry-After before new search
+ok 2 - cancel inflight drains headers and keeps late Retry-After before new search
+  ---
+  duration_ms: 14.620692
+  type: 'test'
+  ...
+# Subtest: one cancelled consumer cannot abort another deduplicated consumer
+ok 3 - one cancelled consumer cannot abort another deduplicated consumer
+  ---
+  duration_ms: 4.477319
+  type: 'test'
+  ...
+# Subtest: cancel retry wait stops retries but not shared deadline
+ok 4 - cancel retry wait stops retries but not shared deadline
+  ---
+  duration_ms: 6.038196
+  type: 'test'
+  ...
+# Subtest: known unchanged traffic safely recovers forward skew under the shared lock
+ok 5 - known unchanged traffic safely recovers forward skew under the shared lock
+  ---
+  duration_ms: 2.366124
+  type: 'test'
+  ...
+# Subtest: a document sleeping before first search can recover an empty known state
+ok 6 - a document sleeping before first search can recover an empty known state
+  ---
+  duration_ms: 6.903646
+  type: 'test'
+  ...
+# Subtest: changed state, null, large backward skew preserve safe suppression
+ok 7 - changed state, null, large backward skew preserve safe suppression
+  ---
+  duration_ms: 3.141475
+  type: 'test'
+  ...
+# Subtest: HTTP-date known before skew remains a full monotonic obligation on recovery
+ok 8 - HTTP-date known before skew remains a full monotonic obligation on recovery
+  ---
+  duration_ms: 54.450384
+  type: 'test'
+  ...
+# Subtest: another clock jump during recovery fails closed with a persistent stop
+ok 9 - another clock jump during recovery fails closed with a persistent stop
+  ---
+  duration_ms: 1.630611
+  type: 'test'
+  ...
+# Subtest: two documents still serialize requests including recovery
+ok 10 - two documents still serialize requests including recovery
+  ---
+  duration_ms: 2.358903
+  type: 'test'
+  ...
+# Subtest: cache and derived artist memo never renew an old dependency TTL
+ok 11 - cache and derived artist memo never renew an old dependency TTL
+  ---
+  duration_ms: 2.069944
+  type: 'test'
+  ...
+# Subtest: oversized raw responses are returned but not retained as cache
+ok 12 - oversized raw responses are returned but not retained as cache
+  ---
+  duration_ms: 17.055867
+  type: 'test'
+  ...
+# Subtest: a jump between watcher ticks is caught before parsing an HTTP-date
+ok 13 - a jump between watcher ticks is caught before parsing an HTTP-date
+  ---
+  duration_ms: 1.374742
+  type: 'test'
+  ...
+# Subtest: cancelling a recovery leaves its conservative deadline for the next search
+ok 14 - cancelling a recovery leaves its conservative deadline for the next search
+  ---
+  duration_ms: 2.096894
+  type: 'test'
+  ...
+# Subtest: LRU retains a fresh hot response through 181 distinct cold responses
+ok 15 - LRU retains a fresh hot response through 181 distinct cold responses
+  ---
+  duration_ms: 258.483143
+  type: 'test'
+  ...
+# Subtest: state changed outside the lock during recovery is never silently accepted
+ok 16 - state changed outside the lock during recovery is never silently accepted
+  ---
+  duration_ms: 1.574899
+  type: 'test'
+  ...
+# Subtest: cancelled hanging fetch drains until 20s timeout and preserves its backoff
+ok 17 - cancelled hanging fetch drains until 20s timeout and preserves its backoff
+  ---
+  duration_ms: 11.102077
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 24 Twin
+ok 18 - Production-identical full/prefix objects, 24 Twin
+  ---
+  duration_ms: 26.61981
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 24 Ｔｗｉｎ
+ok 19 - Production-identical full/prefix objects, 24 Ｔｗｉｎ
+  ---
+  duration_ms: 4.43736
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 24 ツイン
+ok 20 - Production-identical full/prefix objects, 24 ツイン
+  ---
+  duration_ms: 4.876131
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 350 Twin
+ok 21 - Production-identical full/prefix objects, 350 Twin
+  ---
+  duration_ms: 12.409077
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 350 Ｔｗｉｎ
+ok 22 - Production-identical full/prefix objects, 350 Ｔｗｉｎ
+  ---
+  duration_ms: 29.832511
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 350 ツイン
+ok 23 - Production-identical full/prefix objects, 350 ツイン
+  ---
+  duration_ms: 19.060925
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 1600 Twin
+ok 24 - Production-identical full/prefix objects, 1600 Twin
+  ---
+  duration_ms: 76.673599
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 1600 Ｔｗｉｎ
+ok 25 - Production-identical full/prefix objects, 1600 Ｔｗｉｎ
+  ---
+  duration_ms: 66.073379
+  type: 'test'
+  ...
+# Subtest: Production-identical full/prefix objects, 1600 ツイン
+ok 26 - Production-identical full/prefix objects, 1600 ツイン
+  ---
+  duration_ms: 73.299453
+  type: 'test'
+  ...
+# Subtest: Album-first admission gate: changing duplicate classification cannot match Production, so retain full browse
+ok 27 - Album-first admission gate: changing duplicate classification cannot match Production, so retain full browse
+  ---
+  duration_ms: 5.949344
+  type: 'test'
+  ...
+# Subtest: 429: max four attempts, notices, spacing, then queue recovers
+ok 28 - 429: max four attempts, notices, spacing, then queue recovers
+  ---
+  duration_ms: 213.046787
+  type: 'test'
+  ...
+# Subtest: 502: max four attempts, notices, spacing, then queue recovers
+ok 29 - 502: max four attempts, notices, spacing, then queue recovers
+  ---
+  duration_ms: 208.095348
+  type: 'test'
+  ...
+# Subtest: 503: max four attempts, notices, spacing, then queue recovers
+ok 30 - 503: max four attempts, notices, spacing, then queue recovers
+  ---
+  duration_ms: 200.269897
+  type: 'test'
+  ...
+# Subtest: 504: max four attempts, notices, spacing, then queue recovers
+ok 31 - 504: max four attempts, notices, spacing, then queue recovers
+  ---
+  duration_ms: 201.399229
+  type: 'test'
+  ...
+# Subtest: network: max four attempts, notices, spacing, then queue recovers
+ok 32 - network: max four attempts, notices, spacing, then queue recovers
+  ---
+  duration_ms: 208.283958
+  type: 'test'
+  ...
+# Subtest: Retry-After is honoured above 15 seconds, malformed values use backoff
+ok 33 - Retry-After is honoured above 15 seconds, malformed values use backoff
+  ---
+  duration_ms: 307.550091
+  type: 'test'
+  ...
+# Subtest: non-retryable HTTP errors and failed body reads
+ok 34 - non-retryable HTTP errors and failed body reads
+  ---
+  duration_ms: 23.495523
+  type: 'test'
+  ...
+# Subtest: serialized requests, in-flight deduplication, five-minute cache expiry
+ok 35 - serialized requests, in-flight deduplication, five-minute cache expiry
+  ---
+  duration_ms: 19.183917
+  type: 'test'
+  ...
+# Subtest: stale requests skip queued calls; deduplicated current caller receives retry notice
+ok 36 - stale requests skip queued calls; deduplicated current caller receives retry notice
+  ---
+  duration_ms: 22.426058
+  type: 'test'
+  ...
+# Subtest: actual API artist fixture: Number Girl
+ok 37 - actual API artist fixture: Number Girl
+  ---
+  duration_ms: 1.105526
+  type: 'test'
+  ...
+# Subtest: actual API artist fixture: ナンバーガール
+ok 38 - actual API artist fixture: ナンバーガール
+  ---
+  duration_ms: 0.694104
+  type: 'test'
+  ...
+# Subtest: actual API artist fixture: 細野晴臣
+ok 39 - actual API artist fixture: 細野晴臣
+  ---
+  duration_ms: 0.955202
+  type: 'test'
+  ...
+# Subtest: actual API artist fixture: Haruomi Hosono
+ok 40 - actual API artist fixture: Haruomi Hosono
+  ---
+  duration_ms: 0.710898
+  type: 'test'
+  ...
+# Subtest: kana normalization, alias sort names, and name agreement outrank server score
+ok 41 - kana normalization, alias sort names, and name agreement outrank server score
+  ---
+  duration_ms: 1.323019
+  type: 'test'
+  ...
+# Subtest: missing aliases are enriched; high-score unrelated artists fall back to title search
+ok 42 - missing aliases are enriched; high-score unrelated artists fall back to title search
+  ---
+  duration_ms: 62.274638
+  type: 'test'
+  ...
+# Subtest: browse consumes more than 600 raw records, sorts entire catalog, deduplicates by MBID
+ok 43 - browse consumes more than 600 raw records, sorts entire catalog, deduplicates by MBID
+  ---
+  duration_ms: 106.194753
+  type: 'test'
+  ...
+# Subtest: title pagination uses raw offsets and count, not displayed/deduplicated length
+ok 44 - title pagination uses raw offsets and count, not displayed/deduplicated length
+  ---
+  duration_ms: 15.68566
+  type: 'test'
+  ...
+# Subtest: actual Unknown Artist reproduction and credit repair preserve credited name and joinphrases
+ok 45 - actual Unknown Artist reproduction and credit repair preserve credited name and joinphrases
+  ---
+  duration_ms: 1.182851
+  type: 'test'
+  ...
+# Subtest: a timed-out fetch aborts, retries, and recovers
+ok 46 - a timed-out fetch aborts, retries, and recovers
+  ---
+  duration_ms: 25.386701
+  type: 'test'
+  ...
+# Subtest: v0.3.21 live artist response: 細野晴臣
+ok 47 - v0.3.21 live artist response: 細野晴臣
+  ---
+  duration_ms: 16.874119
+  type: 'test'
+  ...
+# Subtest: v0.3.21 live artist response: Haruomi Hosono
+ok 48 - v0.3.21 live artist response: Haruomi Hosono
+  ---
+  duration_ms: 22.2761
+  type: 'test'
+  ...
+# Subtest: v0.3.21 live artist response: Number Girl
+ok 49 - v0.3.21 live artist response: Number Girl
+  ---
+  duration_ms: 15.909627
+  type: 'test'
+  ...
+# Subtest: v0.3.21 live artist response: ナンバーガール
+ok 50 - v0.3.21 live artist response: ナンバーガール
+  ---
+  duration_ms: 17.55338
+  type: 'test'
+  ...
+# Subtest: v0.3.21 live artist response: 大比良瑞希
+ok 51 - v0.3.21 live artist response: 大比良瑞希
+  ---
+  duration_ms: 15.231284
+  type: 'test'
+  ...
+# Subtest: v0.3.21 live artist response: 大比良
+ok 52 - v0.3.21 live artist response: 大比良
+  ---
+  duration_ms: 30.759083
+  type: 'test'
+  ...
+# Subtest: album mode directly searches actual title response: Punisher
+ok 53 - album mode directly searches actual title response: Punisher
+  ---
+  duration_ms: 2.232283
+  type: 'test'
+  ...
+# Subtest: album mode directly searches actual title response: Hard Life
+ok 54 - album mode directly searches actual title response: Hard Life
+  ---
+  duration_ms: 1.607663
+  type: 'test'
+  ...
+# Subtest: nonexistent album response is empty; explicit artist mode does not return album results
+ok 55 - nonexistent album response is empty; explicit artist mode does not return album results
+  ---
+  duration_ms: 16.248468
+  type: 'test'
+  ...
+# Subtest: multiple short prefix matches require selection; exact names take precedence over scores
+ok 56 - multiple short prefix matches require selection; exact names take precedence over scores
+  ---
+  duration_ms: 16.524478
+  type: 'test'
+  ...
+# Subtest: duplicate exact names require selection, and prefix retrieval uses registered aliases/sort names
+ok 57 - duplicate exact names require selection, and prefix retrieval uses registered aliases/sort names
+  ---
+  duration_ms: 16.696705
+  type: 'test'
+  ...
+# Subtest: album title exact match ranks above a higher-scoring partial title and preserves duplicate-name works
+ok 58 - album title exact match ranks above a higher-scoring partial title and preserves duplicate-name works
+  ---
+  duration_ms: 0.88635
+  type: 'test'
+  ...
+# Subtest: full and partial Ohira names reach the same actual ten-work catalog
+ok 59 - full and partial Ohira names reach the same actual ten-work catalog
+  ---
+  duration_ms: 50.204656
+  type: 'test'
+  ...
+# Subtest: title ordering: normalized exact, partial, other; date descending with unknown last in each group
+ok 60 - title ordering: normalized exact, partial, other; date descending with unknown last in each group
+  ---
+  duration_ms: 2.012746
+  type: 'test'
+  ...
+# Subtest: title pages merge and re-sort all loaded works without extra requests; artist priority is unchanged
+ok 61 - title pages merge and re-sort all loaded works without extra requests; artist priority is unchanged
+  ---
+  duration_ms: 16.8015
+  type: 'test'
+  ...
+# Subtest: mode switch during interval prevents obsolete fetch and lets the queue recover
+ok 62 - mode switch during interval prevents obsolete fetch and lets the queue recover
+  ---
+  duration_ms: 41.237828
+  type: 'test'
+  ...
+# Subtest: interval cancellation preserves a deduplicated current listener
+ok 63 - interval cancellation preserves a deduplicated current listener
+  ---
+  duration_ms: 16.45206
+  type: 'test'
+  ...
+# Subtest: all four attempts; final failure publishes cooldown before a different URL
+ok 64 - all four attempts; final failure publishes cooldown before a different URL
+  ---
+  duration_ms: 206.898852
+  type: 'test'
+  ...
+# Subtest: seconds Retry-After
+ok 65 - seconds Retry-After
+  ---
+  duration_ms: 228.259084
+  type: 'test'
+  ...
+# Subtest: decimal Retry-After
+ok 66 - decimal Retry-After
+  ---
+  duration_ms: 24.113912
+  type: 'test'
+  ...
+# Subtest: IMF Retry-After
+ok 67 - IMF Retry-After
+  ---
+  duration_ms: 232.345362
+  type: 'test'
+  ...
+# Subtest: RFC850 Retry-After
+ok 68 - RFC850 Retry-After
+  ---
+  duration_ms: 229.644346
+  type: 'test'
+  ...
+# Subtest: asctime Retry-After
+ok 69 - asctime Retry-After
+  ---
+  duration_ms: 222.42123
+  type: 'test'
+  ...
+# Subtest: past Retry-After
+ok 70 - past Retry-After
+  ---
+  duration_ms: 22.75298
+  type: 'test'
+  ...
+# Subtest: malformed Retry-After
+ok 71 - malformed Retry-After
+  ---
+  duration_ms: 23.209806
+  type: 'test'
+  ...
+# Subtest: negative Retry-After
+ok 72 - negative Retry-After
+  ---
+  duration_ms: 24.087121
+  type: 'test'
+  ...
+# Subtest: missing Retry-After
+ok 73 - missing Retry-After
+  ---
+  duration_ms: 34.956122
+  type: 'test'
+  ...
+# Subtest: long/overflow delay ends search and persists suppression: 31
+ok 74 - long/overflow delay ends search and persists suppression: 31
+  ---
+  duration_ms: 2.255327
+  type: 'test'
+  ...
+# Subtest: long/overflow delay ends search and persists suppression: 99999999
+ok 75 - long/overflow delay ends search and persists suppression: 99999999
+  ---
+  duration_ms: 1.305493
+  type: 'test'
+  ...
+# Subtest: corrupt state, removed state, denied writes and missing locks fail closed
+ok 76 - corrupt state, removed state, denied writes and missing locks fail closed
+  ---
+  duration_ms: 4.377807
+  type: 'test'
+  ...
+# Subtest: a wall-clock jump never expires cooldown early; known forward jumps recover conservatively
+ok 77 - a wall-clock jump never expires cooldown early; known forward jumps recover conservatively
+  ---
+  duration_ms: 16.71356
+  type: 'test'
+  ...
+# Subtest: body parsing does not hold traffic lock
+ok 78 - body parsing does not hold traffic lock
+  ---
+  duration_ms: 1.08139
+  type: 'test'
+  ...
+# Subtest: cancelled cooldown wait preserves deadline and a deduplicated current listener
+ok 79 - cancelled cooldown wait preserves deadline and a deduplicated current listener
+  ---
+  duration_ms: 49.616881
+  type: 'test'
+  ...
+# Subtest: background cancellation retains shared cooldown, query ownership is not reset
+ok 80 - background cancellation retains shared cooldown, query ownership is not reset
+  ---
+  duration_ms: 202.086823
+  type: 'test'
+  ...
+# Subtest: busy lock has a 30s active waiting limit and never sends unprotected
+ok 81 - busy lock has a 30s active waiting limit and never sends unprotected
+  ---
+  duration_ms: 338.5965
+  type: 'test'
+  ...
+# Subtest: invalid calendar date falls back; RFC850 century obeys the HTTP 50-year rule
+ok 82 - invalid calendar date falls back; RFC850 century obeys the HTTP 50-year rule
+  ---
+  duration_ms: 25.542203
+  type: 'test'
+  ...
+# Subtest: failure to publish a response cooldown stops this document before another fetch
+ok 83 - failure to publish a response cooldown stops this document before another fetch
+  ---
+  duration_ms: 2.29731
+  type: 'test'
+  ...
+# Subtest: unavailable reads stop search and body-read final errors retain cooldown
+ok 84 - unavailable reads stop search and body-read final errors retain cooldown
+  ---
+  duration_ms: 136.143536
+  type: 'test'
+  ...
+# Subtest: MusicBrainz identification preserves Accept, abort signal and deduplication
+ok 85 - MusicBrainz identification preserves Accept, abort signal and deduplication
+  ---
+  duration_ms: 1.50471
+  type: 'test'
+  ...
+# Subtest: network failure keeps the existing four attempts and cooldown, with no UA fallback resend
+ok 86 - network failure keeps the existing four attempts and cooldown, with no UA fallback resend
+  ---
+  duration_ms: 136.069021
+  type: 'test'
+  ...
+1..86
+# tests 86
+# suites 0
+# pass 86
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4829.353498

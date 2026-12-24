@@ -1,0 +1,207 @@
+{
+  "environment": "Headless Chromium, 390x844, local HTTP and intercepted synthetic API/CAA",
+  "results": [
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "ja",
+      "mode": "title",
+      "warm": false,
+      "firstUsableMs": 332.5,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 371.79999999981374,
+      "calls": 1
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "ja",
+      "mode": "title",
+      "warm": true,
+      "firstUsableMs": 27.799999999813735,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 38.40000000037253,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "ja",
+      "mode": "artist",
+      "warm": false,
+      "firstUsableMs": 3511.4000000003725,
+      "fullCatalogMs": 3532.7999999998137,
+      "firstVisibleImageCompleteMs": 3535.9000000003725,
+      "calls": 3
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "ja",
+      "mode": "artist",
+      "warm": true,
+      "firstUsableMs": 23.40000000037253,
+      "fullCatalogMs": 26.600000000558794,
+      "firstVisibleImageCompleteMs": 29.600000000558794,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "ja",
+      "mode": "title",
+      "warm": false,
+      "firstUsableMs": 297.79999999981374,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 337.79999999981374,
+      "calls": 1
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "ja",
+      "mode": "title",
+      "warm": true,
+      "firstUsableMs": 32.39999999944121,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 37.59999999962747,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "ja",
+      "mode": "artist",
+      "warm": false,
+      "firstUsableMs": 3599.0999999996275,
+      "fullCatalogMs": 3618.0999999996275,
+      "firstVisibleImageCompleteMs": 3620.399999999441,
+      "calls": 3
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "ja",
+      "mode": "artist",
+      "warm": true,
+      "firstUsableMs": 25,
+      "fullCatalogMs": 28.399999999441206,
+      "firstVisibleImageCompleteMs": 48.39999999944121,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "en",
+      "mode": "title",
+      "warm": false,
+      "firstUsableMs": 299.29999999981374,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 332.79999999981374,
+      "calls": 1
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "en",
+      "mode": "title",
+      "warm": true,
+      "firstUsableMs": 19.5,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 33.09999999962747,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "en",
+      "mode": "artist",
+      "warm": false,
+      "firstUsableMs": 3552.5999999996275,
+      "fullCatalogMs": 3570.5,
+      "firstVisibleImageCompleteMs": 3573.2999999998137,
+      "calls": 3
+    },
+    {
+      "kind": "UI timing",
+      "phase": "before",
+      "lang": "en",
+      "mode": "artist",
+      "warm": true,
+      "firstUsableMs": 21.5,
+      "fullCatalogMs": 24.5,
+      "firstVisibleImageCompleteMs": 27.799999999813735,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "en",
+      "mode": "title",
+      "warm": false,
+      "firstUsableMs": 309.40000000037253,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 327.6000000005588,
+      "calls": 1
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "en",
+      "mode": "title",
+      "warm": true,
+      "firstUsableMs": 21.59999999962747,
+      "fullCatalogMs": null,
+      "firstVisibleImageCompleteMs": 31.799999999813735,
+      "calls": 0
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "en",
+      "mode": "artist",
+      "warm": false,
+      "firstUsableMs": 3625.2000000001863,
+      "fullCatalogMs": 3644.4000000003725,
+      "firstVisibleImageCompleteMs": 3647.0999999996275,
+      "calls": 3
+    },
+    {
+      "kind": "UI timing",
+      "phase": "after",
+      "lang": "en",
+      "mode": "artist",
+      "warm": true,
+      "firstUsableMs": 25.40000000037253,
+      "fullCatalogMs": 28.600000000558794,
+      "firstVisibleImageCompleteMs": 33,
+      "calls": 0
+    },
+    {
+      "kind": "cancel inflight, late Retry-After",
+      "nextRequestSeconds": 7.013393876000009,
+      "minimumSeconds": 7
+    },
+    {
+      "kind": "native two document serialization",
+      "observedRouteSeconds": 1.2535898779997297,
+      "fetchIntervalMs": 1256.699951171875
+    },
+    {
+      "kind": "safe clock recovery, old client retained",
+      "oldStopped": "clock",
+      "observedRouteSeconds": 1.257788478999828,
+      "schema": [
+        "cooldownUntil",
+        "lastStartAt",
+        "version"
+      ]
+    },
+    {
+      "kind": "JP HTTP failure",
+      "text": "MusicBrainzが検索を完了できませんでした。時間をおいてお試しください。"
+    }
+  ],
+  "JS_errors": [],
+  "externalRequestsIntercepted": true
+}

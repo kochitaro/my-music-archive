@@ -1,0 +1,28 @@
+{
+  "base": "b7c9dca5995d98e2fdc171114e63ab47c3cbd4d2",
+  "branch": "codex/mb-search-01",
+  "HEAD_is_base": true,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "origin": "kochitaro/my-music-archive",
+  "published_files_changed": [
+    "index.html",
+    "search.js"
+  ],
+  "tests": {
+    "search": 86,
+    "reports_insights": 37,
+    "static_build": 6,
+    "browser_cases": 20,
+    "browser_JS_errors": []
+  },
+  "API_real_requests": 0,
+  "CAA_real_requests": 0,
+  "prior_evidence_checksums": "all unchanged",
+  "original_checkouts": "clean, unchanged",
+  "recovery_kit_sha256": "33cd906ad4beff656de4cfaad9d16e07b52e09b2ba159557b24186a236877bd3",
+  "Album_first": "not adopted: consistency admission gate failed",
+  "browser_search_sha256": "68b9283b0cd9baf6236948cf0b4a3a52a820683dc85cb7297b6d42aa7f045260",
+  "browser_index_sha256": "296717cc00eef467fdcce15ee13052fd9f1219dd84626bc0c5ba70557ed50d7e"
+}
