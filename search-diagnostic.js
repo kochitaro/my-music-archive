@@ -1,11 +1,11 @@
 /* MB-SEARCH-01 diagnostic Preview only. Memory only; no network or storage API. */
 (()=>{'use strict';
-const BASE='b7c9dca5995d98e2fdc171114e63ab47c3cbd4d2',BUILD='mb-search-diag-01';
-const runs=[],life=[],LIMIT=5,REQUEST_LIMIT=240;let active=null,serial=0,evicted=0;
+const BASE='b7c9dca5995d98e2fdc171114e63ab47c3cbd4d2',BUILD='mb-search-order-preview-01';
+const runs=[],life=[],LIMIT=20,REQUEST_LIMIT=240;let active=null,serial=0,evicted=0;
 const tick=()=>performance.now(),round=n=>Number.isFinite(n)?Math.round(n*1000)/1000:null;
 const elapsed=t=>Math.max(0,tick()-t);
 const err=e=>({name:['AbortError','TypeError','SyntaxError','Error','TimeoutError'].includes(e?.name)?e.name:'other',
- code:['clock','storage','unsupported','background','cancelled','waiting','cooldown'].includes(e?.searchCode)?e.searchCode:null});
+ code:['clock','storage','unsupported','background','cancelled','waiting','cooldown','preview-http','preview-network','preview-json','preview-data'].includes(e?.searchCode)?e.searchCode:null});
 function begin(mode,more,chosen){
  const r={id:++serial,mode:mode==='title'?'title':'artist',operation:more?'more':chosen?'artist-choice':'search',
   started:tick(),wallStart:Date.now(),visibilityAtStart:document.visibilityState,outcome:'running',requests:[],phases:[],renders:[],lifecycle:[],droppedRequests:0};
@@ -16,7 +16,7 @@ function request(r,address){
  if(r.requests.length>=REQUEST_LIMIT){r.droppedRequests++;return null}
  const u=new URL(address),artist=u.pathname.includes('/artist/'),query=u.searchParams.has('query');
  // Never retain URL, query, MBID, names, titles, archive data, or raw error messages.
- const x={id:r.requests.length+1,runId:r.id,kind:artist?(query?'artist-search':'artist-alias-lookup'):(query?'title-page':u.searchParams.has('artist')?'artist-works-page':'release-credit-lookup'),
+ const x={id:r.requests.length+1,runId:r.id,kind:artist?(query?'artist-search':'artist-alias-lookup'):(query?(u.searchParams.get('query').startsWith('arid:')?'artist-search-page':'title-page'):u.searchParams.has('artist')?'artist-works-page':'release-credit-lookup'),
   offset:u.searchParams.has('offset')?Number(u.searchParams.get('offset')):null,started:tick(),source:'network',attempts:[]};
  r.requests.push(x);return x;
 }
@@ -31,7 +31,7 @@ function gate(a,at,s){
  a.gateChecks++;a.maxIntervalRemainingMs=Math.max(a.maxIntervalRemainingMs,i);a.maxCooldownRemainingMs=c===null?null:Math.max(a.maxCooldownRemainingMs||0,c);
  a.reason=c===null||c>0&&c>=i?'cooldown':'interval';
 }
-function networkStart(a){if(a)a.networkStarted=tick()}
+function networkStart(a){if(a)a.networkStarted=tick();update()}
 function networkEnd(a,response,error,address){
  if(!a||a.networkStarted===null)return;
  a.fetchToHeadersOrFailureMs??=elapsed(a.networkStarted);a.httpStatus=response?.status??null;a.responseType=response?.type??null;
@@ -90,6 +90,7 @@ function snapshot(){
    queueMeaning:'request arrival to queue callback; cache/pending sharing separate',networkMeaning:'fetch invocation to headers/failure, may include preflight/browser scheduling; JSON/body time follows',
    imageMeaning:'load/error for images currently created; lazy unloaded images remain pending; not a CAA request counter',
    noFreshnessClaim:'ResourceTiming may be unavailable until body completion; null means unmeasured',clockMeaning:'relative monotonic and wall elapsed recorded on lifecycle/finish; diagnostics never resets clock/traffic state'},
+  previewPolicy:{automaticRetries:0,backgroundPrefetch:false,stop:window.MMASearch?.previewState().halt??null,memorySnapshots:'same-document comparison, up to5 queries/artists; no persistent storage'},
   evictedRuns:evicted,retainedLimit:LIMIT,requestLimitPerRun:REQUEST_LIMIT,
   runs:runs.map(r=>{
    const attempts=r.requests.flatMap(x=>x.attempts),sum=(arr,f)=>arr.reduce((s,v)=>s+(f(v)||0),0);
@@ -104,14 +105,14 @@ function snapshot(){
    })};
 }
 let panel,copyButton,note,fallback;
-function update(){if(copyButton)copyButton.disabled=!runs.length}
+function update(){if(copyButton)copyButton.disabled=!runs.length;window.MLAOrderPreview?.refresh()}
 function install(){
  const host=document.getElementById('search-panel');if(!host)return;
  panel=document.createElement('aside');panel.id='search-diagnostics';panel.className='panel';panel.setAttribute('aria-label','検索通信診断');
  const row=document.createElement('div');row.className='row between';panel.append(row);
- const summary=document.createElement('span');summary.textContent='検証用Preview / Diagnostics';summary.className='small muted';row.append(summary);
- copyButton=document.createElement('button');copyButton.type='button';copyButton.className='btn ghost';copyButton.id='copy-search-diagnostics';copyButton.textContent='診断結果をコピー / Copy';copyButton.disabled=true;row.append(copyButton);
- const p=document.createElement('p');p.className='small muted';p.textContent='直近5操作をメモリー内に保持。検索語・作品名は含みません。再読込で消えます。';p.style.marginBottom='0';panel.append(p);
+ const summary=document.createElement('span');summary.textContent='A/B/C検証用Preview';summary.className='small muted';row.append(summary);
+ copyButton=document.createElement('button');copyButton.type='button';copyButton.className='btn ghost';copyButton.id='copy-search-diagnostics';copyButton.textContent='診断をコピー / Copy';copyButton.disabled=true;row.append(copyButton);
+ const p=document.createElement('p');p.className='small muted';p.textContent='直近20操作をメモリー内に保持。診断は再読込で消えます。';p.style.marginBottom='0';panel.append(p);
  note=document.createElement('span');note.className='small';note.setAttribute('role','status');panel.append(note);
  fallback=document.createElement('textarea');fallback.id='search-diagnostics-fallback';fallback.readOnly=true;fallback.hidden=true;fallback.setAttribute('aria-label','診断結果（コピー用）');fallback.style.cssText='width:100%;height:140px;font-size:16px';panel.append(fallback);
  copyButton.onclick=()=>{
@@ -120,9 +121,9 @@ function install(){
    let ok=false;try{ok=document.execCommand('copy')}catch{}note.textContent=ok?' コピーしました。':' コピーできませんでした。下のテキストを長押ししてコピーしてください。';if(ok){fallback.hidden=true;fallback.value=''}};
   // Call in the user activation stack for iOS Safari. No await before writeText.
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(report).then(()=>{note.textContent=' コピーしました。';fallback.hidden=true;fallback.value=''},legacy);else legacy();
- };host.before(panel);
+ };host.before(panel);window.MLAOrderPreview?.attachPanel(panel);
 }
-const api={tick,begin,request,attempt,gate,phase,render,images,outcome,finish,snapshot,
+const api={touch:update,tick,begin,request,attempt,gate,phase,render,images,outcome,finish,snapshot,
  active:()=>active,
  source:(x,name,linked)=>{if(x){x.source=name;if(linked)x.sharedWith={runId:linked.runId,requestId:linked.id}}},
  dequeued:x=>{if(x)x.queueMs=elapsed(x.started)},

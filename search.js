@@ -106,6 +106,10 @@ async function withTraffic(action){
   }
  })}catch(e){if(e.searchCode)throw e;throw searchError('unsupported','Safe search coordination unavailable')}
 }
+// Preview errors stop new requests in this document. Shared deadlines are never cleared.
+let previewStop=null;
+function haltPreview(code,status){if(!previewStop)previewStop=Object.assign(searchError(code,'Preview acquisition stopped'),{httpStatus:status??null})}
+const previewState=()=>({halt:previewStop?{code:previewStop.searchCode,httpStatus:previewStop.httpStatus}:null});
 const cache=new Map(),pending=new Map();
 async function fetchAttempt(address,entry,attempt,notify){
  const startedWaiting=performance.now(),controller=new AbortController();/*MB-DIAG-BEGIN*/
@@ -118,6 +122,7 @@ async function fetchAttempt(address,entry,attempt,notify){
  };
  const stop=()=>{clearTimeout(timer);clearInterval(watcher);activeControllers.delete(controller)};
  try{
+  if(previewStop)throw previewStop;
   if(!isSecureContext||!navigator.locks?.request)throw searchError('unsupported','Safe search coordination unavailable');
   for(;;){
    check();
@@ -147,10 +152,12 @@ async function fetchAttempt(address,entry,attempt,notify){
      response=await job;
     }catch(e){if(e.searchCode)throw e;networkError=e}/*MB-DIAG-BEGIN*/
     D.networkEnd(_da,response,networkError,address);/*MB-DIAG-END*/
-    // Persist before releasing, including on the fourth/final attempt and cancellation.
+    if(response&&!response.ok)haltPreview('preview-http',response.status);
+    else if(networkError&&entry.epoch===epoch&&!document.hidden&&entry.hasCurrent())haltPreview('preview-network');
+    // Persist before releasing, including the only/final attempt and cancellation.
     const code=response?.status;
     if(clockFailed){s.cooldownUntil=null;writeTraffic(s);throw searchError('clock','Device clock changed; search paused')}
-    if(networkError||retryable(code)){
+    if(networkError||retryable(code)||response&&!response.ok&&response.headers.get('Retry-After')){
      const at=Date.now(),delay=retryDelay(response?.headers.get('Retry-After'),at);
      const backoff=2000*Math.min(attempt+1,3);
      s.cooldownUntil=delay===null?null:Math.max(s.cooldownUntil,at+Math.max(backoff,delay));
@@ -164,6 +171,7 @@ async function fetchAttempt(address,entry,attempt,notify){
    let data;
    if(!networkError&&response.ok){/*MB-DIAG-BEGIN*/const _dj=D.tick();/*MB-DIAG-END*/try{data=await response.json()/*MB-DIAG-BEGIN*/;D.json(_da,_dj);D.networkEnd(_da,response,networkError,address);/*MB-DIAG-END*/}catch(e){/*MB-DIAG-BEGIN*/D.json(_da,_dj,e);/*MB-DIAG-END*/
     networkError=e;
+    if(entry.epoch===epoch&&!document.hidden&&entry.hasCurrent())haltPreview('preview-json');
     const began=performance.now();
     while(!await withTraffic(async lock=>{
      if(!lock)return false;
@@ -192,11 +200,11 @@ function request(address,ctx){
  const notify=notice=>{for(const c of entry.listeners)if(!c.isCurrent||c.isCurrent()){if(notice.waiting)c.onWait?.(notice);else c.onRetry?.(notice)}};
  entry.job=queue.catch(()=>{}).then(async()=>{/*MB-DIAG-BEGIN*/D.dequeued(_dr);/*MB-DIAG-END*/
   if(performance.now()-entry.queuedAt>=WAIT_LIMIT)throw searchError('waiting','Search queue wait exceeded 30 seconds');
-  for(let attempt=0;attempt<4;attempt++){
+  for(let attempt=0;attempt<1;attempt++){
    const {response,data,networkError}=await fetchAttempt(address,entry,attempt,notify);/*MB-DIAG-BEGIN*/if(!networkError&&response.ok)D.data(_dr,data);/*MB-DIAG-END*/
    if(!networkError&&response.ok){cache.set(address,{data,at:Date.now()});if(cache.size>CACHE_LIMIT)cache.delete(cache.keys().next().value);return data}
    const code=response?.status;
-   if(attempt===3||(!networkError&&!retryable(code)))throw new Error(networkError?'Network error / timeout':`MusicBrainz HTTP ${code}`);
+   if(attempt===0||(!networkError&&!retryable(code)))throw new Error(networkError?'Network error / timeout':`MusicBrainz HTTP ${code}`);
    notify({code:networkError?null:code,attempt:attempt+1,delay:2000*(attempt+1)});
   }
  });
@@ -260,5 +268,5 @@ async function ensureCredit(r,ctx){
   const details=await request(url('release-group/'+encodeURIComponent(r.id),{inc:'artist-credits'}),ctx);current(ctx);
   return {...r,...details};
 }
-window.MMASearch={request,artistSearch,browseArtist,titlePage,start,ensureCredit,credit,unique,sort,sortTitles,searchNorm};
+window.MMASearch={previewState,request,artistSearch,browseArtist,titlePage,start,ensureCredit,credit,unique,sort,sortTitles,searchNorm};
 })();
