@@ -761,7 +761,7 @@ async function fetchSearch(more=false,chosenArtist=null){
  if(_preview.isBusy())return;
  if(more&&(searchLoading||!searchState))return;
  const seq=more?searchRequest:++searchRequest,ctx=searchContext(seq),q=searchQuery;/*MB-DIAG-BEGIN*/
- const _diag=window.MLASearchDiagnostic,_dr=_diag?.begin(searchMode,more,!!chosenArtist);ctx.diagnostic=_dr;/*MB-DIAG-END*/
+ const _diag=window.MLASearchDiagnostic,_dr=_diag?.begin(searchMode,more,!!chosenArtist);ctx.diagnostic=_dr;if(_dr)_dr.comparisonMethod=searchMode==='artist'?_preview.method():'title';if(more&&searchState?.comparisonSession)_preview.tag(ctx,searchState.comparisonSession,true);/*MB-DIAG-END*/
  if(!more){++addRequest;searchState=null;searchVisible=0;resetSearchView()}
  _preview.setBusy(true);$('search-btn').disabled=true;
  searchLoading=true;$('more-results').disabled=true;$('clear-search').classList.remove('hidden');
